@@ -6,6 +6,7 @@ import { recording } from "./env.js";
 import { initSnow } from "./snow.js";
 import { initCountUp } from "./count-up.js";
 import { initUmblesMotion } from "./umbles-motion.js";
+import { initRecordMotion } from "./record-motion.js";
 
 if (recording) document.documentElement.classList.add("motion-recording");
 
@@ -29,6 +30,8 @@ if (isTestPage) {
   };
   attach();
   if (document.body) new MutationObserver(attach).observe(document.body, { childList: true, subtree: true });
+  // Map, bars, accounts and figures.
+  initRecordMotion();
 }
 
 initSnow();
