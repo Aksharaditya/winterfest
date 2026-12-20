@@ -523,3 +523,18 @@ main:has(#u-order:not([hidden])) footer { display: none; }
 
 /* The crew picker and tools list take no space until they have something in them. */
 #u-crew:empty, #u-tools:empty { display: none; }
+
+/* ---------- The other tools, listed on the start screen ---------- */
+#u-tools { display: grid; gap: 0; margin-top: 2rem; border-top: 1px solid var(--rule); }
+#u-tools .eyebrow { margin: 1.25rem 0 0.25rem; }
+#u-tools a {
+  display: grid;
+  gap: 0.125rem;
+  padding: 0.875rem 0;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink);
+  text-decoration: none;
+}
+#u-tools a strong { font-weight: 600; font-size: 1.0625rem; }
+#u-tools a span { color: var(--ink-dim); font-size: 0.875rem; }
+@media (hover: hover) { #u-tools a:hover strong { color: var(--ice); } }
