@@ -301,15 +301,83 @@ function drawTiles() {
     }
     grid.append(tile);
   }
-  const key = el("p", "muted tiles-key", "Each square is a state. Brighter means more deaths in NOAA's record. Tap one, or use the list.");
+  const key = el("p", "muted tiles-key", "Brighter means more deaths in NOAA's record. Tap a state, or use the list.");
   const label = document.querySelector('label[for="state-picker"]');
   label.before(grid, key);
+}
+
+// The real map, for screens wide enough to pick out a small state. Phones keep
+// the squares, which are easier to hit with a finger. The shapes are in
+// img/us-states.svg (made by tools/build_map_svg.py). If the file does not
+// load, the squares stay on every screen.
+async function drawMap() {
+  const SVG = "http://www.w3.org/2000/svg";
+  try {
+    const response = await fetch("img/us-states.svg");
+    if (!response.ok) return;
+    const parsed = new DOMParser().parseFromString(await response.text(), "image/svg+xml");
+    if (parsed.documentElement.nodeName !== "svg") return;
+    const map = document.adoptNode(parsed.documentElement);
+    map.id = "state-map";
+    map.setAttribute("role", "group");
+    map.setAttribute("aria-label", "Pick a state on the map");
+    const picker = $("state-picker");
+    const bySlug = new Map(state.index.states.map((row) => [row.slug, row]));
+    const most = Math.max(...state.index.states.map((row) => row.deaths));
+    for (const shape of map.querySelectorAll("path[data-slug]")) {
+      const row = bySlug.get(shape.dataset.slug);
+      const title = document.createElementNS(SVG, "title");
+      if (!row) {
+        shape.classList.add("no-data");
+        title.textContent = shape.dataset.name + ": no winter deaths in NOAA's record";
+        shape.append(title);
+        continue;
+      }
+      // The same square-root scale as the squares.
+      shape.style.setProperty("--heat", (0.12 + 0.88 * Math.sqrt(row.deaths / most)).toFixed(3));
+      shape.setAttribute("tabindex", "0");
+      shape.setAttribute("role", "button");
+      shape.setAttribute("aria-label", row.state + ", " + number(row.deaths) + " recorded deaths");
+      title.textContent = row.state + ": " + number(row.deaths) + " recorded deaths";
+      shape.append(title);
+    }
+    const pick = (shape) => {
+      if (!shape || shape.classList.contains("no-data")) return;
+      picker.value = picker.value === shape.dataset.slug ? "" : shape.dataset.slug;
+      picker.dispatchEvent(new Event("change"));
+    };
+    map.addEventListener("click", (event) => pick(event.target.closest("path[data-slug]")));
+    map.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      pick(event.target.closest("path[data-slug]"));
+    });
+    // The outline of the picked state, drawn last so it sits above its neighbours.
+    const outline = document.createElementNS(SVG, "path");
+    outline.setAttribute("class", "map-outline");
+    outline.id = "state-map-outline";
+    map.append(outline);
+    $("tiles").before(map);
+    $("app").classList.add("has-map");
+    markTile(picker.value);
+  } catch (error) {
+    // no map: the squares and the list still pick a state
+  }
 }
 
 function markTile(slug) {
   for (const tile of document.querySelectorAll(".tile")) {
     tile.setAttribute("aria-pressed", String(tile.dataset.slug === slug && slug !== ""));
   }
+  const outline = $("state-map-outline");
+  if (!outline) return;
+  let picked = null;
+  for (const shape of document.querySelectorAll("#state-map path[data-slug]")) {
+    const on = shape.dataset.slug === slug && slug !== "";
+    if (shape.hasAttribute("tabindex")) shape.setAttribute("aria-pressed", String(on));
+    if (on) picked = shape;
+  }
+  outline.setAttribute("d", picked ? picked.getAttribute("d") : "");
 }
 
 function showNational() {
@@ -444,6 +512,7 @@ async function start() {
   const picker = $("state-picker");
   for (const row of state.index.states) picker.append(new Option(row.state, row.slug));
   drawTiles();
+  drawMap();
   picker.addEventListener("change", () => {
     showState(picker.value);
     // Keep the address in step, so a state can be linked to: record.html#texas
