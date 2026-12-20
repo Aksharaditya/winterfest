@@ -37,33 +37,19 @@ const EASE_OUT = "cubic-bezier(0.16, 1, 0.3, 1)";
 
 const $ = (id) => document.getElementById(id);
 
-// The dial is a ring of rime: an ice line with frost needles growing out of
-// it, the way hoarfrost grows on a wire. The needles are masked by the same
-// dash as the line, so the frost shrinks back with the time left.
+// The dial is a ring of rime: a thin ice line with a fine frosted edge, the
+// way hoarfrost grows on a wire. The frost is masked by the same dash as the
+// line, so it shrinks back with the time left.
 function rimeNeedles() {
   const random = makeRandom(11);
   let out = "";
-  const count = 96;
+  const count = 120;
   for (let i = 0; i < count; i += 1) {
-    const deg = (i / count) * 360 + (random() - 0.5) * 2.5;
+    const deg = (i / count) * 360 + (random() - 0.5) * 2;
     const a = (deg * Math.PI) / 180;
-    const cos = Math.cos(a);
-    const sin = Math.sin(a);
-    const at = (r) => `${(100 + cos * r).toFixed(2)} ${(100 + sin * r).toFixed(2)}`;
-    const outward = 3 + random() * 10;
-    const inward = 1.5 + random() * 4;
-    out += `M${at(RADIUS - inward)} L${at(RADIUS + outward)} `;
-    // Longer needles carry two small barbs, at 60 degrees, like a frost fern.
-    if (outward > 8) {
-      const r = RADIUS + outward * 0.55;
-      const barb = outward * 0.35;
-      for (const side of [-1, 1]) {
-        const b = a + side * (Math.PI / 3);
-        const x = 100 + cos * r;
-        const y = 100 + sin * r;
-        out += `M${x.toFixed(2)} ${y.toFixed(2)} L${(x + Math.cos(b) * barb).toFixed(2)} ${(y + Math.sin(b) * barb).toFixed(2)} `;
-      }
-    }
+    const at = (r) => `${(100 + Math.cos(a) * r).toFixed(2)} ${(100 + Math.sin(a) * r).toFixed(2)}`;
+    // Short, fine needles on both sides of the line: a frosted edge.
+    out += `M${at(RADIUS - (1 + random() * 2.5))} L${at(RADIUS + 2 + random() * 5)} `;
   }
   return out.trim();
 }
@@ -292,7 +278,7 @@ export function initUmblesMotion() {
   // The frost needles grow out of the line when a timed screen opens.
   function growRime(durationMs) {
     if (!canAnimate(rimeMask)) return;
-    rimeMask.animate([{ strokeWidth: "0px" }, { strokeWidth: "40px" }], { duration: durationMs, easing: EASE_OUT });
+    rimeMask.animate([{ strokeWidth: "0px" }, { strokeWidth: "24px" }], { duration: durationMs, easing: EASE_OUT });
   }
 
   // ---- Entrances. Blur only where nothing is being timed.
