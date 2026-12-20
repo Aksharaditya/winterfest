@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Crew board: check each other before a winter job</title>
+  <meta name="description" content="One shared phone, one warm baseline each. See who on a winter crew is slower than their own warm self, and who still needs a test.">
+  <meta name="theme-color" content="#05080d">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%2305080d'/%3E%3Cpath d='M12 4v16M5 8l14 8M19 8 5 16' fill='none' stroke='%23a9d8ff' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Umbles">
+  <link rel="canonical" href="https://aksharaditya.github.io/winterfest/crew.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Umbles Test: crew board">
+  <meta property="og:description" content="One shared phone, one warm baseline each. See who on a winter crew is slower than their own warm self.">
+  <meta property="og:url" content="https://aksharaditya.github.io/winterfest/crew.html">
+  <meta property="og:image" content="https://aksharaditya.github.io/winterfest/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="fonts/FiraSansCompressed-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/FiraSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/test.css?v=8">
+  <link rel="stylesheet" href="css/pages.css?v=8">
+  <link rel="stylesheet" href="css/crew.css?v=1">
+</head>
+<body>
+  <header class="topbar">
+    <a class="mark" href="index.html">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17M12 6l-2.5-2.5M12 6l2.5-2.5M12 18l-2.5 2.5M12 18l2.5 2.5"/></svg>
+      Umbles Test
+    </a>
+    <nav class="topnav" aria-label="Pages">
+      <a href="index.html">The test</a>
+      <a href="record.html">The record</a>
+      <a href="method.html">How it works</a>
+    </nav>
+  </header>
+  <main class="page crew-page">
+    <p class="eyebrow">Crew check</p>
+    <h1>Crew board</h1>
+    <p class="lead">One phone, one warm baseline each. Check each other before a plow run, a line job, a patrol or a search, and see who is slower than their own warm self.</p>
+
+    <section id="crew-empty" class="crew-empty" hidden>
+      <p>No crew on this phone yet. Add people on the test page: each one sets a warm baseline, and this board shows whose hands have slowed in the cold since.</p>
+      <a class="crew-cta" href="index.html#u-crew">Add a crew on the test page</a>
+    </section>
+
+    <p id="crew-summary" class="crew-summary" role="status" aria-live="polite"></p>
+    <ol id="crew-board" class="crew-list" aria-label="Everyone on this phone, most in need of a look first"></ol>
+    <p id="crew-error" class="crew-error" role="alert" hidden></p>
+
+    <p class="fine">Names and scores stay on this phone only. Nothing is sent anywhere, and this board is not connected to any dispatch or emergency service. It is a screen for cold-slowed hands, not a medical or fitness-for-duty decision. "Slower" means 10% or more below that person's warm baseline and "much slower" 25% or more: this project's own cut-offs, not medical thresholds. A run older than 30 minutes is marked stale.</p>
+    <a class="onward" href="index.html">Back to the test <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </main>
+  <script src="js/crew.js?v=1" type="module"></script>
+</body>
+</html>
