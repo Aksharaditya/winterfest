@@ -9,8 +9,9 @@
 
 import { growFrost } from "./frost-overlay.js";
 
-const LEVEL = 0.6;
+const LEVEL = 0.85;
 const SCALE = 1.5;
+const STRENGTH = 1.6; // behind the text, so the lines can be clear
 
 function frostTitle(section) {
   if (section.querySelector(":scope > .motion-frost--story")) return;
@@ -27,7 +28,7 @@ function frostTitle(section) {
     const w = section.clientWidth;
     const h = section.clientHeight;
     if (!w || !h) return;
-    stop = growFrost(layer, w, h, { level: LEVEL, scale: SCALE, haze: 0.1, animate, ms: 8000 });
+    stop = growFrost(layer, w, h, { level: LEVEL, scale: SCALE, haze: 0.12, animate, ms: 8000, strength: STRENGTH });
   };
   draw(true);
   layer.classList.add("is-on");
