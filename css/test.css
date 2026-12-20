@@ -967,3 +967,28 @@ body {
     #071a24;
   background-attachment: fixed;
 }
+
+/* ---------- Restraint (Akshar: "few modern looks, sleek, like an Apple app") ---------- */
+/* One colour per thing. No mixed gradients on type or buttons, one quiet light
+   on the ground. Copper only where it means something. */
+:root {
+  --blend: #91c9df;
+  --blend-ink: none;
+}
+h1 { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--ink); padding-bottom: 0; }
+main button:not(.quiet):not(.tile):not([role="checkbox"]):not(.crew-link):not(.car-tick):not([aria-pressed]) {
+  background: var(--ice);
+  color: #071a24;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35);
+}
+body {
+  background:
+    radial-gradient(90% 55% at 50% -10%, rgb(22 131 176 / 0.34) 0%, transparent 70%),
+    #071a24;
+  background-attachment: fixed;
+}
+:root {
+  --glass-bg: rgb(220 233 239 / 0.07);
+  --glass-edge: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 8px 24px rgb(3 12 18 / 0.28);
+  --glass-line: rgb(220 233 239 / 0.12);
+}
