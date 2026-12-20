@@ -11,6 +11,7 @@ Libraries, data sources, fonts and icons used, with licences. Updated as things 
 | Open-Meteo weather API | Optional: the current temperature where the visitor is, shown beside their test result | Data under CC BY 4.0; free for non-commercial use | https://open-meteo.com/ |
 | `qrcode` Python library (build time only) | Made the QR code image that opens the site on a phone | BSD | https://github.com/lincolnloop/python-qrcode |
 | Motion layer (`site/js/motion/`, `site/css/motion.css`) | Countdown ring, ripples, snow | Written for this project, no outside library | |
+| Fira Sans, Fira Sans Compressed and Fira Mono (Mozilla Foundation, Telefonica S.A., Carrois Apostrophe) | All text on the site | SIL Open Font Licence 1.1; licence text in `site/fonts/Fira-OFL.txt`; original files, unchanged except WOFF2 packing | https://github.com/mozilla/Fira |
 
 ## AI tools
 - Claude Code (model Claude Fable 5.2): see `BUILD-LOG.md` for what it wrote.

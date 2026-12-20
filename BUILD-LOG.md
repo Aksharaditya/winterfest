@@ -90,3 +90,9 @@ Dated entries of what the AI tools wrote and what Akshar wrote or decided. Times
 ### 19:28 One look across the site
 - **AI (Claude Code, Main chat) wrote:** `site/css/pages.css` and the new top bar and headings on `site/record.html` and `site/method.html`, so all three pages match. The death counts use the one warm colour; the Texas and Chicago comparisons are shown as pairs of large figures. This is a stopgap: the Better ui chat's map-led design for these two pages replaces it when it is ready.
 - **Tested:** both pages at 375 px wide with screenshots (national view, Illinois with the Chicago comparison, the accounts list, the method page). No sideways scroll, no console errors.
+
+### 19:40 Fonts, and a fairer headline number
+- **Akshar decided:** to keep borrowing what worked on Lag Phase. The fonts are the same open-licence family he used there (Fira), as original files; no code was reused.
+- **AI (Claude Code) wrote:** the font set-up in `site/css/test.css` (Fira Sans for text, Fira Sans Compressed for headlines and big numbers, Fira Mono for small figures), so the site looks the same on every phone.
+- **Change to the result:** the headline is now the weaker of the two hand scores, not their average. In a check, a large gain in tap speed hid a 27% drop in pointing and the page said "close to baseline". Tests were added for this (9 JavaScript tests now).
+- **Tested:** start, tap, result and chill screens and the record page at 375 px with screenshots; all four font files load; no console errors.
