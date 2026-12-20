@@ -214,3 +214,4 @@ Dated entries of what the AI tools wrote and what Akshar wrote or decided. Times
 - Akshar asked: "Tiny bit bigger top fonts more animations more aura style". He decided the direction.
 - AI wrote: a taller top bar with a larger wordmark and nav text, a slow drifting blue light behind every page, a soft breathing halo on the main button, a glow on the big numbers (all in `site/css/test.css`). Merged the Better ui chat's place-of-death cards and method icon folds, and the Animations chat's stronger start-screen frost.
 - Checked on screen at 375 px: app start, record (Texas), method, website title. No console errors, no sideways scroll. Not checked on a real phone.
+- Akshar then said "No aura": the drifting light, button halo and number glow were removed. The bigger top bar stays.
