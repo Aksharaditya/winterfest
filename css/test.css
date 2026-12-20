@@ -524,17 +524,37 @@ main:has(#u-order:not([hidden])) footer { display: none; }
 /* The crew picker and tools list take no space until they have something in them. */
 #u-crew:empty, #u-tools:empty { display: none; }
 
-/* ---------- The other tools, listed on the start screen ---------- */
-#u-tools { display: grid; gap: 0; margin-top: 2rem; border-top: 1px solid var(--rule); }
-#u-tools .eyebrow { margin: 1.25rem 0 0.25rem; }
+/* ---------- The start screen: only what is needed to begin ---------- */
+/* The steps and the optional extras sit behind one line. */
+.u-more { margin-top: 1.5rem; border-top: 1px solid var(--rule); }
+.u-more summary {
+  cursor: pointer;
+  padding: 1rem 0;
+  color: var(--ink-dim);
+  font-size: 0.9375rem;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 2.75rem;
+}
+.u-more summary::-webkit-details-marker { display: none; }
+.u-more summary::after { content: "+"; font-family: var(--mono); color: var(--ink-faint); font-size: 1.125rem; }
+.u-more[open] summary::after { content: "\2212"; }
+.u-more > :last-child { margin-bottom: 1.25rem; }
+
+/* The other tools: one quiet row of links. */
+#u-tools { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
 #u-tools a {
-  display: grid;
-  gap: 0.125rem;
-  padding: 0.875rem 0;
-  border-bottom: 1px solid var(--rule);
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
   color: var(--ink);
+  font-size: 0.9375rem;
   text-decoration: none;
 }
-#u-tools a strong { font-weight: 600; font-size: 1.0625rem; }
-#u-tools a span { color: var(--ink-dim); font-size: 0.875rem; }
-@media (hover: hover) { #u-tools a:hover strong { color: var(--ice); } }
+@media (hover: hover) { #u-tools a:hover { border-color: var(--ice); color: var(--ice); } }
+#u-start > .fine { margin-top: 1.25rem; }
