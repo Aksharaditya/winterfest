@@ -9,14 +9,14 @@
        the demo video. Space starts and pauses, the arrow keys step, R restarts.
        Nothing here is a mock-up: the frame loads the live pages. -->
   <style>
-    @font-face { font-family: "Inter"; src: url("fonts/Inter-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
-    :root { color-scheme: dark; --bg: #12121c; --ink: #dce3ec; --dim: #9fb3c6; --rule: #2a2b40; --ice: #aab6e8; }
+    @font-face { font-family: "Geist Serif"; src: url("fonts/GeistSerif-Regular.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+    :root { color-scheme: dark; --bg: #0b0e24; --ink: #dce3ec; --dim: #9fb3c6; --rule: #2a2b40; --ice: #aab6e8; }
     * { box-sizing: border-box; }
     [hidden] { display: none !important; }
     html, body { height: 100%; }
     body {
       margin: 0; background: var(--bg); color: var(--ink);
-      font-family: "Inter", system-ui, sans-serif;
+      font-family: "Geist Serif", Georgia, serif, sans-serif;
       display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 3rem;
       padding: 2rem; overflow: hidden;
     }
@@ -27,12 +27,30 @@
     .bar { height: 3px; background: var(--rule); border-radius: 2px; margin-top: 0.75rem; overflow: hidden; }
     #progress { height: 100%; width: 0; background: var(--ice); }
     /* A plain phone shape drawn in CSS. Not a picture of any real phone. */
+    /* A phone shape drawn in CSS: no real phone's artwork or logos. The screen
+       is 430 by 932, the size of a large modern phone. */
     .phone {
-      width: 390px; height: min(800px, calc(100vh - 4rem));
-      border: 10px solid #1a222d; border-radius: 44px; overflow: hidden;
-      background: var(--bg); box-shadow: 0 0 0 1px #2a3542, 0 30px 80px rgb(0 0 0 / 0.6);
+      position: relative; flex: none;
+      width: 430px; height: 932px; padding: 12px; box-sizing: content-box;
+      border-radius: 67px; background: #050506;
+      box-shadow: 0 0 0 2px #8d8a86, 0 0 0 4px #5f5c59, 0 0 0 5px #2b2a29, 0 40px 90px rgb(0 0 0 / 0.55);
     }
-    iframe { width: 100%; height: 100%; border: 0; display: block; background: var(--bg); }
+    iframe { width: 100%; height: 100%; border: 0; display: block; background: var(--bg); border-radius: 55px; }
+    .phone::before { content: ""; position: absolute; z-index: 3; top: 23px; left: 50%; transform: translateX(-50%); width: 126px; height: 37px; border-radius: 19px; background: #000; }
+    .phone::after { content: ""; position: absolute; z-index: 3; bottom: 20px; left: 50%; transform: translateX(-50%); width: 140px; height: 5px; border-radius: 3px; background: rgb(255 255 255 / 0.85); pointer-events: none; }
+    .phone .btn { position: absolute; width: 4px; border-radius: 2px; background: linear-gradient(90deg, #5f5c59, #9a9792); }
+    .phone .b1 { left: -8px; top: 190px; height: 34px; }
+    .phone .b2 { left: -8px; top: 260px; height: 64px; }
+    .phone .b3 { left: -8px; top: 340px; height: 64px; }
+    .phone .b4 { right: -8px; top: 290px; height: 100px; }
+    .statusbar { position: absolute; z-index: 2; top: 12px; left: 12px; right: 12px; height: 54px; display: flex; align-items: center; justify-content: space-between; padding: 6px 34px 0 46px; pointer-events: none; font: 17px/1 "Geist Serif", Georgia, serif; color: #fff; }
+    .statusbar .icons { display: flex; gap: 6px; align-items: center; }
+    .sig { display: flex; gap: 2px; align-items: flex-end; height: 12px; }
+    .sig i { width: 3px; background: #fff; border-radius: 1px; }
+    .sig i:nth-child(1) { height: 4px } .sig i:nth-child(2) { height: 6px } .sig i:nth-child(3) { height: 9px } .sig i:nth-child(4) { height: 12px }
+    .batt { width: 25px; height: 12px; border: 1px solid rgb(255 255 255 / 0.5); border-radius: 4px; padding: 1px; position: relative; }
+    .batt::before { content: ""; display: block; height: 100%; width: 80%; background: #fff; border-radius: 2px; }
+    .batt::after { content: ""; position: absolute; right: -4px; top: 3px; width: 2px; height: 4px; border-radius: 0 1px 1px 0; background: rgb(255 255 255 / 0.5); }
     .help { justify-self: start; color: var(--dim); font-size: 0.875rem; line-height: 1.8; max-width: 16rem; }
     kbd { font: inherit; border: 1px solid var(--rule); border-radius: 6px; padding: 0.1rem 0.45rem; color: var(--ink); }
     body.playing .help { opacity: 0; transition: opacity 400ms; }
@@ -46,7 +64,7 @@
     <p id="step"></p>
     <div class="bar"><div id="progress"></div></div>
   </div>
-  <div class="phone"><iframe id="frame" title="The site, in a phone-sized frame" src="app.html?rec"></iframe></div>
+  <div class="phone"><div class="statusbar" aria-hidden="true"><span id="clock">12:00</span><span class="icons"><span class="sig"><i></i><i></i><i></i><i></i></span><span class="batt"></span></span></div><i class="btn b1"></i><i class="btn b2"></i><i class="btn b3"></i><i class="btn b4"></i><iframe id="frame" title="The site, in a phone-sized frame" src="app.html?rec"></iframe></div>
   <div class="help">
     <p><kbd>Space</kbd> start or pause<br><kbd>→</kbd> <kbd>←</kbd> next or previous<br><kbd>R</kbd> restart</p>
     <p>The frame shows the real pages. Add <code>?slow</code> to the address for longer steps.</p>
@@ -57,6 +75,9 @@
     // Captions state only what the page itself shows.
     const STEPS = [
       { src: "app.html?rec", to: null, seconds: 7, caption: "A 60-second check of how far the cold has slowed your hands, against your own warm baseline." },
+      { src: "frost.html", to: null, seconds: 8, caption: "Frostbite clock: wind chill and time to frostbite, from the National Weather Service formula and chart." },
+      { src: "car.html", to: "engine", seconds: 8, caption: "Stuck in the car: the official steps and an engine timer that works with no signal." },
+      { src: "crew.html", to: null, seconds: 7, caption: "Crew board: several people on one phone, each against their own warm baseline." },
       { src: "record.html", to: "scope-name", seconds: 9, caption: "The reason it exists: NOAA's record of US winter-weather deaths, 1996 to 2026." },
       { src: "record.html", to: "places", seconds: 9, caption: "Where people died: in vehicles, outside, at home." },
       { src: "record.html", to: "guidance", seconds: 9, caption: "Official guidance for the most common place of death, quoted with its source." },
@@ -67,6 +88,12 @@
       { src: "method.html", to: "checked", seconds: 10, caption: "What was checked, and what changed because of it." },
       { src: "app.html?rec", to: null, seconds: 6, caption: "Set your baseline warm. Check again in the cold." },
     ];
+    // A live clock in the drawn status bar, and a frame that always fits the window.
+    const clock = document.getElementById("clock");
+    const tickClock = () => { clock.textContent = new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }).replace(/\s?[AP]M/i, ""); };
+    tickClock(); setInterval(tickClock, 10000);
+    const fit = () => { document.querySelector(".phone").style.zoom = Math.min(1, (innerHeight - 48) / 966).toFixed(3); };
+    fit(); addEventListener("resize", fit);
     const slow = new URLSearchParams(location.search).has("slow") ? 1.6 : 1;
     const frame = document.getElementById("frame");
     const caption = document.getElementById("caption");
@@ -82,7 +109,12 @@
     // The frame is a phone screen: no scrollbar.
     frame.addEventListener("load", () => {
       const style = frame.contentDocument.createElement("style");
-      style.textContent = "html { scrollbar-width: none; } ::-webkit-scrollbar { display: none; }";
+      style.textContent = "html { scrollbar-width: none; } ::-webkit-scrollbar { display: none; }" +
+        // Room for the drawn status bar and home indicator, as a phone's own safe areas would give.
+        " .topbar { padding-top: 59px !important; height: calc(3.25rem + 59px) !important; }" +
+        " main { padding-top: calc(3.25rem + 59px + 1.25rem) !important; }" +
+        " .tabbar { padding-bottom: calc(0.25rem + 34px) !important; }" +
+        " body.is-app main { padding-bottom: calc(5.5rem + 34px) !important; }";
       frame.contentDocument.head.append(style);
       // A click inside the frame moves the keyboard there: keep the keys working.
       frame.contentDocument.addEventListener("keydown", onKey);

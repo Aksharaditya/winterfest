@@ -11,9 +11,11 @@ Libraries, data sources, fonts and icons used, with licences. Updated as things 
 | Open-Meteo weather API | Optional: the current temperature where the visitor is, shown beside their test result | Data under CC BY 4.0; free for non-commercial use | https://open-meteo.com/ |
 | `qrcode` Python library (build time only) | Made the QR code image that opens the site on a phone | BSD | https://github.com/lincolnloop/python-qrcode |
 | us-atlas 3.0.1, `states-albers-10m.json` (build time only) | The state outlines in the map on the record page | ISC, copyright Michael Bostock; made from US Census Bureau cartographic boundary files, public domain | https://github.com/topojson/us-atlas |
+| Lucide icons 1.94.0 (`site/img/icons/`) | Icons across the app and website, pasted inline | ISC (some icons MIT, from Feather); licence in `site/img/icons/LICENSE.txt` | https://github.com/lucide-icons/lucide |
+| Tabler Icons 3.60.0 (`site/img/icons/github.svg` only) | The GitHub mark | MIT; licence in `site/img/icons/LICENSE-tabler.txt` | https://github.com/tabler/tabler-icons |
 | Pillow Python library (build time only) | Drew the PNG home-screen icons | MIT-CMU | https://github.com/python-pillow/Pillow |
 | Motion layer (`site/js/motion/`, `site/css/motion.css`) | Countdown ring, ripples, snow | Written for this project, no outside library | |
-| Fira Sans, Fira Sans Compressed and Fira Mono (Mozilla Foundation, Telefonica S.A., Carrois Apostrophe) | All text on the site | SIL Open Font Licence 1.1; licence text in `site/fonts/Fira-OFL.txt`; original files, unchanged except WOFF2 packing | https://github.com/mozilla/Fira |
+| Geist Serif and Geist Mono (Vercel, with basement.studio) | All text on the site | SIL Open Font Licence 1.1; licence text in `site/fonts/Geist-OFL.txt`; original files | https://github.com/vercel/geist-font |
 
 ## Photographs
 Each licence was checked on the photo's Wikimedia Commons page. Five are works of the US federal government, in the public domain; one is CC0. They are resized and cropped by the page, and faded at the bottom edge.
@@ -23,6 +25,8 @@ Each licence was checked on the photo's Wikimedia Commons page. Five are works o
 - Car page: cars stuck on Lake Shore Drive, Chicago, uploaded 2 February 2011. Victorgrigas (Wikimedia Commons), CC0 1.0. https://commons.wikimedia.org/wiki/File:Cars_stuck_on_Lake_shore_drive_Chicago_Feb_2_2011_storm.JPG
 - Frostbite clock: a resident shovels snow in Fargo, North Dakota, 30 March 2009. Andrea Booher, FEMA, public domain. https://commons.wikimedia.org/wiki/File:FEMA_-_40421_-_North_Dakota_resident_shovels_snow_off_his_sidewalk.jpg
 - Crew board: DC National Guard members free a vehicle from the snow, Washington, DC, 23 January 2016. Sgt. 1st Class Khalia Jackson, DC National Guard, public domain. https://commons.wikimedia.org/wiki/File:DC_National_Guard_(24279353519).jpg
+- App start screen, backdrop: heavy, wet snow in Germantown, Maryland, 26 January 2011. Aaron Skolnik, FEMA, public domain. https://commons.wikimedia.org/wiki/File:FEMA_-_45967_-_Snow_blankets_a_street_and_cars.jpg
+- Method page, lower: an ambulance in the Denver, Colorado blizzard of 20 December 2006. Michael Rieger, FEMA, public domain. https://commons.wikimedia.org/wiki/File:FEMA_-_27670_-_Photograph_by_Michael_Rieger_taken_on_12-20-2006_in_Colorado.jpg
 
 ## Sources for the frostbite clock and the car page
 - US National Weather Service, Wind Chill Chart page and chart PDF (formula, valid range, frostbite bands). https://www.weather.gov/safety/cold-wind-chill-chart and https://www.weather.gov/media/safety/windchillchart3.pdf . US Government work, public domain.

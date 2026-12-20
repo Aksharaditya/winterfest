@@ -4,13 +4,16 @@
 // network and the fresh copy is saved. Only when the network fails is the
 // saved copy used. So an online visitor never gets a stale page from here.
 
-const CACHE = "umbles-v16";
+const CACHE = "umbles-v19";
 const CORE = [
   "./",
   "index.html",
   "app.html",
   "css/story.css",
   "js/story.js",
+  "js/story-wall.js",
+  "css/story-wall.css",
+  "data/people.json",
   "record.html",
   "frost.html",
   "car.html",
@@ -35,9 +38,8 @@ const CORE = [
   "js/app.js",
   "data/states.json",
   "data/guidance.json",
-  "fonts/Inter-Variable.woff2",
-  "fonts/InstrumentSerif-Regular.ttf",
-  "fonts/InstrumentSerif-Italic.ttf",
+  "fonts/GeistSerif-Regular.woff2",
+  "fonts/GeistMono-Variable.woff2",
   "css/test.css",
   "css/pages.css",
   "css/motion.css",
@@ -49,6 +51,10 @@ const CORE = [
   "js/motion/reveal.js",
   "js/motion/record-motion.js",
   "js/motion/scramble.js",
+  "js/motion/frost-overlay.js",
+  "js/motion/frost-crystal.js",
+  "js/motion/frost-order.js",
+  "css/frostfx.css",
   "img/qr-live.svg",
   "img/icon.svg",
   "img/us-states.svg",
