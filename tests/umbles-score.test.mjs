@@ -39,12 +39,25 @@ test("percent change is negative when slower than baseline", () => {
   assert.equal(percentChange(8, 0), null);
 });
 
-test("compare averages the two hand measures and tolerates no sway", () => {
+test("compare takes the weaker hand measure and tolerates no sway", () => {
   const result = compare({ tap: 8, point: 3, sway: null }, { tap: 10, point: 4, sway: 0.2 });
   assert.equal(result.tap, -20);
   assert.equal(result.point, -25);
-  assert.equal(result.hands, -22.5);
+  assert.equal(result.hands, -25);
   assert.equal(result.sway, null);
+});
+
+test("a big gain in one measure does not hide a drop in the other", () => {
+  const result = compare({ tap: 20, point: 3, sway: null }, { tap: 10, point: 4, sway: null });
+  assert.equal(result.tap, 100);
+  assert.equal(result.hands, -25);
+  assert.equal(band(result.hands), "much-slower");
+});
+
+test("with one measure missing, the other one is used", () => {
+  const result = compare({ tap: 9, point: null, sway: null }, { tap: 10, point: 4, sway: null });
+  assert.equal(result.point, null);
+  assert.equal(result.hands, -10);
 });
 
 test("bands", () => {

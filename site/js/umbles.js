@@ -326,7 +326,7 @@ function showResult(result) {
   if (baseline && change.hands !== null) {
     const rounded = Math.round(change.hands);
     $("u-headline").textContent = (rounded > 0 ? "+" : "") + rounded + "%";
-    $("u-headline-note").textContent = "hand speed and accuracy against your warm baseline";
+    $("u-headline-note").textContent = "your weaker hand score against your warm baseline";
     const level = band(change.hands);
     $("u-verdict").textContent = VERDICTS[level];
     $("u-result").dataset.band = level;

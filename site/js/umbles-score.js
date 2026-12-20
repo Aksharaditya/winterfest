@@ -44,14 +44,15 @@ export function percentChange(now, baseline) {
   return ((now - baseline) / baseline) * 100;
 }
 
-// Compare a run with the warm baseline. "hands" is the average change in the
-// two hand measures (tap rate and pointing throughput).
+// Compare a run with the warm baseline. "hands" is the weaker of the two hand
+// measures (tap rate and pointing throughput): the one that fell furthest or
+// rose least. A gain in one must not hide a drop in the other.
 export function compare(run, baseline) {
   const tap = percentChange(run.tap, baseline.tap);
   const point = percentChange(run.point, baseline.point);
   const sway = percentChange(run.sway, baseline.sway);
   const parts = [tap, point].filter((value) => value !== null);
-  const hands = parts.length ? parts.reduce((sum, v) => sum + v, 0) / parts.length : null;
+  const hands = parts.length ? Math.min(...parts) : null;
   return { tap, point, sway, hands };
 }
 
