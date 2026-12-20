@@ -38,34 +38,65 @@
   to { opacity: 1; }
 }
 
-/* ---------- Soft frosted edge (app start screen, website title) ----------
-   A pale haze at the corners and edges, like condensation on glass. No
-   lines, no sparkle. Behind the text, over the photo. Fades in once. */
-.motion-frost-edge {
+/* ---------- Condensation on cold glass (condensation.js) ----------
+   App start screen and website title. No added light: the photo blurs at the
+   edges as through fogged glass, beads sit along the edges, and now and then
+   a drop runs down. Behind the text, over the photo. */
+.motion-glass {
+  position: absolute;
   inset: 0;
   z-index: -1;
+  overflow: hidden;
   pointer-events: none;
-  opacity: 0;
-  background:
-    radial-gradient(90% 55% at 0% 0%, color-mix(in srgb, var(--ink) 30%, transparent) 0%, transparent 62%),
-    radial-gradient(90% 55% at 100% 0%, color-mix(in srgb, var(--ice) 30%, transparent) 0%, transparent 62%),
-    radial-gradient(80% 45% at 0% 100%, color-mix(in srgb, var(--ice) 22%, transparent) 0%, transparent 60%),
-    radial-gradient(80% 45% at 100% 100%, color-mix(in srgb, var(--ink) 20%, transparent) 0%, transparent 60%),
-    linear-gradient(90deg, color-mix(in srgb, var(--ice) 14%, transparent) 0%, transparent 14%, transparent 86%, color-mix(in srgb, var(--ice) 14%, transparent) 100%);
 }
-.motion-frost-edge--screen {
+.motion-glass--screen {
   position: fixed;
 }
-.motion-frost-edge--story {
-  position: absolute;
-}
-.motion-frost-edge.is-on {
-  opacity: 1;
-  animation: motion-frost-fade 2000ms ease-out both;
-}
-.motion-frost-edge.is-leaving {
+.motion-glass.is-leaving {
   opacity: 0;
   transition: opacity 300ms ease-in;
+}
+.motion-glass__fog {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--bg) 16%, transparent);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+  -webkit-mask-image: radial-gradient(ellipse 80% 74% at 50% 42%, transparent 50%, black 94%);
+  mask-image: radial-gradient(ellipse 80% 74% at 50% 42%, transparent 50%, black 94%);
+}
+.motion-glass__beads {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.motion-glass.is-on .motion-glass__beads {
+  animation: motion-frost-fade 1800ms ease-out both;
+}
+.motion-drop {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.motion-drop__trail {
+  position: absolute;
+  left: -1.25px;
+  top: 0;
+  width: 2.5px;
+  border-radius: 2px;
+  transform: scaleY(0);
+  transform-origin: top;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--bg) 70%, transparent), color-mix(in srgb, var(--bg) 35%, transparent));
+}
+.motion-drop__bead {
+  position: absolute;
+  left: -3.5px;
+  top: -4px;
+  width: 7px;
+  height: 8px;
+  border-radius: 50% 50% 50% 50% / 45% 45% 55% 55%;
+  background: radial-gradient(circle at 35% 35%, color-mix(in srgb, var(--ice) 18%, transparent), color-mix(in srgb, var(--ice) 46%, transparent));
 }
 
 /* ---------- Ice crystal (frost-crystal.js) ----------
@@ -221,13 +252,13 @@
 
 @media (prefers-reduced-motion: reduce) {
   html:not(.motion-recording) .motion-frost.is-on,
-  html:not(.motion-recording) .motion-frost-edge.is-on {
+  html:not(.motion-recording) .motion-glass.is-on .motion-glass__beads {
     animation: motion-frost-fade 400ms ease-out both;
   }
 }
 
 @media print {
   .motion-frost,
-  .motion-frost-edge,
+  .motion-glass,
   .motion-chill-dial { display: none; }
 }
