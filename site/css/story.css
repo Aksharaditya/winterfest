@@ -599,3 +599,30 @@
 }
 .st-card-title { font-weight: 500; letter-spacing: -0.03em; }
 .st-num { font-weight: 500; letter-spacing: -0.04em; }
+
+/* ---------- In their words: pull quotes on hairlines, not boxes ---------- */
+.st-quote {
+  padding: 1rem 0 0;
+  border: 0;
+  border-top: 1px solid var(--rule);
+  border-radius: 0;
+  background: none;
+  gap: 0.75rem;
+  align-content: start;
+}
+.st-quote:hover { border-color: var(--ice); }
+.st-meta { font-size: 0.75rem; color: var(--ink-dim); letter-spacing: 0; text-transform: uppercase; }
+.st-text {
+  font-size: clamp(1.125rem, 0.95rem + 0.55vw, 1.5rem);
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  overflow: hidden;
+}
+@media (min-width: 900px) {
+  .st-rows { gap: 2.5rem; }
+  .st-track .st-quote { width: 24rem; margin-right: 3rem; min-height: 9.5rem; }
+}
