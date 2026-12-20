@@ -396,22 +396,90 @@ function wallScreen() {
   ], { cls: "is-plain" });
 }
 
+// A phone shape drawn in CSS (no real phone's artwork) with the app running
+// live inside it. Wide screens only: on a phone the visitor just opens the app.
+function phoneFrame() {
+  const frame = h("iframe", { class: "st-phone-screen", title: "The app, running live in a phone-sized frame", src: "app.html", loading: "lazy" });
+  const clock = h("span", null, "9:41");
+  const tick = () => { clock.textContent = new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }).replace(/\s?[AP]M/i, ""); };
+  tick(); setInterval(tick, 20000);
+  const phone = h("div", { class: "st-phone", "data-r": "", style: "--d:2" },
+    h("div", { class: "st-phone-status", "aria-hidden": "true" }, clock,
+      h("span", { class: "st-phone-icons" }, h("span", { class: "st-phone-sig" }, h("i"), h("i"), h("i"), h("i")), h("span", { class: "st-phone-batt" }))),
+    frame);
+  // Room for the drawn status bar and home indicator, as a phone's own safe areas give.
+  frame.addEventListener("load", () => {
+    try {
+      const doc = frame.contentDocument;
+      const style = doc.createElement("style");
+      style.textContent = "html { scrollbar-width: none; } ::-webkit-scrollbar { display: none; }" +
+        " .topbar { padding-top: 50px !important; height: calc(var(--bar, 3.75rem) + 50px) !important; }" +
+        " main { padding-top: calc(var(--bar, 3.75rem) + 50px + 1.25rem) !important; }" +
+        " .tabbar { padding-bottom: calc(0.25rem + 28px) !important; }" +
+        " body.is-app main { padding-bottom: calc(5.5rem + 28px) !important; }";
+      doc.head.append(style);
+    } catch (error) {
+      // the frame still shows the app without the extra room
+    }
+  });
+  const fit = () => { phone.style.zoom = Math.min(1, Math.max(0.45, (window.innerHeight - 150) / 960)).toFixed(3); };
+  fit(); window.addEventListener("resize", fit);
+  return { phone, frame };
+}
+
 function kitScreen() {
   const card = (href, ic, title, line, main) => h("a", { class: `st-card${main ? " is-main" : ""}`, href },
     icon(ic, "st-icon st-icon-lg"),
     h("span", { class: "st-card-title" }, title),
     h("span", { class: "st-card-line" }, line),
     icon("arrow", "st-icon st-card-go"));
-  const kids = [
-    label("The kit", 0),
-    claim("Check yourself *before you go out.*", 1),
-    h("div", { class: "st-kit", "data-r": "", style: "--d:2" },
-      card("app.html", "hand", "Umbles Test", "Your hands against your own warm baseline", true),
-      card("frost.html", "clock", "Frostbite clock", "Wind chill where you are, and how long bare skin has"),
-      card("car.html", "car", "Stuck in the car", "The official steps and an engine timer. Works with no signal"),
-      card("crew.html", "crew", "Crew board", "Check a whole crew against their own warm baselines")),
+  const cards = [
+    card("app.html", "hand", "Umbles Test", "Your hands against your own warm baseline", true),
+    card("frost.html", "clock", "Frostbite clock", "Wind chill where you are, and how long bare skin has"),
+    card("car.html", "car", "Stuck in the car", "The official steps and an engine timer. Works with no signal"),
+    card("crew.html", "crew", "Crew board", "Check a whole crew against their own warm baselines"),
   ];
-  return screen("st-kit", "The kit", kids, { photo: "crew" });
+  const kit = h("div", { class: "st-kit", "data-r": "", style: "--d:2" }, cards);
+  if (!wide.matches) {
+    return screen("st-kit", "The kit", [label("The kit", 0), claim("Check yourself *before you go out.*", 1), kit], { photo: "crew" });
+  }
+  // Wide screens: the cards drive a live phone beside them.
+  const { phone, frame } = phoneFrame();
+  const pick = (chosen) => cards.forEach((c) => c.classList.toggle("is-main", c === chosen));
+  cards.forEach((c) => c.addEventListener("click", (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    frame.src = c.getAttribute("href");
+    pick(c);
+  }));
+  const kids = [
+    h("div", { class: "st-show" },
+      h("div", { class: "st-show-text" },
+        label("The kit, live", 0),
+        claim("Four tools. *Try them here.*", 1),
+        kit,
+        h("a", { class: "st-on", href: "app.html", "data-r": "", style: "--d:3" }, "Open it on your own phone", icon("arrow"))),
+      phone),
+  ];
+  return screen("st-kit", "The kit", kids, { cls: "is-plain is-show" });
+}
+
+function reportsScreen() {
+  const card = (href, ic, title, line) => h("a", { class: "st-card", href },
+    icon(ic, "st-icon st-icon-lg"),
+    h("span", { class: "st-card-title" }, title),
+    h("span", { class: "st-card-line" }, line),
+    icon("arrow", "st-icon st-card-go"));
+  const kids = [
+    label("The reports", 0),
+    claim("Read the record *yourself.*", 1),
+    h("div", { class: "st-kit st-reports", "data-r": "", style: "--d:2" },
+      card("record.html", "file", "The record", "Deaths, where people died and NOAA's own accounts, state by state"),
+      card("record.html#texas", "open", "Texas, February 2021", "What the state confirmed and what NOAA's record holds"),
+      card("record.html#illinois", "home", "Cook County", "The medical examiner's cold cases beside the storm record"),
+      card("method.html", "hand", "How it works", "What the test measures, the studies, and what it cannot tell you")),
+  ];
+  return screen("st-reports", "Reports", kids, { cls: "is-plain" });
 }
 
 function closeScreen(sources) {
@@ -568,6 +636,7 @@ async function build() {
   if (states && Array.isArray(states.states)) add(safe(wordsScreen, states, words));
   if (wide.matches) add(safe(wallScreen));
   add(safe(kitScreen));
+  add(safe(reportsScreen));
 
   const sources = [];
   const src = (summary && summary.source) || (states && states.source);
