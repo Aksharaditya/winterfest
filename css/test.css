@@ -913,3 +913,10 @@ body.is-app .crew-empty {
   .topbar:has(.nav-app) .mark { font-size: 0; gap: 0; }
   .topbar:has(.nav-app) .topnav { gap: 0.875rem; align-items: center; }
 }
+
+/* ---------- Polish: browser surfaces in the palette ---------- */
+body.is-app ::selection { background: rgb(170 182 232 / 0.35); color: var(--ink); }
+body.is-app input, body.is-app textarea { caret-color: var(--ice); }
+html:has(body.is-app) { scrollbar-color: var(--rule) var(--bg); }
+/* With the kicker gone, the headline opens the screen. */
+body.is-app #u-start h1 { margin-top: 0.25rem; }
