@@ -444,3 +444,45 @@ main.page > .photo-band { margin-top: 3rem; }
 .is-doc .m-measures h3 { font-size: 1.125rem; line-height: 1.25; }
 .is-doc .m-measures p { margin-top: 0.25rem; color: var(--ink-dim); font-size: 0.9375rem; line-height: 1.45; }
 .is-doc .m-measures .m-score { color: var(--ice); font-family: var(--mono); font-size: 0.8125rem; letter-spacing: -0.02em; }
+
+/* ---------- Editorial photo bands ----------
+   Learned from Red Ledger's story and Chambres d'Amis: a photo is never a box.
+   It runs edge to edge, fades into the page at the top and bottom, and its
+   credit sits under it in small type, like a magazine caption. */
+main.page > .photo-band,
+.photo-band {
+  margin: 3.5rem calc(50% - 50vw) 0;
+  aspect-ratio: auto;
+  border-radius: 0;
+  background: none;
+}
+.photo-band img {
+  width: 100%;
+  height: clamp(15rem, 64vw, 34rem);
+  object-fit: cover;
+  border-radius: 0;
+  outline: 0;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 80%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 80%, transparent 100%);
+}
+.photo-band figcaption {
+  position: static;
+  max-width: 44rem;
+  margin: 0.25rem auto 0;
+  padding: 0 var(--gutter);
+  background: none;
+  text-shadow: none;
+  color: var(--ink-faint);
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+}
+/* A photo frame is never glass: no backdrop blur, no shadow, so no box edge. */
+.photo, .photo-band, .photo-hero, .u-backdrop {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+  border: 0;
+}
+.photo-band img { object-position: 50% 32%; }
