@@ -1,0 +1,125 @@
+{
+ "years": [
+  "2014",
+  "2026"
+ ],
+ "medical_examiner": {
+  "total": 708,
+  "by_month": {
+   "1": 202,
+   "2": 126,
+   "3": 72,
+   "4": 26,
+   "5": 9,
+   "6": 2,
+   "9": 2,
+   "10": 26,
+   "11": 86,
+   "12": 157
+  },
+  "by_sex": {
+   "Female": 152,
+   "Male": 556
+  },
+  "by_age_band": {
+   "0-17": 2,
+   "18-39": 109,
+   "40-59": 280,
+   "60-79": 242,
+   "80+": 72,
+   "Unknown": 3
+  },
+  "source": {
+   "name": "Cook County Medical Examiner Case Archive",
+   "url": "https://datacatalog.cookcountyil.gov/d/cjeq-bs86",
+   "licence": "Public Domain (as stated on the dataset)",
+   "fetched": "2026-12-20",
+   "note": "Counts of cases the Medical Examiner flagged as cold related. Counts only: no case rows are stored."
+  }
+ },
+ "noaa": {
+  "illinois_total": 83,
+  "cook_county_total": 33
+ },
+ "by_year": [
+  {
+   "year": "2014",
+   "medical_examiner_cook_county": 14,
+   "noaa_illinois": 25,
+   "noaa_cook_county": 17
+  },
+  {
+   "year": "2015",
+   "medical_examiner_cook_county": 23,
+   "noaa_illinois": 14,
+   "noaa_cook_county": 7
+  },
+  {
+   "year": "2016",
+   "medical_examiner_cook_county": 31,
+   "noaa_illinois": 10,
+   "noaa_cook_county": 4
+  },
+  {
+   "year": "2017",
+   "medical_examiner_cook_county": 33,
+   "noaa_illinois": 2,
+   "noaa_cook_county": 0
+  },
+  {
+   "year": "2018",
+   "medical_examiner_cook_county": 57,
+   "noaa_illinois": 4,
+   "noaa_cook_county": 3
+  },
+  {
+   "year": "2019",
+   "medical_examiner_cook_county": 76,
+   "noaa_illinois": 6,
+   "noaa_cook_county": 0
+  },
+  {
+   "year": "2020",
+   "medical_examiner_cook_county": 83,
+   "noaa_illinois": 4,
+   "noaa_cook_county": 0
+  },
+  {
+   "year": "2021",
+   "medical_examiner_cook_county": 83,
+   "noaa_illinois": 5,
+   "noaa_cook_county": 1
+  },
+  {
+   "year": "2022",
+   "medical_examiner_cook_county": 112,
+   "noaa_illinois": 1,
+   "noaa_cook_county": 0
+  },
+  {
+   "year": "2023",
+   "medical_examiner_cook_county": 55,
+   "noaa_illinois": 0,
+   "noaa_cook_county": 0
+  },
+  {
+   "year": "2024",
+   "medical_examiner_cook_county": 56,
+   "noaa_illinois": 6,
+   "noaa_cook_county": 1
+  },
+  {
+   "year": "2025",
+   "medical_examiner_cook_county": 44,
+   "noaa_illinois": 6,
+   "noaa_cook_county": 0
+  },
+  {
+   "year": "2026",
+   "medical_examiner_cook_county": 41,
+   "noaa_illinois": 0,
+   "noaa_cook_county": 0
+  }
+ ],
+ "note": "These records count different things. The Medical Examiner flags any death in Cook County where cold was a factor, on any day. NOAA's record lists deaths that forecast offices tied to a recorded storm or cold event. The comparison shows how many cold deaths happen outside that record, not an error in either one. NOAA's Cook County figure is matched by zone name."
+}
