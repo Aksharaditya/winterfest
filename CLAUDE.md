@@ -31,7 +31,7 @@ Lag Phase used a static site: plain HTML, CSS and vanilla JavaScript in a `site/
 
 ## Design rules
 Read `DESIGN.md` before any visual change and keep it up to date with what Akshar approves or rejects. Banned outright:
-- Default fonts (Inter, Roboto, Arial). This project is Geist Serif with Geist Mono.
+- Default-looking type (Roboto, Arial, plain Inter at 400/700). On 21 Dec Akshar approved the pair from his Red Ledger editorial site: Inter in capitals at weight 500 for headlines, one phrase in Instrument Serif italic, Geist Mono for labels, Geist Serif for the wordmark only.
 - Purple or indigo gradients, glowing orbs, auras, gradient headlines. Flat surfaces; the one action colour is for things you can tap.
 - Bento grids, a rounded card around every piece of text, heavy left borders, emoji as icons.
 - Fake social proof: no placeholder metrics, no invented testimonials.

@@ -225,3 +225,9 @@ Dated entries of what the AI tools wrote and what Akshar wrote or decided. Times
 - Akshar sent a list of AI design tropes to ban and asked for it to be done. AI wrote `DESIGN.md` (his approved fonts, colours, radii, motion and every pattern he rejected) and a "Design rules" section in `CLAUDE.md`. Checked the site against the list: no default fonts, no emoji, no fake metrics, headlines are solid colour.
 - Akshar asked for the main website to show off everything: "the showoff reports and all iphone thing everything". AI wrote a new website screen with the app running live inside a phone shape drawn in CSS (laptop widths; the four tool cards switch what the phone shows) and a "Reports" screen linking the record, Texas 2021, Cook County and the method page (`site/js/story.js`, `site/css/story.css`). Checked at 1280 px and 375 px. Render copy redeployed by hand from the dashboard.
 - AI wrote (Better ui chat): an editorial start screen for the app (headline set on the photo, the four parts as a row of seconds with hairlines, no boxes) and matching type on the result screen. Start screen checked at 375 px.
+
+## 21 Dec 2026, about 02:05 IST: fonts changed
+- Akshar decided to switch to the fonts of his Red Ledger editorial site ("copy the fonts from editorial site", "Yes, switch fonts", and "change it"). This reverses his earlier choice of Geist Serif.
+- AI wrote (Better ui chat): Inter in capitals at weight 500 for headlines, one phrase per headline in Instrument Serif italic, on the app, record and method pages. Font files are the original OFL releases; licences are in `site/fonts/`.
+- AI wrote: the same type on the website story (`site/css/story.css`), plus the CREDITS, DESIGN.md and CLAUDE.md updates.
+- Checked at 375 px: website title and Texas screen, frostbite page, app start. No sideways scroll, no headline overflow. Not checked at 1280 px by me, and not on a real phone.

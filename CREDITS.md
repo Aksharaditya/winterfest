@@ -15,7 +15,9 @@ Libraries, data sources, fonts and icons used, with licences. Updated as things 
 | Tabler Icons 3.60.0 (`site/img/icons/github.svg` only) | The GitHub mark | MIT; licence in `site/img/icons/LICENSE-tabler.txt` | https://github.com/tabler/tabler-icons |
 | Pillow Python library (build time only) | Drew the PNG home-screen icons | MIT-CMU | https://github.com/python-pillow/Pillow |
 | Motion layer (`site/js/motion/`, `site/css/motion.css`) | Countdown ring, ripples, snow | Written for this project, no outside library | |
-| Geist Serif and Geist Mono (Vercel, with basement.studio) | All text on the site | SIL Open Font Licence 1.1; licence text in `site/fonts/Geist-OFL.txt`; original files | https://github.com/vercel/geist-font |
+| Geist Serif and Geist Mono (Vercel, with basement.studio) | The wordmark (Geist Serif); labels, units and photo credits (Geist Mono) | SIL Open Font Licence 1.1; licence text in `site/fonts/Geist-OFL.txt`; original files | https://github.com/vercel/geist-font |
+| Inter (The Inter Project Authors) | Headlines and text | SIL Open Font Licence 1.1; licence text in `site/fonts/Inter-OFL.txt`; original file | https://github.com/rsms/inter |
+| Instrument Serif (The Instrument Serif Project Authors) | The italic phrase in each headline | SIL Open Font Licence 1.1; licence text in `site/fonts/InstrumentSerif-OFL.txt`; original file | https://github.com/Instrument/instrument-serif |
 
 ## Photographs
 Each licence was checked on the photo's Wikimedia Commons page. Five are works of the US federal government, in the public domain; one is CC0. They are resized and cropped by the page, and faded at the bottom edge.

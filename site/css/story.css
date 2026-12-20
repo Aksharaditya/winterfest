@@ -579,3 +579,23 @@
 /* Cards sit in palette 2's raised blue, not the old navy. */
 .st-card { background: rgb(14 42 56 / 0.72); }
 .st-card:hover { border-color: var(--ice); background: rgb(14 42 56 / 0.92); }
+
+/* ---------- Editorial type (21 Dec): Inter capitals, one phrase in Instrument Serif italic ---------- */
+.st-h1, .st-claim {
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+}
+.st-h1 { font-size: clamp(2.5rem, 1.2rem + 6vw, 7.5rem); max-width: 14ch; }
+.st-claim { font-size: clamp(2rem, 1.1rem + 3.2vw, 4.25rem); max-width: 20ch; }
+.st-claim em, .st-h1 em {
+  font-family: var(--serif-accent, "Instrument Serif", Georgia, serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.08em;
+  text-transform: none;
+  letter-spacing: -0.01em;
+}
+.st-card-title { font-weight: 500; letter-spacing: -0.03em; }
+.st-num { font-weight: 500; letter-spacing: -0.04em; }

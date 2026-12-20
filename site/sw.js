@@ -4,7 +4,7 @@
 // network and the fresh copy is saved. Only when the network fails is the
 // saved copy used. So an online visitor never gets a stale page from here.
 
-const CACHE = "umbles-v34";
+const CACHE = "umbles-v36";
 const CORE = [
   "./",
   "index.html",
@@ -40,6 +40,8 @@ const CORE = [
   "data/guidance.json",
   "fonts/GeistSerif-Regular.woff2",
   "fonts/GeistMono-Variable.woff2",
+  "fonts/Inter-Variable.woff2",
+  "fonts/InstrumentSerif-Italic.woff2",
   "css/test.css",
   "css/pages.css",
   "css/motion.css",
