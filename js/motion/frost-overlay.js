@@ -27,82 +27,68 @@ function readColour(name, fallback) {
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 }
 
+// The frost is built as a list of short strokes, each with the time it
+// forms (its distance from where its fern started). The result screen draws
+// them all at once; the start screen draws them in order, so the frost grows.
+const STEP = 6; // longest stroke, in px: long stems are cut up so growth is smooth
+
+function colour(rgb, alpha) {
+  return `rgb(${rgb[0]} ${rgb[1]} ${rgb[2]} / ${alpha.toFixed(3)})`;
+}
+
 // One frost fern: a stem that splits at 60 degrees, like ice crystals do,
 // with each side branch shorter than the last. `fade(x, y)` is 1 at the
 // screen edge and 0 at the inner end of the frost band; nothing grows past it.
-function fern(ctx, random, fade, x, y, angle, length, depth, alpha, rgb) {
+function fern(out, random, fade, x, y, angle, length, depth, alpha, rgb, t0) {
   if (length < 3 || depth < 0) return;
-  const ex = x + Math.cos(angle) * length;
-  const ey = y + Math.sin(angle) * length;
-  const strength = fade((x + ex) / 2, (y + ey) / 2);
-  if (strength <= 0) return;
-  ctx.strokeStyle = `rgb(${rgb[0]} ${rgb[1]} ${rgb[2]} / ${(alpha * strength).toFixed(3)})`;
-  ctx.lineWidth = Math.max(0.5, depth * 0.3 + 0.5);
-  ctx.beginPath();
-  ctx.moveTo(x, y);
-  ctx.lineTo(ex, ey);
-  ctx.stroke();
+  const cos = Math.cos(angle);
+  const sin = Math.sin(angle);
+  const width = Math.max(0.5, depth * 0.3 + 0.5);
+  const pieces = Math.max(1, Math.ceil(length / STEP));
+  for (let i = 0; i < pieces; i += 1) {
+    const d0 = (i / pieces) * length;
+    const d1 = ((i + 1) / pieces) * length;
+    const strength = fade(x + cos * (d0 + d1) / 2, y + sin * (d0 + d1) / 2);
+    if (strength <= 0) break;
+    out.push({
+      x1: x + cos * d0, y1: y + sin * d0, x2: x + cos * d1, y2: y + sin * d1,
+      style: colour(rgb, alpha * strength), width, t: t0 + d0,
+    });
+  }
   if (depth === 0) return;
   const splits = 2 + Math.floor(random() * 2);
   for (let i = 1; i <= splits; i += 1) {
     const at = (i / (splits + 1)) * (0.75 + random() * 0.2);
-    const bx = x + Math.cos(angle) * length * at;
-    const by = y + Math.sin(angle) * length * at;
+    const bx = x + cos * length * at;
+    const by = y + sin * length * at;
     const side = (1 - at) * length * (0.45 + random() * 0.2);
     const tilt = Math.PI / 3 + (random() - 0.5) * 0.2;
-    fern(ctx, random, fade, bx, by, angle - tilt, side, depth - 1, alpha * 0.85, rgb);
-    fern(ctx, random, fade, bx, by, angle + tilt, side * (0.7 + random() * 0.3), depth - 1, alpha * 0.85, rgb);
+    const t = t0 + length * at;
+    fern(out, random, fade, bx, by, angle - tilt, side, depth - 1, alpha * 0.85, rgb, t);
+    fern(out, random, fade, bx, by, angle + tilt, side * (0.7 + random() * 0.3), depth - 1, alpha * 0.85, rgb, t);
   }
 }
 
-// A small six-armed crystal resting in the frost band.
-function star(ctx, x, y, r, alpha, rgb) {
-  ctx.strokeStyle = `rgb(${rgb[0]} ${rgb[1]} ${rgb[2]} / ${alpha.toFixed(3)})`;
-  ctx.lineWidth = 0.8;
-  ctx.beginPath();
+// A small six-armed crystal resting in the frost band, as six strokes.
+function star(out, x, y, r, alpha, rgb, t) {
   for (let k = 0; k < 6; k += 1) {
     const a = (k * Math.PI) / 3;
-    ctx.moveTo(x, y);
-    ctx.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r);
+    out.push({ x1: x, y1: y, x2: x + Math.cos(a) * r, y2: y + Math.sin(a) * r, style: colour(rgb, alpha), width: 0.8, t });
   }
-  ctx.stroke();
 }
 
-function paint(level) {
-  const w = document.documentElement.clientWidth;
-  const h = window.innerHeight;
-  const dpr = Math.min(DPR_CAP, window.devicePixelRatio || 1);
-  canvas.width = Math.round(w * dpr);
-  canvas.height = Math.round(h * dpr);
-  const ctx = canvas.getContext("2d");
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.clearRect(0, 0, w, h);
-  ctx.lineCap = "round";
-
+// All the strokes for a screen of w by h px. `level` 0..1 is how frozen;
+// `scale` makes the band deeper (the start screen, where it sits behind text).
+function buildFrost(w, h, level, scale = 1) {
   const ice = readColour("--ice", [170, 182, 232]);
-  const ink = readColour("--ink", [220, 227, 236]);
+  const ink = readColour("--ink", [238, 242, 249]);
   const random = makeRandom(31);
-  const reach = Math.min(w, h) * (0.07 + 0.15 * level); // how far in the frost gets
+  const reach = Math.min(Math.min(w, h) * (0.07 + 0.15 * level), 120) * scale; // how far in the frost gets
   const fade = (x, y) => Math.max(0, 1 - Math.min(x, y, w - x, h - y) / reach);
-
-  // A cold haze along each edge, thickest at the corners where the edges meet.
-  const haze = (x0, y0, x1, y1) => {
-    const g = ctx.createLinearGradient(x0, y0, x1, y1);
-    g.addColorStop(0, `rgb(${ice[0]} ${ice[1]} ${ice[2]} / ${(0.14 * level).toFixed(3)})`);
-    g.addColorStop(1, `rgb(${ice[0]} ${ice[1]} ${ice[2]} / 0)`);
-    return g;
-  };
-  ctx.fillStyle = haze(0, 0, reach, 0);
-  ctx.fillRect(0, 0, reach, h);
-  ctx.fillStyle = haze(w, 0, w - reach, 0);
-  ctx.fillRect(w - reach, 0, reach, h);
-  ctx.fillStyle = haze(0, 0, 0, reach);
-  ctx.fillRect(0, 0, w, reach);
-  ctx.fillStyle = haze(0, h, 0, h - reach);
-  ctx.fillRect(0, h - reach, w, reach);
+  const out = [];
 
   // Ferns grow in from points along every edge; more of them, and longer,
-  // the more the score fell.
+  // the more frozen.
   const spacing = 60 - 22 * level;
   const edges = [
     { len: w, at: (s) => [s, 0], inward: Math.PI / 2 },
@@ -116,14 +102,14 @@ function paint(level) {
       const length = reach * (0.35 + random() * 0.45);
       const angle = edge.inward + (random() - 0.5) * 0.9;
       const rgb = random() < 0.3 ? ink : ice;
-      fern(ctx, random, fade, x, y, angle, length, 2, 0.2 + 0.25 * level, rgb);
+      fern(out, random, fade, x, y, angle, length, 2, 0.2 + 0.25 * level, rgb, random() * reach * 0.3);
     }
   }
   // The corners freeze first and furthest.
   const corners = [[0, 0, Math.PI / 4], [w, 0, (3 * Math.PI) / 4], [0, h, -Math.PI / 4], [w, h, (-3 * Math.PI) / 4]];
   for (const [x, y, angle] of corners) {
     for (let k = -1; k <= 1; k += 1) {
-      fern(ctx, random, fade, x, y, angle + k * 0.45, reach * (1.1 + random() * 0.3), 3, 0.24 + 0.3 * level, ice);
+      fern(out, random, fade, x, y, angle + k * 0.45, reach * (1.1 + random() * 0.3), 3, 0.24 + 0.3 * level, ice, 0);
     }
   }
   // A few loose crystals in the band.
@@ -134,8 +120,61 @@ function paint(level) {
     const depth = random() * reach * 0.7;
     const x = ex + Math.cos(edge.inward) * depth;
     const y = ey + Math.sin(edge.inward) * depth;
-    star(ctx, x, y, 2 + random() * 3, (0.2 + 0.3 * level) * fade(x, y), ink);
+    star(out, x, y, 2 + random() * 3, (0.2 + 0.3 * level) * fade(x, y), ink, depth * 1.2);
   }
+  out.sort((p, q) => p.t - q.t);
+  return { strokes: out, reach, ice, level };
+}
+
+function drawStrokes(ctx, strokes, from, to) {
+  for (let i = from; i < to; i += 1) {
+    const s = strokes[i];
+    ctx.strokeStyle = s.style;
+    ctx.lineWidth = s.width;
+    ctx.beginPath();
+    ctx.moveTo(s.x1, s.y1);
+    ctx.lineTo(s.x2, s.y2);
+    ctx.stroke();
+  }
+}
+
+// Size the canvas to the screen and draw the cold haze along each edge,
+// thickest at the corners where the edges meet. Returns the context.
+function prepare(target, frost, w, h, hazeAlpha) {
+  const dpr = Math.min(DPR_CAP, window.devicePixelRatio || 1);
+  target.width = Math.round(w * dpr);
+  target.height = Math.round(h * dpr);
+  const ctx = target.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+  ctx.lineCap = "round";
+  const { reach, ice } = frost;
+  const haze = (x0, y0, x1, y1) => {
+    const g = ctx.createLinearGradient(x0, y0, x1, y1);
+    g.addColorStop(0, colour(ice, hazeAlpha));
+    g.addColorStop(1, colour(ice, 0));
+    return g;
+  };
+  ctx.fillStyle = haze(0, 0, reach, 0);
+  ctx.fillRect(0, 0, reach, h);
+  ctx.fillStyle = haze(w, 0, w - reach, 0);
+  ctx.fillRect(w - reach, 0, reach, h);
+  ctx.fillStyle = haze(0, 0, 0, reach);
+  ctx.fillRect(0, 0, w, reach);
+  ctx.fillStyle = haze(0, h, 0, h - reach);
+  ctx.fillRect(0, h - reach, w, reach);
+  return ctx;
+}
+
+function screenSize() {
+  return [document.documentElement.clientWidth, window.innerHeight];
+}
+
+function paint(level) {
+  const [w, h] = screenSize();
+  const frost = buildFrost(w, h, level);
+  const ctx = prepare(canvas, frost, w, h, 0.14 * level);
+  drawStrokes(ctx, frost.strokes, 0, frost.strokes.length);
 }
 
 function hide() {
@@ -186,4 +225,106 @@ export function initFrostOverlay() {
   document.addEventListener("umbles:phase", (event) => {
     if ((event.detail || {}).phase !== "result") hide();
   });
+}
+
+// ---------- The start screen: frost forming on the glass ----------
+// Behind the content (the headline stays sharp), over the backdrop photo. It
+// grows slowly in from the edges, corners first and furthest, over about
+// seven seconds, then holds still: no drawing after that. Each frame draws
+// only the strokes that formed since the last one. Under reduced motion it is
+// drawn complete and fades in.
+
+const GROW_MS = 7000;
+const START_LEVEL = 1;
+const START_SCALE = 1.8;
+
+export function initStartFrost() {
+  const start = document.getElementById("u-start");
+  if (!start) return;
+  let layer = null;
+  let raf = 0;
+  let safety = 0;
+  let leaveTimer = 0;
+  let shown = false;
+
+  function stop() {
+    window.cancelAnimationFrame(raf);
+    window.clearTimeout(safety);
+  }
+
+  function grow(animate) {
+    if (!layer) {
+      layer = document.createElement("canvas");
+      layer.className = "motion-frost motion-frost--start";
+      layer.setAttribute("aria-hidden", "true");
+      document.body.append(layer);
+    }
+    stop();
+    window.clearTimeout(leaveTimer);
+    layer.hidden = false;
+    layer.classList.remove("is-leaving");
+    const [w, h] = screenSize();
+    const frost = buildFrost(w, h, START_LEVEL, START_SCALE);
+    const ctx = prepare(layer, frost, w, h, 0.2);
+    const strokes = frost.strokes;
+    const total = strokes.length ? strokes[strokes.length - 1].t : 0;
+    let drawn = 0;
+    const finish = () => {
+      stop();
+      drawStrokes(ctx, strokes, drawn, strokes.length);
+      drawn = strokes.length;
+    };
+    if (!animate || !motionAllowed()) finish();
+    else {
+      const began = performance.now();
+      const frame = (now) => {
+        const p = Math.min(1, (now - began) / GROW_MS);
+        const reached = total * (1 - Math.pow(1 - p, 1.8)); // fast at first, then slow
+        let next = drawn;
+        while (next < strokes.length && strokes[next].t <= reached) next += 1;
+        drawStrokes(ctx, strokes, drawn, next);
+        drawn = next;
+        if (p < 1) raf = window.requestAnimationFrame(frame);
+        else finish();
+      };
+      raf = window.requestAnimationFrame(frame);
+      safety = window.setTimeout(finish, GROW_MS + 400); // complete even with no frames
+    }
+    if (!shown) {
+      layer.classList.remove("is-on", "is-still");
+      if (!motionAllowed()) layer.classList.add("is-still");
+      void layer.offsetWidth;
+      layer.classList.add("is-on");
+    }
+    shown = true;
+  }
+
+  function leave() {
+    if (!layer || !shown) return;
+    shown = false;
+    stop();
+    layer.classList.remove("is-on");
+    layer.classList.add("is-leaving");
+    leaveTimer = window.setTimeout(() => {
+      layer.classList.remove("is-leaving");
+      layer.hidden = true;
+    }, 320);
+  }
+
+  document.addEventListener("umbles:phase", (event) => {
+    if ((event.detail || {}).phase === "start") {
+      if (!shown) grow(true);
+    } else {
+      leave();
+    }
+  });
+  // A new screen size: redraw it complete, without growing again.
+  let resizeTimer = 0;
+  window.addEventListener("resize", () => {
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(() => {
+      if (shown) grow(false);
+    }, 200);
+  });
+  if (!start.hidden) grow(true);
 }
