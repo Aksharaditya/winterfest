@@ -219,7 +219,11 @@ button.quiet:hover { border-color: var(--ink-faint); }
 
 /* ---------- Start ---------- */
 
-#u-start { gap: 1.125rem; }
+#u-start { gap: 1rem; }
+/* Grouping: label sits with its title, the note with its button, the steps apart. */
+#u-start h1 { margin-top: -0.5rem; }
+#u-baseline-note { margin-top: -0.5rem; }
+#u-start .steps { margin-top: 1rem; }
 
 #u-start h1 {
   font-family: var(--display);
@@ -232,7 +236,7 @@ button.quiet:hover { border-color: var(--ink-faint); }
 
 .lead { font-size: 1.125rem; line-height: 1.45; color: var(--ink); max-width: 30rem; }
 
-#u-begin { min-height: 4.25rem; font-size: 1.125rem; margin-top: 0.25rem; }
+#u-begin { min-height: 4.25rem; font-size: 1.125rem; margin-top: 0.5rem; }
 
 .steps {
   list-style: none;
@@ -246,14 +250,14 @@ button.quiet:hover { border-color: var(--ink-faint); }
   grid-template-columns: 2.25rem 1fr auto;
   align-items: baseline;
   gap: 0.5rem;
-  padding: 0.875rem 0;
+  padding: 0.75rem 0;
   border-bottom: 1px solid var(--rule);
 }
 .steps li::before {
   content: "0" counter(step);
   font-family: var(--mono);
   font-size: 0.8125rem;
-  color: var(--ice);
+  color: var(--ink-faint);
 }
 .steps span { color: var(--ink-faint); font-family: var(--mono); font-size: 0.8125rem; }
 
@@ -265,7 +269,7 @@ button.quiet:hover { border-color: var(--ink-faint); }
     display: flex;
     gap: 1rem;
     align-items: center;
-    padding: 0.875rem;
+    padding: 1rem;
     border: 1px solid var(--rule);
     border-radius: 1rem;
     background: var(--bg-raised);
@@ -294,7 +298,7 @@ button.quiet:hover { border-color: var(--ink-faint); }
 #u-tap-pad, #u-stage {
   flex: 1;
   min-height: 55svh;
-  border: 1px solid rgb(169 216 255 / 0.45);
+  border: 1px solid rgb(169 216 255 / 0.22);
   border-radius: 1.75rem;
   touch-action: none;
   user-select: none;
@@ -335,7 +339,7 @@ main:has(#u-countdown:not([hidden]), #u-tap:not([hidden]), #u-point:not([hidden]
 
 /* ---------- Result ---------- */
 
-#u-result { gap: 0.875rem; }
+#u-result { gap: 1rem; }
 #u-headline { margin-top: 0.25rem; }
 #u-result[data-band="slower"] #u-headline,
 #u-result[data-band="much-slower"] #u-headline { color: var(--signal); }
@@ -348,7 +352,7 @@ main:has(#u-countdown:not([hidden]), #u-tap:not([hidden]), #u-point:not([hidden]
   grid-template-columns: 1fr auto;
   column-gap: 1rem;
   row-gap: 0.125rem;
-  padding: 0.875rem 0;
+  padding: 0.75rem 0;
   border-bottom: 1px solid var(--rule);
 }
 .u-row-label { font-weight: 600; }
@@ -368,21 +372,18 @@ main:has(#u-countdown:not([hidden]), #u-tap:not([hidden]), #u-point:not([hidden]
 
 #u-advice { display: grid; gap: 0.75rem; }
 #u-advice h3 {
-  font-size: 0.75rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 0.875rem;
   color: var(--ink-dim);
-  font-weight: 600;
+  font-weight: 500;
 }
 #u-advice blockquote {
   margin: 0;
-  padding: 0.875rem 1rem;
+  padding: 0.75rem 1rem;
   background: var(--bg-raised);
   border: 1px solid var(--rule);
-  border-left: 3px solid var(--signal);
   border-radius: 0.75rem;
 }
-#u-advice blockquote p + p { margin-top: 0.375rem; }
+#u-advice blockquote p + p { margin-top: 0.5rem; }
 
 #u-record-line {
   padding: 1rem;
@@ -395,11 +396,9 @@ main:has(#u-countdown:not([hidden]), #u-tap:not([hidden]), #u-point:not([hidden]
 #u-weather-result { margin-top: -0.25rem; }
 
 #u-history h3 {
-  font-size: 0.75rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 0.875rem;
   color: var(--ink-dim);
-  font-weight: 600;
+  font-weight: 500;
   margin-bottom: 0.5rem;
 }
 #u-history ol {
@@ -409,7 +408,7 @@ main:has(#u-countdown:not([hidden]), #u-tap:not([hidden]), #u-point:not([hidden]
   font-size: 0.8125rem;
   color: var(--ink-dim);
 }
-#u-history li { padding: 0.375rem 0; border-bottom: 1px solid var(--rule); }
+#u-history li { padding: 0.5rem 0; border-bottom: 1px solid var(--rule); }
 
 /* ---------- Error and footer ---------- */
 
