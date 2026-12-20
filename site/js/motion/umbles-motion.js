@@ -38,13 +38,15 @@ function ringMarkup() {
     ticks += `<line x1="100" y1="3" x2="100" y2="${long ? 13 : 8}" transform="rotate(${i * 6} 100 100)"${long ? ' class="is-long"' : ""}/>`;
   }
   return (
+    '<div class="motion-ring__body">' +
     '<div class="motion-ring__orb"></div>' +
     `<svg class="motion-ring__ticks" viewBox="0 0 200 200" focusable="false">${ticks}</svg>` +
     '<svg class="motion-ring__dial" viewBox="0 0 200 200" focusable="false">' +
     `<circle class="motion-ring__track" cx="100" cy="100" r="${RADIUS}"/>` +
     `<circle class="motion-ring__arc" cx="100" cy="100" r="${RADIUS}" transform="rotate(-90 100 100)" ` +
     `stroke-dasharray="${CIRCUMFERENCE.toFixed(2)}" stroke-dashoffset="0"/>` +
-    "</svg>"
+    "</svg>" +
+    "</div>"
   );
 }
 
@@ -58,6 +60,9 @@ export function initUmblesMotion() {
   ring.classList.add("motion-ring");
   ring.innerHTML = ringMarkup();
   const arc = ring.querySelector(".motion-ring__arc");
+  // Entrances spin and zoom this inner layer. The outer box never moves or
+  // scales and clips what is inside it, so the ring can't widen the page.
+  const body = ring.querySelector(".motion-ring__body");
 
   let phase = null;
   let drainAnimation = null;
@@ -165,6 +170,10 @@ export function initUmblesMotion() {
 
   function placeAround(box, size) {
     if (!box || !box.width) return false;
+    // Never past the right edge of the screen (the left side may bleed off).
+    const viewWidth = document.documentElement.clientWidth;
+    const centreX = box.left + box.width / 2;
+    size = Math.max(60, Math.min(size, Math.floor(2 * (viewWidth - centreX)) - 2));
     ring.style.position = "absolute";
     ring.style.width = size + "px";
     ring.style.height = size + "px";
@@ -232,34 +241,52 @@ export function initUmblesMotion() {
   }
 
   // ---- Entrances. Blur only where nothing is being timed.
+  // Every entrance grows from smaller, so nothing is clipped by the ring's box.
   function enter(blur) {
-    if (!canAnimate(ring)) return;
-    const from = { opacity: 0, transform: "scale(1.35)" };
+    if (!canAnimate(body)) return;
+    const from = { opacity: 0, transform: "scale(0.72)" };
     const to = { opacity: 1, transform: "none" };
     if (blur) {
       from.filter = "blur(8px)";
       to.filter = "blur(0px)";
     }
-    ring.animate([from, to], { duration: 380, easing: EASE_OUT });
+    body.animate([from, to], { duration: 380, easing: EASE_OUT });
   }
 
   function spinIn() {
-    if (!canAnimate(ring)) return;
-    ring.animate(
+    if (!canAnimate(body)) return;
+    body.animate(
       [
-        { opacity: 0, transform: "rotate(-160deg) scale(1.5)", filter: "blur(10px)" },
+        { opacity: 0, transform: "rotate(-160deg) scale(0.55)", filter: "blur(10px)" },
         { opacity: 1, transform: "none", filter: "blur(0px)" },
       ],
       { duration: 1100, easing: "cubic-bezier(0.12, 0.9, 0.2, 1)" },
     );
   }
 
+  // Ripples and lock-on rings belong to the tap and pointing parts only. On any
+  // other screen they are stopped and hidden at once.
+  function clearTapEffects(allowed) {
+    for (const slot of ripples) {
+      if (slot.animation) slot.animation.cancel();
+      slot.animation = null;
+      slot.el.style.visibility = allowed ? "" : "hidden";
+    }
+    for (const lock of document.querySelectorAll(".motion-target-lock")) {
+      if (typeof lock.getAnimations === "function") {
+        for (const animation of lock.getAnimations()) animation.cancel();
+      }
+      lock.style.visibility = allowed ? "" : "hidden";
+    }
+  }
+
   function apply(next, detail) {
     phase = next;
     // Drop any entrance still running from the previous screen.
-    if (typeof ring.getAnimations === "function") {
-      for (const animation of ring.getAnimations()) animation.cancel();
+    if (typeof body.getAnimations === "function") {
+      for (const animation of body.getAnimations()) animation.cancel();
     }
+    clearTapEffects(next === "tap" || next === "point");
     setSnowWanted(SNOW_PHASES.has(next));
     ring.dataset.phase = next || "";
     stopDrain();
@@ -280,10 +307,10 @@ export function initUmblesMotion() {
       drain(detail.durationMs, detail.startedAt);
       // A short quarter-turn in that starts half visible, so the ring reads
       // clearly from the first frame even if the phone drops frames.
-      if (canAnimate(ring)) {
-        ring.animate(
+      if (canAnimate(body)) {
+        body.animate(
           [
-            { opacity: 0.5, transform: "rotate(-90deg) scale(1.12)" },
+            { opacity: 0.5, transform: "rotate(-90deg) scale(0.88)" },
             { opacity: 1, transform: "none" },
           ],
           { duration: 600, easing: EASE_OUT },
@@ -361,7 +388,9 @@ export function initUmblesMotion() {
       if (!canAnimate(countdownNumber)) return;
       countdownNumber.animate(
         [
-          { transform: "scale(1.7)", filter: "blur(6px)", opacity: 0 },
+          // Grows in from smaller: a scale-up on a full-width line would poke
+          // past the screen edge and widen the page.
+          { transform: "scale(0.6)", filter: "blur(6px)", opacity: 0 },
           { transform: "none", filter: "blur(0px)", opacity: 1 },
         ],
         { duration: 420, easing: EASE_OUT },
