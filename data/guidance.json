@@ -1,0 +1,68 @@
+{
+ "note": "Official safety guidance, quoted word for word from US federal government pages read on 20 Dec 2026. This site did not write any of this advice. It is general guidance, not medical advice. In an emergency in the US, call 911.",
+ "sources": {
+  "nws-during": {"publisher": "National Weather Service (NOAA)", "title": "What To Do If You're Caught in a Winter Storm", "url": "https://www.weather.gov/safety/winter-during"},
+  "nws-avalanche": {"publisher": "National Weather Service (NOAA)", "title": "Avalanche Safety", "url": "https://www.weather.gov/safety/winter-avalanche"},
+  "nws-coldwater": {"publisher": "National Weather Service (NOAA)", "title": "Cold Water Hazards and Safety", "url": "https://www.weather.gov/safety/coldwater"},
+  "nhtsa": {"publisher": "National Highway Traffic Safety Administration", "title": "Winter Weather Driving Tips", "url": "https://www.nhtsa.gov/winter-driving-tips"},
+  "cdc": {"publisher": "Centers for Disease Control and Prevention", "title": "Safety Guidelines: During & After a Winter Storm", "url": "https://www.cdc.gov/winter-weather/safety/stay-safe-during-after-a-winter-storm-safety.html"},
+  "ready": {"publisher": "FEMA, Ready.gov", "title": "Winter Weather", "url": "https://www.ready.gov/winter-weather"},
+  "nps": {"publisher": "National Park Service", "title": "Be Winter Ready For Your Adventure", "url": "https://www.nps.gov/articles/winterweather.htm"}
+ },
+ "groups": [
+  {
+   "id": "vehicle",
+   "label": "In a vehicle",
+   "noaa_places": ["Vehicle/Towed Trailer"],
+   "quotes": [
+    {"text": "Stay in the vehicle!", "source": "nws-during"},
+    {"text": "If you leave your vehicle, you will become disoriented quickly in wind-driven snow and cold.", "source": "nws-during"},
+    {"text": "While running the motor, open the window a little for fresh air to avoid carbon monoxide poisoning.", "source": "nws-during"},
+    {"text": "Clear any snow from your exhaust pipe and run your car only sporadically — just long enough to stay warm.", "source": "nhtsa"},
+    {"text": "Stay off roads if at all possible. If trapped in your car, then stay inside.", "source": "ready"}
+   ]
+  },
+  {
+   "id": "outside",
+   "label": "Outside",
+   "noaa_places": ["Outside/Open Areas", "Ball Field", "Under Tree", "Golfing", "Heavy Equipment/Construction"],
+   "quotes": [
+    {"text": "Do not ignore shivering—it's an important first sign that your body is losing heat.", "source": "cdc"},
+    {"text": "Avoid overexertion such as shoveling heavy snow, pushing a car or walking in deep snow if you are not in good health.", "source": "nws-during"},
+    {"text": "Build a lean-to, windbreak or snow cave for protection from the wind.", "source": "nws-during"},
+    {"text": "Eating unmelted snow will lower your body temperature.", "source": "nws-during"}
+   ]
+  },
+  {
+   "id": "home",
+   "label": "At home",
+   "noaa_places": ["Permanent Home", "Mobile/Trailer Home", "Permanent Structure"],
+   "quotes": [
+    {"text": "Generators and fuel should always be used outdoors and at least 20 feet away from windows, doors and attached garages.", "source": "ready"},
+    {"text": "Only use generators and grills outdoors and away from windows and never heat your home with a gas stovetop or oven.", "source": "ready"},
+    {"text": "Keep heat sources, like space heaters, at least 3 feet away from drapes, furniture, bedding, or other flammable materials. Never cover your space heater.", "source": "cdc"},
+    {"text": "Check on older friends and neighbors often to make sure their homes are heated properly.", "source": "cdc"},
+    {"text": "Close off unneeded rooms to avoid wasting heat.", "source": "nws-during"}
+   ]
+  },
+  {
+   "id": "water",
+   "label": "In water or on ice",
+   "noaa_places": ["In Water", "Boating"],
+   "quotes": [
+    {"text": "Cold shock can be just as severe and dangerous from water temperatures of 50-60°F (10-15°C) as it is from water at 35°F (2°C).", "source": "nws-coldwater"},
+    {"text": "Always wear a life jacket in and around the water.", "source": "nws-coldwater"}
+   ]
+  },
+  {
+   "id": "backcountry",
+   "label": "Camping and backcountry",
+   "noaa_places": ["Camping"],
+   "quotes": [
+    {"text": "Let your friends and family know where you will be before you go hiking, camping, or skiing.", "source": "cdc"},
+    {"text": "It is better to wait out a storm than to risk becoming lost or injured.", "source": "nps"},
+    {"text": "In 90 percent of avalanche incidents, the snow slides are triggered by the victim or someone in the victim's party.", "source": "nws-avalanche"}
+   ]
+  }
+ ]
+}

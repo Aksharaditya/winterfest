@@ -6,7 +6,7 @@
 const PAGE_SIZE = 10;
 const $ = (id) => document.getElementById(id);
 
-const state = { index: null, current: null, events: [], place: "All", shown: 0 };
+const state = { index: null, guidance: null, current: null, events: [], place: "All", shown: 0 };
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -50,6 +50,47 @@ function drawBars(target, counts) {
   }
 }
 
+// Official guidance for a NOAA place of death, quoted from data/guidance.json.
+// The section is created here so the page markup does not have to change.
+function drawGuidance(place) {
+  let box = $("guidance");
+  if (!box) {
+    box = el("section", "guidance");
+    box.id = "guidance";
+    $("places").parentNode.append(box);
+  }
+  box.replaceChildren();
+  const data = state.guidance;
+  const group = data && data.groups.find((item) => item.noaa_places.includes(place));
+  if (!group) {
+    box.hidden = true;
+    return;
+  }
+  box.hidden = false;
+  box.append(el("h2", "", "Official guidance: " + group.label.toLowerCase()));
+  box.append(el("p", "muted", "For deaths recorded as \u201c" + place + "\u201d. Quoted word for word from US government sources."));
+  for (const quote of group.quotes) {
+    const source = data.sources[quote.source];
+    const block = el("blockquote", "guidance-quote");
+    block.append(el("p", "", quote.text));
+    const cite = el("p", "muted");
+    const link = el("a", "", source.publisher + ", \u201c" + source.title + "\u201d");
+    link.href = source.url;
+    link.rel = "noopener";
+    cite.append(link);
+    block.append(cite);
+    box.append(block);
+  }
+  box.append(el("p", "muted", "General guidance, not medical advice. In an emergency in the US, call 911."));
+}
+
+// The place where most deaths were recorded, skipping "Unknown" and "Other".
+function topPlace(counts) {
+  const named = Object.entries(counts).filter(([place]) => place !== "Unknown" && place !== "Other");
+  named.sort((a, b) => b[1] - a[1]);
+  return named.length ? named[0][0] : null;
+}
+
 function showNational() {
   const data = state.index;
   $("scope-name").textContent = "United States";
@@ -57,6 +98,7 @@ function showNational() {
   $("deaths-note").textContent =
     "deaths in winter storms and cold recorded by NOAA, " + data.years[0] + " to " + data.years[1];
   drawBars($("places"), data.place_of_death);
+  drawGuidance(topPlace(data.place_of_death));
   $("accounts-section").hidden = true;
 }
 
@@ -133,6 +175,7 @@ async function showState(slug) {
     "deaths in winter storms and cold recorded by NOAA, " +
     state.index.years[0] + " to " + state.index.years[1];
   drawBars($("places"), row.place_of_death);
+  drawGuidance(topPlace(row.place_of_death));
   drawPlaceFilter(row);
   $("accounts-section").hidden = false;
   $("accounts").replaceChildren(el("p", "muted", "Loading accounts…"));
@@ -159,6 +202,12 @@ async function start() {
     $("status").textContent = "Could not load the data. Check your connection and reload.";
     return;
   }
+  try {
+    const response = await fetch("data/guidance.json");
+    if (response.ok) state.guidance = await response.json();
+  } catch (error) {
+    state.guidance = null; // the page still works without the guidance quotes
+  }
   $("status").hidden = true;
   $("app").hidden = false;
   const picker = $("state-picker");
@@ -166,6 +215,8 @@ async function start() {
   picker.addEventListener("change", () => showState(picker.value));
   $("place-filter").addEventListener("change", (event) => {
     state.place = event.target.value;
+    const counts = state.current ? state.current.place_of_death : state.index.place_of_death;
+    drawGuidance(state.place === "All" ? topPlace(counts) : state.place);
     drawAccounts(true);
   });
   $("more").addEventListener("click", () => drawAccounts(false));
