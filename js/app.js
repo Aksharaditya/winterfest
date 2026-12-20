@@ -6,7 +6,7 @@
 const PAGE_SIZE = 10;
 const $ = (id) => document.getElementById(id);
 
-const state = { index: null, guidance: null, gap: null, current: null, events: [], place: "All", shown: 0 };
+const state = { index: null, guidance: null, gap: null, cook: null, words: null, current: null, events: [], place: "All", shown: 0 };
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -28,16 +28,16 @@ function formatDate(iso) {
   });
 }
 
-function drawBars(target, counts) {
+function drawBars(target, counts, limit = 6, totalOverride = null) {
   target.replaceChildren();
   const entries = Object.entries(counts);
-  const total = entries.reduce((sum, [, n]) => sum + n, 0);
+  const total = totalOverride || entries.reduce((sum, [, n]) => sum + n, 0);
   if (!total) {
     target.append(el("p", "muted", "NOAA recorded no place of death for these deaths."));
     return;
   }
   const max = Math.max(...entries.map(([, n]) => n));
-  for (const [place, n] of entries.slice(0, 6)) {
+  for (const [place, n] of entries.slice(0, limit)) {
     const row = el("div", "bar-row");
     row.append(el("span", "bar-label", place));
     const track = el("span", "bar-track");
@@ -136,6 +136,94 @@ async function drawGap(row) {
   box.append(cite);
 }
 
+// A section that this script adds after the place-of-death bars.
+function sectionBox(id) {
+  let box = $(id);
+  if (!box) {
+    box = el("section", id);
+    box.id = id;
+    $("places").parentNode.append(box);
+  }
+  box.replaceChildren();
+  box.hidden = true;
+  return box;
+}
+
+async function loadOnce(key, file) {
+  if (state[key]) return state[key];
+  try {
+    const response = await fetch("data/" + file);
+    if (!response.ok) return null;
+    state[key] = await response.json();
+    return state[key];
+  } catch (error) {
+    return null;
+  }
+}
+
+function sourceLine(prefix, source) {
+  const cite = el("p", "muted");
+  const link = el("a", "", source.name);
+  link.href = source.url;
+  link.rel = "noopener";
+  cite.append(prefix, link);
+  return cite;
+}
+
+// Illinois only: one county's medical examiner against NOAA's record for the
+// whole state. Numbers come from data/gap_cook_county.json.
+async function drawCook(row) {
+  const box = sectionBox("gap-cook");
+  if (!row || row.slug !== "illinois") return;
+  const gap = await loadOnce("cook", "gap_cook_county.json");
+  if (!gap || state.current !== row) return;
+  box.hidden = false;
+  box.append(el("h2", "", "The cold deaths no storm record holds: Chicago"));
+  const figures = el("div", "gap-figures");
+  const theirs = el("p", "gap-figure");
+  theirs.append(el("strong", "big", number(gap.medical_examiner.total)),
+    el("span", "muted", " cold-related deaths flagged by the Cook County Medical Examiner, " +
+      gap.years[0] + " to " + gap.years[1]));
+  const ours = el("p", "gap-figure");
+  ours.append(el("strong", "big", number(gap.noaa.illinois_total)),
+    el("span", "muted", " deaths in NOAA's storm record for all of Illinois, same years"));
+  figures.append(theirs, ours);
+  box.append(figures);
+  const table = el("table", "gap-table");
+  const head = el("tr");
+  head.append(el("th", "", "Year"), el("th", "", "Medical Examiner, Cook County"), el("th", "", "NOAA, all Illinois"));
+  table.append(head);
+  for (const year of gap.by_year) {
+    const line = el("tr");
+    line.append(el("td", "", year.year), el("td", "", number(year.medical_examiner_cook_county)),
+      el("td", "", number(year.noaa_illinois)));
+    table.append(line);
+  }
+  box.append(table);
+  const months = gap.medical_examiner.by_month;
+  const offSeason = ["4", "5", "6", "9", "10"].reduce((sum, m) => sum + (months[m] || 0), 0);
+  box.append(el("p", "", number(offSeason) + " of the Medical Examiner's cold-related deaths were in April, May, June, September or October."));
+  box.append(el("p", "muted", "The Medical Examiner's flag starts on 31 October 2014, so 2014 is a part year. " + gap.note));
+  box.append(sourceLine("Medical Examiner figures: ", gap.medical_examiner.source));
+}
+
+// National view only: words that NOAA's own accounts use. data/words.json.
+async function drawWords(show) {
+  const box = sectionBox("words");
+  if (!show) return;
+  const data = await loadOnce("words", "words.json");
+  if (!data || state.current) return;
+  box.hidden = false;
+  box.append(el("h2", "", "What the accounts mention"));
+  box.append(el("p", "muted", "Out of " + number(data.accounts_searched) + " fatal events that NOAA wrote up individually."));
+  const bars = el("div", "word-bars");
+  const counts = {};
+  for (const word of data.words) counts[word.word] = word.accounts;
+  drawBars(bars, counts, data.words.length, data.accounts_searched);
+  box.append(bars);
+  box.append(el("p", "muted", data.note));
+}
+
 // The place where most deaths were recorded, skipping "Unknown" and "Other".
 function topPlace(counts) {
   const named = Object.entries(counts).filter(([place]) => place !== "Unknown" && place !== "Other");
@@ -152,6 +240,8 @@ function showNational() {
   drawBars($("places"), data.place_of_death);
   drawGuidance(topPlace(data.place_of_death));
   drawGap(null);
+  drawCook(null);
+  drawWords(true);
   $("accounts-section").hidden = true;
 }
 
@@ -230,6 +320,8 @@ async function showState(slug) {
   drawBars($("places"), row.place_of_death);
   drawGuidance(topPlace(row.place_of_death));
   drawGap(row);
+  drawCook(row);
+  drawWords(false);
   drawPlaceFilter(row);
   $("accounts-section").hidden = false;
   $("accounts").replaceChildren(el("p", "muted", "Loading accounts…"));
