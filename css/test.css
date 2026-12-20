@@ -1048,3 +1048,8 @@ main button:not(.quiet):not(.tile):not([role="checkbox"]):not(.crew-link):not(.c
   body::before { animation: none; }
   main button { animation: none !important; }
 }
+/* Result screen, checked with a baseline and a -30% run: the verdict, the
+   actions and the guidance read as three groups, not one stack. */
+body.is-app #u-actions { margin-top: 0.5rem; }
+body.is-app #u-advice { margin-top: 1rem; }
+body.is-app #u-headline-note { margin-top: -0.25rem; }
