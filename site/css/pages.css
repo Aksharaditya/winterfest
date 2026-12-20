@@ -284,3 +284,58 @@ main.page > .photo-band { margin-top: 3rem; }
   .photo-band { aspect-ratio: 4 / 3; }
   .photo-band figcaption { padding-top: 1.75rem; font-size: 0.625rem; }
 }
+
+/* ==========================================================================
+   Website pages (record, method) to match the story: fewer words, bigger
+   numbers, frosted glass panels. Scoped to body.is-doc. Repeated items
+   (accounts, bars) use translucent glass without a backdrop blur, so a long
+   list stays smooth on a phone.
+   ========================================================================== */
+.is-doc main.page h1 { font-size: clamp(3.5rem, 1.4rem + 10vw, 5.75rem); line-height: 0.92; text-wrap: balance; }
+.is-doc .lead { color: var(--ink-dim); max-width: 26rem; }
+.is-doc main.page h2 { border-top: 0; padding-top: 0; margin-top: 3.5rem; font-size: 1.75rem; line-height: 1.15; }
+
+/* The count: one huge figure under the state's name. */
+.is-doc #scope-name { margin-top: 2.5rem; font-size: 1rem; color: var(--ink-dim); font-family: var(--mono); letter-spacing: -0.02em; }
+.is-doc #deaths { font-size: clamp(6.5rem, 1rem + 30vw, 11rem); line-height: 0.84; letter-spacing: -0.06em; margin-top: 0.25rem; }
+.is-doc #deaths-note { max-width: 22rem; }
+
+/* Panels: the bars, the comparisons and each account sit on frosted glass. */
+.is-doc #places,
+.is-doc .gap-figure,
+.is-doc .account,
+.is-doc main.page table {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-line);
+  border-radius: 1.25rem;
+  box-shadow: var(--glass-edge);
+}
+.is-doc #places { padding: 0.5rem 1.25rem; }
+.is-doc #places .bar-row:last-child { border-bottom: 0; }
+.is-doc .bar-row { border-bottom-color: var(--glass-line); }
+.is-doc .bar-track { background: rgb(7 26 36 / 0.45); height: 4px; border-radius: 2px; }
+.is-doc .bar-fill { border-radius: 2px; background: var(--blend); }
+.is-doc .bar-label { font-weight: 400; }
+.is-doc .gap-figure {
+  padding: 1.25rem;
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  backdrop-filter: blur(18px) saturate(170%);
+}
+.is-doc #accounts { display: grid; gap: 0.75rem; }
+.is-doc .account { padding: 1.125rem 1.25rem; border-bottom: 1px solid var(--glass-line); }
+.is-doc .account .meta { font-family: var(--mono); letter-spacing: -0.02em; }
+.is-doc main.page table { border-collapse: separate; border-spacing: 0; overflow: hidden; }
+.is-doc main.page th, .is-doc main.page td { padding: 0.75rem 0.875rem; border-bottom-color: var(--glass-line); }
+.is-doc main.page tr:last-child td { border-bottom: 0; }
+.is-doc main.page th { font-family: var(--mono); letter-spacing: -0.02em; font-weight: 400; }
+.is-doc main.page strong { font-weight: 400; color: var(--ink); }
+.is-doc blockquote { border-radius: 1.25rem; border: 1px solid var(--glass-line); }
+.is-doc #more { margin-top: 1rem; }
+
+@media (prefers-reduced-transparency: reduce) {
+  .is-doc #places, .is-doc .gap-figure, .is-doc .account, .is-doc main.page table {
+    background: var(--bg-raised);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
