@@ -1,0 +1,219 @@
+/*
+  car.css: the "Stuck in the car" page. Loaded after test.css and pages.css,
+  which set the palette, top bar, buttons and type.
+
+  Written for someone frightened, cold and in gloves: big targets (56 px and
+  up), nothing under 16 px, and "Engine on" and "Engine off" told apart by
+  fill, colour and words at once. Engine on is a solid amber panel; engine
+  off is a dark panel with an ice-blue edge.
+*/
+
+.car {
+  --engine-on: #ffc247;
+  --engine-on-ink: #170e00;
+  --edge: #5d6b7c; /* outlines on quiet buttons and tick boxes, 3:1 or more on the page */
+}
+
+/* Nothing smaller than 16 px on this page. */
+.car .eyebrow { font-size: 1rem; letter-spacing: 0.06em; }
+.car .fine,
+.car .fine a { font-size: 1rem; color: var(--ink-dim); }
+
+.car-hint,
+.car-source,
+.car-why { color: var(--ink-dim); font-size: 1rem; }
+
+.car-honest {
+  font-size: 1.125rem;
+  line-height: 1.45;
+  padding: 0.875rem 1rem;
+  background: var(--bg-raised);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--ice);
+  border-radius: 0.75rem;
+}
+
+.car-why a { color: var(--ink-dim); }
+
+/* ---------- Buttons: gloves ---------- */
+
+.car button { min-height: 3.5rem; font-size: 1.0625rem; }
+.car button.quiet { min-height: 3.5rem; border: 2px solid var(--edge); }
+.car button.quiet:hover { border-color: var(--ink-dim); }
+
+/* ---------- The checklist ---------- */
+
+#steps .car-group { margin-top: 1.5rem; color: var(--ink-dim); font-size: 1rem; font-weight: 600; }
+#steps .car-group:first-child { margin-top: 0.25rem; }
+
+.car .car-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0;
+  border-top: 1px solid var(--rule);
+}
+.car .car-step { margin: 0; border-bottom: 1px solid var(--rule); }
+
+.car .car-tick {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.875rem;
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 0.875rem 0.25rem;
+  background: transparent;
+  color: var(--ink);
+  border: 0;
+  border-radius: 0.5rem;
+  text-align: left;
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.car-box {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 2px solid var(--edge);
+  border-radius: 0.375rem;
+  margin-top: -0.25rem;
+}
+.car-box svg {
+  width: 1.375rem;
+  height: 1.375rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  visibility: hidden;
+}
+.car-tick[aria-pressed="true"] .car-box { background: var(--ice); border-color: var(--ice); color: #04121f; }
+.car-tick[aria-pressed="true"] .car-box svg { visibility: visible; }
+.car-tick[aria-pressed="true"] .car-words { color: var(--ink-dim); }
+
+.car-words { overflow-wrap: anywhere; }
+.car-detail { display: block; margin-top: 0.375rem; color: var(--ink-dim); font-size: 1rem; }
+.car-tag { font-family: var(--mono); font-size: 1rem; color: var(--ink-dim); padding-top: 0.0625rem; }
+
+.car-jump {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  margin: -0.75rem 0 0.25rem 3.125rem;
+  font-weight: 600;
+}
+
+#steps-source a { color: var(--ink-dim); }
+
+/* ---------- The engine timer ---------- */
+
+.engine { scroll-margin-top: calc(var(--bar) + env(safe-area-inset-top, 0px) + 0.75rem); }
+
+.engine .face {
+  text-align: center;
+  padding: 1.25rem 1rem 1.5rem;
+  border-radius: 1.5rem;
+  background: var(--bg-raised);
+  border: 3px solid var(--rule);
+}
+
+.engine .paused-badge {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  padding: 0.25rem 0.875rem;
+  border-radius: 999px;
+  border: 2px solid currentColor;
+  font-size: 1rem;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.engine .state {
+  font-family: var(--display);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: clamp(2.5rem, 1.25rem + 6vw, 3.75rem);
+  line-height: 1;
+  color: var(--ink-dim);
+}
+
+.engine .count {
+  font-family: var(--display);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(5.5rem, 1rem + 22vw, 9.5rem);
+  line-height: 0.95;
+  margin-top: 0.5rem;
+}
+
+.engine .next { font-size: 1.125rem; line-height: 1.4; margin-top: 0.75rem; }
+
+/* Engine on: solid amber, dark words. */
+.engine[data-phase="on"] .face { background: var(--engine-on); border-color: var(--engine-on); color: var(--engine-on-ink); }
+.engine[data-phase="on"] .state { color: var(--engine-on-ink); }
+
+/* Engine off: dark, with an ice-blue edge and label. */
+.engine[data-phase="off"] .face { border-color: var(--ice); color: var(--ink); }
+.engine[data-phase="off"] .state { color: var(--ice); }
+
+/* Paused: the fill goes, the edge turns dashed, the number dims. */
+.engine[data-paused] .face { background: transparent; border-style: dashed; color: var(--ink); }
+.engine[data-paused][data-phase="on"] .face { border-color: var(--engine-on); }
+.engine[data-paused][data-phase="on"] .state { color: var(--engine-on); }
+.engine[data-paused] .count { color: var(--ink-dim); }
+
+/* The quotes to act on each time the engine starts. */
+.reminder {
+  padding: 0.875rem 1rem;
+  background: var(--bg-raised);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--engine-on);
+  border-radius: 0.75rem;
+}
+.car .reminder h3 { font-size: 1rem; font-weight: 650; color: var(--engine-on); }
+.car .reminder ul { list-style: none; padding: 0; margin: 0.25rem 0 0; }
+.car .reminder li { margin: 0.5rem 0 0; font-size: 1.0625rem; line-height: 1.4; }
+.reminder .car-source { margin-top: 0.5rem; }
+
+.engine .controls { display: grid; gap: 0.75rem; }
+.engine .controls.two { grid-template-columns: 1fr 1fr; }
+.car #engine-start { min-height: 4.25rem; font-size: 1.1875rem; }
+.car #engine-reset[data-armed] { background: var(--signal); border-color: var(--signal); color: #1a0500; }
+
+/* ---------- Other agencies ---------- */
+
+.car-also blockquote .car-source a { color: var(--ink-dim); }
+
+/* ---------- The change cue ---------- */
+/* A flash of the whole screen in the colour of the new state, for phones
+   that cannot buzz or are on silent. Two slow pulses, nothing that strobes.
+   It is the alarm itself, so it stays on with reduced motion. */
+body.car-flash-on { --flash: #ffc247; }
+body.car-flash-off { --flash: var(--ice); }
+body.car-flash::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  background: var(--flash, var(--ice));
+  opacity: 0;
+  animation: car-flash 1.2s ease-out 1;
+}
+@keyframes car-flash {
+  0% { opacity: 0; }
+  12% { opacity: 0.6; }
+  45% { opacity: 0; }
+  57% { opacity: 0.45; }
+  100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .car button { transition: none; }
+  .car button:active { transform: none; }
+}
