@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Umbles Test: guided tour</title>
+  <!-- A timed tour of the real pages inside a phone-shaped frame, for recording
+       the demo video. Space starts and pauses, the arrow keys step, R restarts.
+       Nothing here is a mock-up: the frame loads the live pages. -->
+  <style>
+    @font-face { font-family: "Fira Sans"; src: url("fonts/FiraSans-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "Fira Sans"; src: url("fonts/FiraSans-Medium.woff2") format("woff2"); font-weight: 500 700; font-display: swap; }
+    :root { color-scheme: dark; --bg: #05080d; --ink: #eef3f8; --dim: #9aa9ba; --rule: #1b2633; --ice: #a9d8ff; }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html, body { height: 100%; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: "Fira Sans", system-ui, sans-serif;
+      display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 3rem;
+      padding: 2rem; overflow: hidden;
+    }
+    .side { max-width: 26rem; justify-self: end; }
+    .eyebrow { color: var(--ice); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin: 0 0 0.75rem; }
+    #caption { font-size: 1.75rem; line-height: 1.25; font-weight: 500; margin: 0; min-height: 6.5rem; }
+    #step { color: var(--dim); font-size: 0.875rem; margin: 1.5rem 0 0; font-variant-numeric: tabular-nums; }
+    .bar { height: 3px; background: var(--rule); border-radius: 2px; margin-top: 0.75rem; overflow: hidden; }
+    #progress { height: 100%; width: 0; background: var(--ice); }
+    /* A plain phone shape drawn in CSS. Not a picture of any real phone. */
+    .phone {
+      width: 390px; height: min(800px, calc(100vh - 4rem));
+      border: 10px solid #1a222d; border-radius: 44px; overflow: hidden;
+      background: var(--bg); box-shadow: 0 0 0 1px #2a3542, 0 30px 80px rgb(0 0 0 / 0.6);
+    }
+    iframe { width: 100%; height: 100%; border: 0; display: block; background: var(--bg); }
+    .help { justify-self: start; color: var(--dim); font-size: 0.875rem; line-height: 1.8; max-width: 16rem; }
+    kbd { font: inherit; border: 1px solid var(--rule); border-radius: 6px; padding: 0.1rem 0.45rem; color: var(--ink); }
+    body.playing .help { opacity: 0; transition: opacity 400ms; }
+    @media (max-width: 1000px) { body { grid-template-columns: 1fr; justify-items: center; overflow: auto; } .side, .help { justify-self: center; } }
+  </style>
+</head>
+<body>
+  <div class="side">
+    <p class="eyebrow">Umbles Test</p>
+    <p id="caption">Press Space to start the tour.</p>
+    <p id="step"></p>
+    <div class="bar"><div id="progress"></div></div>
+  </div>
+  <div class="phone"><iframe id="frame" title="The site, in a phone-sized frame" src="index.html?rec"></iframe></div>
+  <div class="help">
+    <p><kbd>Space</kbd> start or pause<br><kbd>→</kbd> <kbd>←</kbd> next or previous<br><kbd>R</kbd> restart</p>
+    <p>The frame shows the real pages. Add <code>?slow</code> to the address for longer steps.</p>
+  </div>
+
+  <script>
+    // Each step: which page, what to scroll to, how long, and the caption.
+    // Captions state only what the page itself shows.
+    const STEPS = [
+      { src: "index.html?rec", to: null, seconds: 7, caption: "A 60-second check of how far the cold has slowed your hands, against your own warm baseline." },
+      { src: "record.html", to: "scope-name", seconds: 9, caption: "The reason it exists: NOAA's record of US winter-weather deaths, 1996 to 2026." },
+      { src: "record.html", to: "places", seconds: 9, caption: "Where people died: in vehicles, outside, at home." },
+      { src: "record.html", to: "guidance", seconds: 9, caption: "Official guidance for the most common place of death, quoted with its source." },
+      { src: "record.html#illinois", to: "gap-cook", seconds: 12, caption: "Chicago: the Medical Examiner's cold-related deaths beside the storm record for all of Illinois. They count different things." },
+      { src: "record.html#texas", to: "gap", seconds: 12, caption: "Texas, February 2021: the state's own count beside NOAA's." },
+      { src: "record.html#texas", to: "accounts-section", seconds: 9, caption: "Every fatal event, in NOAA's own words." },
+      { src: "method.html", to: "limits", seconds: 10, caption: "What the test cannot tell you. It is a screen, not a diagnosis." },
+      { src: "method.html", to: "checked", seconds: 10, caption: "What was checked, and what changed because of it." },
+      { src: "index.html?rec", to: null, seconds: 6, caption: "Set your baseline warm. Check again in the cold." },
+    ];
+    const slow = new URLSearchParams(location.search).has("slow") ? 1.6 : 1;
+    const frame = document.getElementById("frame");
+    const caption = document.getElementById("caption");
+    const stepLabel = document.getElementById("step");
+    const progress = document.getElementById("progress");
+    let index = -1;
+    let playing = false;
+    let timer = null;
+    let started = 0;
+    let left = 0;
+    let turn = 0; // only the newest step may scroll or set a timer
+
+    // The frame is a phone screen: no scrollbar.
+    frame.addEventListener("load", () => {
+      const style = frame.contentDocument.createElement("style");
+      style.textContent = "html { scrollbar-width: none; } ::-webkit-scrollbar { display: none; }";
+      frame.contentDocument.head.append(style);
+    });
+
+    function samePage(src) {
+      const now = frame.contentWindow.location;
+      return (now.pathname.split("/").pop() || "index.html") + now.search === src.split("#")[0];
+    }
+
+    // Wait for an element the page's own script may still be building.
+    // An eased scroll driven by a timer, so it always arrives exactly, even in
+    // a browser that pauses its own smooth scrolling.
+    function glide(top, mine) {
+      const view = frame.contentWindow;
+      const from = view.scrollY;
+      const began = performance.now();
+      const length = 700;
+      (function step() {
+        if (mine !== turn) return;
+        const t = Math.min(1, (performance.now() - began) / length);
+        const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        view.scrollTo(0, from + (top - from) * eased);
+        if (t < 1) setTimeout(step, 16);
+      })();
+    }
+
+    async function scrollInside(id, mine) {
+      const doc = () => frame.contentDocument;
+      if (!id) { glide(0, mine); return; }
+      const jump = (target) => {
+        glide(target.getBoundingClientRect().top + frame.contentWindow.scrollY - 70, mine);
+      };
+      for (let tries = 0; tries < 40 && mine === turn; tries += 1) {
+        const target = doc() && doc().getElementById(id);
+        if (target && !target.hidden) {
+          jump(target);
+          // The page may still be filling in above the target: aim once more.
+          await new Promise((resolve) => setTimeout(resolve, 900));
+          if (mine === turn && !target.hidden) jump(target);
+          return;
+        }
+        await new Promise((resolve) => setTimeout(resolve, 150));
+      }
+    }
+
+    function load(step) {
+      return new Promise((resolve) => {
+        const hash = step.src.includes("#") ? step.src.split("#")[1] : "";
+        if (samePage(step.src)) {
+          if (frame.contentWindow.location.hash.slice(1) !== hash) frame.contentWindow.location.hash = hash;
+          resolve();
+          return;
+        }
+        frame.addEventListener("load", () => resolve(), { once: true });
+        frame.src = step.src;
+      });
+    }
+
+    function schedule(ms) {
+      clearTimeout(timer);
+      started = performance.now();
+      left = ms;
+      progress.style.transition = "none";
+      progress.style.width = (100 * (1 - ms / (STEPS[index].seconds * 1000 * slow))) + "%";
+      requestAnimationFrame(() => {
+        progress.style.transition = "width " + ms + "ms linear";
+        progress.style.width = "100%";
+      });
+      timer = setTimeout(() => go(index + 1), ms);
+    }
+
+    async function go(next) {
+      clearTimeout(timer);
+      if (next >= STEPS.length) {
+        playing = false;
+        document.body.classList.remove("playing");
+        stepLabel.textContent = "End of the tour. Press R to run it again.";
+        return;
+      }
+      index = Math.max(0, next);
+      const mine = ++turn;
+      const step = STEPS[index];
+      caption.textContent = step.caption;
+      stepLabel.textContent = (index + 1) + " of " + STEPS.length;
+      progress.style.transition = "none";
+      progress.style.width = "0";
+      await load(step);
+      if (mine !== turn) return;
+      await scrollInside(step.to, mine);
+      if (mine === turn && playing) schedule(step.seconds * 1000 * slow);
+    }
+
+    function toggle() {
+      if (index < 0 || index >= STEPS.length - 1 && !playing && stepLabel.textContent.startsWith("End")) {
+        playing = true;
+        document.body.classList.add("playing");
+        go(0);
+        return;
+      }
+      playing = !playing;
+      document.body.classList.toggle("playing", playing);
+      if (playing) {
+        schedule(left > 0 ? left : STEPS[index].seconds * 1000 * slow);
+      } else {
+        clearTimeout(timer);
+        left = Math.max(0, left - (performance.now() - started));
+        const width = getComputedStyle(progress).width;
+        progress.style.transition = "none";
+        progress.style.width = width;
+      }
+    }
+
+    document.addEventListener("keydown", (event) => {
+      if (event.code === "Space") { event.preventDefault(); toggle(); }
+      if (event.key === "ArrowRight") go(index + 1);
+      if (event.key === "ArrowLeft") go(index - 1);
+      if (event.key === "r" || event.key === "R") { playing = true; document.body.classList.add("playing"); go(0); }
+    });
+  </script>
+</body>
+</html>

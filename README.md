@@ -1,22 +1,28 @@
-# Umbles Test (working name)
+# Umbles Test
 
-A 60-second phone test of how far the cold has slowed your hands and balance, measured against your own warm baseline, backed by a 31-year record of how winter storms have killed people in each US state.
+**A sobriety test for the cold.** A 60-second phone test of how far the cold has slowed your hands and balance, measured against your own warm baseline. Behind it sits the reason it exists: NOAA's record of US winter-weather deaths from 1996 to 2026, state by state.
 
 An entry for [Hackstead: Winterfest](https://hackstead.devpost.com/), theme Winter Emergency Services. Built by Akshar, 16, a student in India, working solo.
 
 - **Live:** https://aksharaditya.github.io/winterfest/
 - **Demo video:** to come
-- **Status:** working, design in progress
+
+![The record page inside the guided tour: 653 cold-related deaths flagged by the Cook County Medical Examiner beside 58 in NOAA's record for all of Illinois](docs/img/cover.jpg)
+
+| The test, start screen | A slower result | The record, Illinois |
+|---|---|---|
+| ![Start screen of the Umbles Test on a phone](docs/img/start.jpg) | ![Result screen showing a drop against the warm baseline](docs/img/result.jpg) | ![The Cook County comparison on the record page](docs/img/record-illinois.jpg) |
 
 ## See it in two minutes
 
 | Open this | See this |
 |---|---|
-| [The test](https://aksharaditya.github.io/winterfest/) on a phone | Tap fast for 10 seconds, hit 12 circles, stand still for 15 seconds. Save the run as your warm baseline, then retest with cold hands and see the change. |
-| [The record](https://aksharaditya.github.io/winterfest/record.html), pick Illinois | 708 cold-related deaths flagged by one county's medical examiner, against 83 in the national storm record for the whole state. |
-| [The record](https://aksharaditya.github.io/winterfest/record.html), pick Texas | The state confirmed 246 deaths in the February 2021 storm. The national record has 132. |
-| [The record](https://aksharaditya.github.io/winterfest/record.html), any state | Where people died (in a vehicle, outside, at home), official guidance for that place, and NOAA's written account of each fatal event. |
-| [How it works](https://aksharaditya.github.io/winterfest/method.html) | What the test measures, the studies behind it, and what it cannot tell you. |
+| [The test](https://aksharaditya.github.io/winterfest/) on a phone | Do a practice run, then a warm run and save it as your baseline. Then take the cold-hand challenge: three minutes with your hand in cold water, and retest. |
+| [The record, Illinois](https://aksharaditya.github.io/winterfest/record.html#illinois) | One county's medical examiner against the national storm record for the whole state, 2015 to 2025. |
+| [The record, Texas](https://aksharaditya.github.io/winterfest/record.html#texas) | The state's own count of deaths in the February 2021 storm, beside NOAA's. |
+| [The record, any state](https://aksharaditya.github.io/winterfest/record.html) | Where people died (in a vehicle, outside, at home), official guidance for that place, and NOAA's written account of each fatal event. |
+| [How it works](https://aksharaditya.github.io/winterfest/method.html) | What the test measures, the studies behind it, what was checked and changed, and what it cannot tell you. |
+| [Guided tour](https://aksharaditya.github.io/winterfest/reel.html) | The pages in order, on a timer. Made for recording the demo. |
 
 ## What the record shows
 
@@ -32,10 +38,11 @@ An entry for [Hackstead: Winterfest](https://hackstead.devpost.com/), theme Wint
 
 ## What it measures and what it does not
 
-- The test measures tap speed, pointing speed and accuracy (Fitts's law throughput) and standing sway, and compares them with your own baseline.
-- It is a screen for cold-slowed hands. It is not a diagnosis, it does not measure body temperature, and it has not been validated in a study.
-- The record uses 343,354 winter events and 4,069 recorded deaths from NOAA's Storm Events Database, 1996 to 2026. NOAA's record does not capture every death; the Texas and Cook County comparisons show how large the difference can be.
-- Nothing is simulated and there is no sample data. The site is not an emergency service and cannot contact one.
+- The test measures tap speed, pointing speed and accuracy (Fitts's law throughput) and standing sway, and compares them with your own baseline. The headline is the weaker of the two hand scores.
+- It is a screen for cold-slowed hands. It is not a diagnosis, it does not measure body temperature, and no study has validated it.
+- NOAA's record does not capture every death. The Texas and Cook County records were made in different ways and count different things, so the comparisons are not error counts.
+- Nothing is simulated and there is no sample data. The site is not an emergency service and cannot contact one. The record and the guidance are for the United States.
+- After one visit the test opens with no signal. Scores and the baseline stay on the phone.
 
 ## Run it locally
 
@@ -47,30 +54,6 @@ python3 -m http.server 8000 --directory site
 
 Then open http://localhost:8000.
 
-## Rebuild the data
-
-```bash
-python3 tools/fetch_storm_events.py
-```
-
-```bash
-python3 tools/build_storm_summary.py
-```
-
-```bash
-python3 tools/fetch_cook_county.py
-```
-
-```bash
-python3 tools/build_extras.py
-```
-
-```bash
-python3 tools/build_findings.py
-```
-
-The first script downloads about 340 MB of NOAA files into `cache/`, which is not in the repo. The last one rewrites the "What the record shows" section of this file from the data.
-
 ## Tests
 
 ```bash
@@ -81,21 +64,56 @@ python3 -m unittest discover tests
 node --test tests/umbles-score.test.mjs
 ```
 
-## Repo map
+The tests cover the scoring, the data counting, and the documents: every figure in this README, the method page and the description draft is checked against the data files, and every local link in the pages is checked to exist.
 
-- `site/`: the website (`index.html` the test, `record.html` the record, `method.html` how it works)
-- `site/data/`: data files built by the scripts; every number on the site comes from these
-- `data/official/`: figures copied or fetched from official sources, with their source
-- `tools/`: Python scripts that fetch and build the data
-- `tests/`: tests for the scoring and the data scripts
-- `docs/`: event rules, timeline and templates written while planning (no code)
-- `BUILD-LOG.md`: what the AI tools wrote and what Akshar wrote or decided
-- `CREDITS.md`: data sources, libraries, fonts and icons, with licences
+## The site
+
+| File | What it is |
+|---|---|
+| `site/index.html`, `site/js/umbles.js` | The test: practice run, baseline, retest, cold-hand challenge. Timing comes from the touch events themselves. |
+| `site/js/umbles-score.js` | Scoring as pure functions: tap rate, Fitts's law throughput, sway, comparison with the baseline. |
+| `site/js/umbles-extras.js` | Run history, the optional local temperature, keep-awake, the end-of-part beep and buzz, offline registration. |
+| `site/record.html`, `site/js/app.js` | The record: state picker, counts, place of death, guidance, comparisons, accounts. `record.html#texas` opens a state directly. |
+| `site/method.html` | Method, sources, checks and limits. |
+| `site/reel.html` | A timed tour of the pages for recording. |
+| `site/sw.js` | Service worker. Network first, with a saved copy for no signal or a weak one. |
+| `site/css/`, `site/js/motion/`, `site/fonts/` | Look, motion (ring, ripples, snow; `?rec` makes it repeatable for filming) and the Fira fonts with their licence. |
+
+## The data
+
+| File | Where it comes from |
+|---|---|
+| `site/data/storm_summary.json`, `states.json`, `states/*.json` | `tools/build_storm_summary.py`, from NOAA's Storm Events files. One file per state holds every fatal winter event with NOAA's written account. |
+| `site/data/gap_texas_2021.json` | The same script, from `data/official/texas_dshs_2021.json`: the state report's county and cause tables, copied by hand and tested to add up. |
+| `site/data/gap_cook_county.json`, `words.json` | `tools/build_extras.py`, from `data/official/cook_county_cold.json` and the state files. |
+| `site/data/guidance.json` | Official safety guidance, quoted, with its source and how each source was checked. |
+
+## The scripts
+
+| Script | What it does |
+|---|---|
+| `tools/fetch_storm_events.py` | Downloads NOAA's bulk files, newest issue per year, into `cache/` (about 340 MB, not in the repo). |
+| `tools/build_storm_summary.py` | Counts winter events and deaths and writes the state files and the Texas comparison. |
+| `tools/fetch_cook_county.py` | Asks the Cook County Medical Examiner's open data for counts only. No case rows are fetched. |
+| `tools/build_extras.py` | Builds the Cook County comparison (whole calendar years only) and the word counts. |
+| `tools/build_findings.py` | Rewrites "What the record shows" above from the data. `--check` fails if it is stale. |
+| `tools/make_qr.py` | Makes the QR code that laptop visitors scan to open the test on a phone. |
+| `deploy.sh` | Publishes `site/` to GitHub Pages. |
+
+To rebuild everything, run the first five in that order.
+
+## Docs
+
+- `BUILD-LOG.md`: dated entries of what the AI tools wrote and what Akshar wrote or decided
+- `CREDITS.md`: data sources, studies, fonts and tools, with licences
+- `docs/`: event rules, timeline and templates written while planning (no code), plus the description and video drafts
 
 ## How AI was used
 
-The idea, the scope and the final calls are Akshar's. The code, data scripts and tests were written by an AI coding tool (Claude Code) working to his decisions, and research agents found and checked the sources. `BUILD-LOG.md` has dated entries that separate the two.
+The idea, the scope and the final calls are Akshar's. He went through rival entries, wrote up 25 ideas, picked this one, chose to merge it with a large real record, set the look from reference designs he chose, and tested on his own phone.
+
+The code, data scripts and tests were written by an AI coding tool (Claude Code) working to his decisions. Research agents found the data sources and checked the science claims; a script re-checked the quotes it could reach, and `site/data/guidance.json` records which quotes were checked by script and which were read by an agent only. Two more agents reviewed the finished site, one as a blind judge. `BUILD-LOG.md` separates his work from the AI's, including a bug the AI introduced.
 
 ## Licence
 
-MIT. See `LICENSE`. Data sources keep their own terms; see `CREDITS.md`.
+MIT. See `LICENSE`. Data sources and fonts keep their own terms; see `CREDITS.md`.
