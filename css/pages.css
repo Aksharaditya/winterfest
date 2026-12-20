@@ -1,8 +1,6 @@
 /*
-  pages.css: the record page and the method page, in the same look as the
-  test page. Loaded after test.css, which sets the palette, top bar,
-  buttons and type. A stopgap by the Main chat so the three pages match;
-  the Better ui chat's design for these two pages replaces it when ready.
+  pages.css: the record page and the method page. Loaded after test.css,
+  which sets the palette, top bar, buttons and type.
 */
 
 main.page {

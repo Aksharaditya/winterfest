@@ -25,11 +25,16 @@ const FINGER_ALLOWANCE = 8; // px of forgiveness around a target for a fingertip
 const STORE_KEY = "umbles.baseline.v1";
 
 const $ = (id) => document.getElementById(id);
-const CHILL_SECONDS = 120;
+const CHILL_SECONDS = 180;
+const TAP_WAIT_MS = 30000; // give up on the tap part if nobody taps
+const PRACTICE_KEY = "umbles.practice.v1";
 const screens = ["u-start", "u-countdown", "u-tap", "u-point", "u-sway", "u-result", "u-chill"];
 let run = null;
 let motionAllowed = null; // null until the visitor has been asked once
 let skipCurrent = null; // set by the phase that is running
+let running = false; // one run at a time, even on a double tap
+let motionSeen = false; // true once the phone has actually sent motion data
+let replaceArmed = false; // "replace my baseline" needs two taps
 
 function emit(name, detail) {
   document.dispatchEvent(new CustomEvent(name, { detail }));
@@ -57,6 +62,22 @@ function saveBaseline(result) {
     return true;
   } catch (error) {
     return false;
+  }
+}
+
+function hasPractised() {
+  try {
+    return localStorage.getItem(PRACTICE_KEY) === "1";
+  } catch (error) {
+    return true; // storage blocked: do not nag for a practice run every time
+  }
+}
+
+function markPractised() {
+  try {
+    localStorage.setItem(PRACTICE_KEY, "1");
+  } catch (error) {
+    // private mode: nothing to remember
   }
 }
 
@@ -90,9 +111,10 @@ function describeStart() {
     $("u-begin").textContent = "Start the test";
     $("u-clear").hidden = false;
   } else {
-    $("u-baseline-note").textContent =
-      "No baseline yet. Do your first run warm, indoors, and save it. Later runs are compared with it.";
-    $("u-begin").textContent = "Record my warm baseline";
+    $("u-baseline-note").textContent = hasPractised()
+      ? "No baseline yet. Do this run warm, indoors, and save it. Later runs are compared with it."
+      : "No baseline yet. Your first go is a practice run, then one more, warm and indoors, sets your baseline.";
+    $("u-begin").textContent = hasPractised() ? "Record my warm baseline" : "Start with a practice run";
     $("u-clear").hidden = true;
   }
 }
@@ -122,9 +144,16 @@ function tapPhase() {
     function finish() {
       if (done) return;
       done = true;
+      clearTimeout(waiting);
+      skipCurrent = null;
       pad.removeEventListener("pointerdown", onTap);
       resolve(tapRate(count, TAP_SECONDS));
     }
+    // Nobody is left stuck here: a skip button, and a limit if no tap ever comes.
+    const waiting = setTimeout(() => {
+      if (first === null) finish();
+    }, TAP_WAIT_MS);
+    skipCurrent = finish;
 
     function onTap(event) {
       event.preventDefault();
@@ -307,14 +336,78 @@ async function showRecordLine() {
     if (!response.ok) return;
     const data = await response.json();
     const outside = data.place_of_death["Outside/Open Areas"];
-    if (!outside) return;
-    line.textContent = "Why this matters: " + outside.toLocaleString("en-US") + " of the " +
-      data.totals.deaths.toLocaleString("en-US") + " winter-storm deaths in NOAA\u2019s record, " +
-      data.years[0] + " to " + data.years[1] + ", happened outside.";
+    const vehicle = data.place_of_death["Vehicle/Towed Trailer"];
+    if (!outside || !vehicle) return;
+    line.textContent = "From the US record, " + data.years[0] + " to " + data.years[1] + ": NOAA lists " +
+      data.totals.deaths.toLocaleString("en-US") + " deaths in winter weather, " +
+      vehicle.toLocaleString("en-US") + " of them in vehicles and " +
+      outside.toLocaleString("en-US") + " outside.";
     line.hidden = false;
   } catch (error) {
     // no network: leave the line out
   }
+}
+
+// Official words for a slower result, quoted from data/guidance.json.
+async function showAdvice(level) {
+  let box = $("u-advice");
+  if (!box) {
+    box = document.createElement("section");
+    box.id = "u-advice";
+    $("u-verdict").after(box);
+  }
+  box.replaceChildren();
+  box.hidden = true;
+  if (level !== "slower" && level !== "much-slower") return;
+  try {
+    const response = await fetch("data/guidance.json");
+    if (!response.ok) return;
+    const data = await response.json();
+    const group = data.groups.find((item) => item.id === "cold-signs");
+    if (!group) return;
+    const title = document.createElement("h3");
+    title.textContent = "What official guidance says";
+    box.append(title);
+    for (const quote of group.quotes) {
+      const source = data.sources[quote.source];
+      const block = document.createElement("blockquote");
+      const words = document.createElement("p");
+      words.textContent = quote.text;
+      const cite = document.createElement("p");
+      cite.className = "fine";
+      const link = document.createElement("a");
+      link.href = source.url;
+      link.rel = "noopener";
+      link.textContent = source.publisher;
+      cite.append(link);
+      block.append(words, cite);
+      box.append(block);
+    }
+    const note = document.createElement("p");
+    note.className = "fine";
+    note.textContent = "General guidance, not medical advice. In an emergency in the US, call 911.";
+    box.append(note);
+    box.hidden = false;
+  } catch (error) {
+    // no network: the verdict line above still stands
+  }
+}
+
+// Put the buttons in order for this result: the first one listed is the main one.
+function setActions(order) {
+  const box = $("u-actions");
+  const buttons = { save: $("u-save-baseline"), chill: $("u-chill-start"), again: $("u-again") };
+  for (const button of Object.values(buttons)) button.hidden = true;
+  order.forEach((name, index) => {
+    const button = buttons[name];
+    button.hidden = false;
+    button.classList.toggle("quiet", index > 0);
+    box.append(button);
+  });
+  box.append($("u-save-note"));
+  // What to do next sits right under the verdict, above the detail rows.
+  const anchor = $("u-advice") || $("u-verdict");
+  anchor.after(box);
 }
 
 function showResult(result) {
@@ -322,25 +415,45 @@ function showResult(result) {
   const rows = $("u-rows");
   rows.replaceChildren();
   const change = baseline ? compare(result, baseline) : { tap: null, point: null, sway: null, hands: null };
+  let level = "none";
+  replaceArmed = false;
 
   if (baseline && change.hands !== null) {
     const rounded = Math.round(change.hands);
     $("u-headline").textContent = (rounded > 0 ? "+" : "") + rounded + "%";
     $("u-headline-note").textContent = "your weaker hand score against your warm baseline";
-    const level = band(change.hands);
+    level = band(change.hands);
     $("u-verdict").textContent = VERDICTS[level];
-    $("u-result").dataset.band = level;
     $("u-save-baseline").textContent = "Replace my baseline with this run";
+    $("u-again").textContent = "Test again";
+    // The cold test is the main thing to do next. Replacing the baseline is
+    // last and needs two taps, so a cold run cannot overwrite it by accident.
+    setActions(["chill", "again", "save"]);
+  } else if (!hasPractised()) {
+    $("u-headline").textContent = result.tap.toFixed(1);
+    $("u-headline-note").textContent = "taps per second, practice run";
+    $("u-verdict").textContent =
+      "That was your practice run. People get quicker after one go, so it is not saved. Run it once more, warm and indoors, and save that one as your baseline.";
+    $("u-save-baseline").textContent = "Save this run as my baseline anyway";
+    $("u-again").textContent = "Run it again for my baseline";
+    setActions(["again", "save"]);
+    markPractised();
   } else {
     $("u-headline").textContent = result.tap.toFixed(1);
     $("u-headline-note").textContent = "taps per second";
     $("u-verdict").textContent =
-      "This is your first run. If you are warm and indoors, save it as your baseline. Then retest when your hands are cold and see the change.";
-    $("u-result").dataset.band = "none";
+      "If you are warm and indoors, save this run as your baseline. Then retest when your hands are cold and see the change.";
     $("u-save-baseline").textContent = "Save as my warm baseline";
+    $("u-again").textContent = "Test again";
+    setActions(["save", "again"]);
   }
+  $("u-result").dataset.band = level;
 
-  rows.append(row("Tap speed", result.tap.toFixed(1) + " taps a second", change.tap, false));
+  if (result.tap > 0) {
+    rows.append(row("Tap speed", result.tap.toFixed(1) + " taps a second", change.tap, false));
+  } else {
+    rows.append(row("Tap speed", "not measured (skipped)", null, false));
+  }
   if (result.point) {
     rows.append(row("Pointing", result.point.toFixed(1) + " bits a second, " + result.misses +
       (result.misses === 1 ? " miss" : " misses"), change.point, false));
@@ -354,13 +467,14 @@ function showResult(result) {
   }
 
   $("u-save-note").textContent = "";
-  $("u-chill-start").hidden = !baseline;
+  running = false;
   show("u-result", "result");
   emit("umbles:result", { run: result, baseline, change });
+  showAdvice(level);
   showRecordLine();
 }
 
-// The cold-hand challenge: a two-minute timer while the visitor chills one
+// The cold-hand challenge: a three-minute timer while the visitor chills one
 // hand, then the test starts again. It lets anyone see the effect for themselves.
 function chill() {
   return new Promise((resolve) => {
@@ -385,7 +499,19 @@ function chill() {
 }
 
 async function start() {
-  if (motionAllowed === null) motionAllowed = await askForMotion();
+  if (running) return;
+  running = true;
+  if (motionAllowed === null) {
+    motionAllowed = await askForMotion();
+    if (motionAllowed) {
+      // Laptops have the motion API but send nothing. Only phones that really
+      // report movement get the stand-still part.
+      window.addEventListener("devicemotion", (event) => {
+        const a = event.accelerationIncludingGravity;
+        if (a && a.x !== null && a.x !== undefined) motionSeen = true;
+      });
+    }
+  }
   show("u-countdown", "countdown", 3);
   await tick($("u-countdown-number"), 3);
 
@@ -396,12 +522,12 @@ async function start() {
   const point = await pointPhase();
 
   let sway = null;
-  if (motionAllowed) {
+  if (motionAllowed && motionSeen) {
     show("u-sway", "sway", SWAY_SECONDS);
     sway = await swayPhase();
   }
 
-  run = { tap, point: point.throughput || null, misses: point.misses, sway };
+  run = { tap: tap || 0, point: point.throughput || null, misses: point.misses, sway };
   showResult(run);
 }
 
@@ -423,23 +549,49 @@ for (const button of document.querySelectorAll("[data-skip]")) {
 
 $("u-begin").addEventListener("click", start);
 $("u-again").addEventListener("click", () => {
-  describeStart();
-  show("u-start", "start");
+  if (loadBaseline()) {
+    describeStart();
+    show("u-start", "start");
+  } else {
+    start(); // straight into the next run while setting a baseline
+  }
 });
 $("u-save-baseline").addEventListener("click", () => {
-  if (!run) return;
+  if (!run || !run.tap) {
+    $("u-save-note").textContent = "This run has no tap score, so it cannot be a baseline. Test again.";
+    return;
+  }
+  // Replacing an existing baseline takes a second tap.
+  if (loadBaseline() && !replaceArmed) {
+    replaceArmed = true;
+    $("u-save-baseline").textContent = "Tap again to replace your warm baseline";
+    $("u-save-note").textContent = "Only do this if you are warm now. A cold run as your baseline makes every later result wrong.";
+    return;
+  }
+  replaceArmed = false;
   const saved = saveBaseline(run);
+  markPractised();
   $("u-save-note").textContent = saved
     ? "Saved on this phone only. Nothing is sent anywhere."
     : "Could not save. Your browser is blocking storage (private mode does this).";
-  if (saved) $("u-chill-start").hidden = false;
+  if (saved) {
+    $("u-again").textContent = "Test again";
+    setActions(["chill", "again"]);
+    $("u-save-note").textContent = "Baseline saved on this phone only. Nothing is sent anywhere. Next: the cold-hand challenge.";
+  }
 });
 $("u-chill-start").addEventListener("click", async () => {
+  if (running) return;
   await chill();
   start();
 });
 $("u-clear").addEventListener("click", () => {
   clearBaseline();
+  try {
+    localStorage.removeItem(PRACTICE_KEY);
+  } catch (error) {
+    // nothing to clear
+  }
   describeStart();
 });
 
