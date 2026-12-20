@@ -152,3 +152,8 @@ Dated entries of what the AI tools wrote and what Akshar wrote or decided. Times
 ### 00:09 A backup copy on Render
 - **Akshar decided:** a second live copy on Render, as on his last project, and signed in to Render himself.
 - **AI (Claude Code) did:** added `render.yaml`, created a static site on Render from the public repo (publish folder `site`, no build step) and checked that the pages, data, scripts and map load from it. Render does not redeploy a public repo by itself, so the copy is updated by hand.
+
+### 00:11 More motion, merged from the Animations chat
+- **Akshar decided:** he typed "animate everything" in the Animations chat.
+- **AI (the Animations chat) wrote:** entrances on the test page's start, result and cold-hand screens; on the record page the map squares sweep in, bars grow, the Texas and Cook County figures count up to their real numbers, and the picked state's outline draws itself; a short crossfade between pages. Timed screens and the timing of taps are untouched, and all of it is off under reduced motion.
+- **AI (Claude Code, main chat) did:** merged it, added the two new motion files to the offline list, and checked at 375 px that a result (-35%, pointing only) and the Texas comparison (132 and 246) end fully visible with the page no wider than the screen. The page-to-page crossfade is untested.
