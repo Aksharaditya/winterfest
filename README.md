@@ -6,7 +6,7 @@ Built by Akshar, 16, a student in India, working solo.
 
 - Live: https://aksharaditya.github.io/winterfest/
 - Demo video: to come
-- Status: placeholder page only. The idea is being chosen.
+- Status: first working draft. Pick a US state, see how winter storms killed people there, read the official accounts. Design and final idea still in progress.
 
 ## Run it locally
 The site is plain HTML, CSS and JavaScript in `site/`, with no build step.

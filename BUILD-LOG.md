@@ -21,3 +21,9 @@ Dated entries of what the AI tools wrote and what Akshar wrote or decided. Times
 - **Akshar decided:** the look and motion direction, from four reference designs he chose and described (a revolving circular element, light snow, a clean map-led layout, a phone-first demo). The idea itself is still open.
 - **AI (Claude Code) wrote:** `tools/fetch_storm_events.py` (downloads the NOAA files), `tools/build_storm_summary.py` (counts winter events and deaths into `site/data/storm_summary.json`) and `tests/test_storm_summary.py`.
 - **Data:** real NOAA records, 1996 to 2026. Nothing typed by hand. The raw files stay in `cache/`, which is not in the repo.
+
+### 18:30 First working flow
+- **Akshar decided:** United States only, built on the NOAA storm record. He turned down an India idea based on police records of unidentified bodies.
+- **AI (Claude Code) wrote:** per-state data files (`site/data/states.json`, `site/data/states/*.json`), `site/js/app.js` and a plain `site/index.html`: pick a state, see the deaths NOAA recorded and where people died, read NOAA's account of each fatal event.
+- **Tested:** in a browser at phone width (375 px). Texas loads 346 deaths and 206 fatal events; the place filter and "Show more" work; no console errors; no sideways scroll.
+- **Not final:** the look is plain on purpose. The shape of the idea is still Akshar's call.
