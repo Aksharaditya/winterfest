@@ -37,7 +37,7 @@
   text-underline-offset: 0.25em;
   justify-self: start;
 }
-#u-crew .crew-link:hover { color: var(--ink); }
+@media (hover: hover) { #u-crew .crew-link:hover { color: var(--ink); } }
 #u-crew .crew-link:active { transform: none; }
 #u-crew .crew-remove[data-armed] { color: var(--signal); text-decoration-color: currentColor; }
 
@@ -89,7 +89,7 @@
   white-space: nowrap;
   transition: background-color 120ms, border-color 120ms, color 120ms;
 }
-#u-crew .crew-chip:hover span { border-color: var(--ink-faint); }
+@media (hover: hover) { #u-crew .crew-chip:hover span { border-color: var(--ink-faint); } }
 #u-crew .crew-chip input:checked + span { background: var(--ice); border-color: var(--ice); color: #04121f; }
 #u-crew .crew-chip input:focus-visible + span { outline: 2px solid var(--ice); outline-offset: 3px; }
 
