@@ -19,12 +19,16 @@ const TAP_SECONDS = 10;
 const POINT_TARGETS = 12;
 const SWAY_SECONDS = 15;
 const SWAY_SETTLE_MS = 2000;
+const POINT_LIMIT_MS = 45000;
+const POINT_GRACE_MS = 500;
+const FINGER_ALLOWANCE = 8; // px of forgiveness around a target for a fingertip
 const STORE_KEY = "umbles.baseline.v1";
 
 const $ = (id) => document.getElementById(id);
 const screens = ["u-start", "u-countdown", "u-tap", "u-point", "u-sway", "u-result"];
 let run = null;
 let motionAllowed = false;
+let skipCurrent = null; // set by the phase that is running
 
 function emit(name, detail) {
   document.dispatchEvent(new CustomEvent(name, { detail }));
@@ -40,7 +44,7 @@ function show(id, phase, seconds) {
 function loadBaseline() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORE_KEY));
-    return saved && saved.tap && saved.point ? saved : null;
+    return saved && saved.tap ? saved : null;
   } catch (error) {
     return null;
   }
@@ -147,55 +151,70 @@ function pointPhase() {
     const stage = $("u-stage");
     const target = $("u-target");
     const hits = [];
+    const opened = performance.now();
     let misses = 0;
     let left = POINT_TARGETS;
-    let last = null; // { x, y, time } of the previous hit
-    let current = null;
+    let last = null; // centre and time of the previous hit
+    let done = false;
+
+    function finish() {
+      if (done) return;
+      done = true;
+      clearTimeout(limit);
+      stage.removeEventListener("pointerdown", onDown);
+      skipCurrent = null;
+      resolve({ throughput: throughput(hits), misses, completed: POINT_TARGETS - left });
+    }
+    // Never leave anyone stuck on this screen.
+    const limit = setTimeout(finish, POINT_LIMIT_MS);
+    skipCurrent = finish;
 
     function place() {
       const box = stage.getBoundingClientRect();
-      const size = [56, 72, 96][Math.floor(Math.random() * 3)];
+      const size = [64, 80, 104][Math.floor(Math.random() * 3)];
       const pad = 8;
-      let x = 0;
-      let y = 0;
+      let x = pad;
+      let y = pad;
       // Keep each new target a real distance from the last one.
       for (let attempt = 0; attempt < 20; attempt += 1) {
-        x = pad + Math.random() * (box.width - size - pad * 2);
-        y = pad + Math.random() * (box.height - size - pad * 2);
+        x = pad + Math.random() * Math.max(1, box.width - size - pad * 2);
+        y = pad + Math.random() * Math.max(1, box.height - size - pad * 2);
         if (!last) break;
-        const dx = x + size / 2 - (last.x - box.left);
-        const dy = y + size / 2 - (last.y - box.top);
+        const dx = box.left + x + size / 2 - last.x;
+        const dy = box.top + y + size / 2 - last.y;
         if (Math.hypot(dx, dy) > Math.min(box.width, box.height) * 0.35) break;
       }
       target.style.width = size + "px";
       target.style.height = size + "px";
       target.style.transform = "translate(" + x + "px," + y + "px)";
-      current = { cx: box.left + x + size / 2, cy: box.top + y + size / 2, size };
       $("u-point-left").textContent = String(left);
       emit("umbles:target", { el: target });
     }
 
     function onDown(event) {
       event.preventDefault();
-      const dx = event.clientX - current.cx;
-      const dy = event.clientY - current.cy;
-      if (Math.hypot(dx, dy) > current.size / 2) {
+      // Taps carried over from the speed round do not count as misses.
+      if (performance.now() - opened < POINT_GRACE_MS) return;
+      // Measure the target where it is now, so scrolling or zoom cannot throw it off.
+      const box = target.getBoundingClientRect();
+      const cx = box.left + box.width / 2;
+      const cy = box.top + box.height / 2;
+      if (Math.hypot(event.clientX - cx, event.clientY - cy) > box.width / 2 + FINGER_ALLOWANCE) {
         misses += 1;
         return;
       }
       if (last) {
         hits.push({
-          distance: Math.hypot(current.cx - last.x, current.cy - last.y),
-          width: current.size,
+          distance: Math.hypot(cx - last.x, cy - last.y),
+          width: box.width,
           ms: event.timeStamp - last.time,
         });
       }
-      last = { x: event.clientX, y: event.clientY, time: event.timeStamp };
+      last = { x: cx, y: cy, time: event.timeStamp };
       left -= 1;
       emit("umbles:hit", { left });
       if (left <= 0) {
-        stage.removeEventListener("pointerdown", onDown);
-        resolve({ throughput: throughput(hits), misses });
+        finish();
         return;
       }
       place();
@@ -206,21 +225,42 @@ function pointPhase() {
   });
 }
 
-async function swayPhase() {
-  if (!motionAllowed) return null;
-  const samples = [];
-  let started = null;
-  function onMotion(event) {
-    const a = event.accelerationIncludingGravity;
-    if (!a || a.x === null) return;
-    if (started === null) started = event.timeStamp;
-    if (event.timeStamp - started >= SWAY_SETTLE_MS) samples.push({ x: a.x, y: a.y, z: a.z });
-  }
-  window.addEventListener("devicemotion", onMotion);
-  await tick($("u-sway-time"), SWAY_SECONDS);
-  window.removeEventListener("devicemotion", onMotion);
-  // A phone that sent almost nothing has no usable motion sensor here.
-  return samples.length > 30 ? swayRms(samples) : null;
+// Returns the sway in m/s², or null when the phone gave no usable motion data.
+function swayPhase() {
+  return new Promise((resolve) => {
+    const samples = [];
+    let events = 0;
+    let started = null;
+    let done = false;
+
+    function onMotion(event) {
+      const a = event.accelerationIncludingGravity;
+      if (!a || a.x === null || a.x === undefined) return;
+      events += 1;
+      if (started === null) started = event.timeStamp;
+      if (event.timeStamp - started >= SWAY_SETTLE_MS) samples.push({ x: a.x, y: a.y, z: a.z });
+    }
+
+    function finish() {
+      if (done) return;
+      done = true;
+      window.removeEventListener("devicemotion", onMotion);
+      skipCurrent = null;
+      resolve(samples.length > 30 ? swayRms(samples) : null);
+    }
+    skipCurrent = finish;
+
+    window.addEventListener("devicemotion", onMotion);
+    (async () => {
+      for (let left = SWAY_SECONDS; left > 0 && !done; left -= 1) {
+        $("u-sway-time").textContent = String(left);
+        await wait(1000);
+        // No motion data after three seconds means there is no sensor to wait for.
+        if (SWAY_SECONDS - left >= 2 && events === 0) break;
+      }
+      finish();
+    })();
+  });
 }
 
 function row(label, value, change, higherIsWorse) {
@@ -275,8 +315,12 @@ function showResult(result) {
   }
 
   rows.append(row("Tap speed", result.tap.toFixed(1) + " taps a second", change.tap, false));
-  rows.append(row("Pointing", result.point.toFixed(1) + " bits a second, " + result.misses +
-    (result.misses === 1 ? " miss" : " misses"), change.point, false));
+  if (result.point) {
+    rows.append(row("Pointing", result.point.toFixed(1) + " bits a second, " + result.misses +
+      (result.misses === 1 ? " miss" : " misses"), change.point, false));
+  } else {
+    rows.append(row("Pointing", "not measured (skipped or timed out)", null, false));
+  }
   if (result.sway === null) {
     rows.append(row("Standing sway", "not measured (no motion sensor, or access was not allowed)", null, true));
   } else {
@@ -305,8 +349,24 @@ async function start() {
     sway = await swayPhase();
   }
 
-  run = { tap, point: point.throughput, misses: point.misses, sway };
+  run = { tap, point: point.throughput || null, misses: point.misses, sway };
   showResult(run);
+}
+
+// If anything breaks, say so on screen instead of leaving a dead page.
+function showError(message) {
+  const box = $("u-error");
+  box.hidden = false;
+  box.textContent = "Something went wrong: " + message + ". Reload the page to try again.";
+}
+window.addEventListener("error", (event) => showError(event.message || "script error"));
+window.addEventListener("unhandledrejection", (event) =>
+  showError((event.reason && event.reason.message) || "unexpected error"));
+
+for (const button of document.querySelectorAll("[data-skip]")) {
+  button.addEventListener("click", () => {
+    if (skipCurrent) skipCurrent();
+  });
 }
 
 $("u-begin").addEventListener("click", start);
