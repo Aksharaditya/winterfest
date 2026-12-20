@@ -5,6 +5,7 @@
 An entry for [Hackstead: Winterfest](https://hackstead.devpost.com/), theme Winter Emergency Services. Built by Akshar, 16, a student in India, working solo.
 
 - **Live:** https://aksharaditya.github.io/winterfest/
+- **Backup copy:** https://umbles-test.onrender.com/ (Render; updated by hand, so it can be a few commits behind)
 - **Demo video:** to come
 
 ![The record page inside the guided tour: 653 cold-related deaths flagged by the Cook County Medical Examiner beside 58 in NOAA's record for all of Illinois](docs/img/cover.jpg)

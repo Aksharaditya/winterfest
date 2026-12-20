@@ -148,3 +148,7 @@ Dated entries of what the AI tools wrote and what Akshar wrote or decided. Times
 - **AI (the "Better ui" chat) made, at 18:33:** `tools/build_map_svg.py` and `site/img/us-states.svg`, one outline per state, decoded from the us-atlas file (ISC licence), which is made from US Census Bureau boundary files (public domain). That chat's page design is not merged; only these two files were taken from its working copy.
 - **AI (Claude Code, main chat) wrote:** the code that draws the map on the record page, shades each state by NOAA's recorded deaths, and picks a state on a click or the Enter key. Screens narrower than 720 px keep the squares, which are easier to hit with a finger. If the map file does not load, the squares stay.
 - **Tested:** 18 Python tests pass, one of them new: every state in the record has a shape in the map. In a browser at 1280 px the map shows, Texas opens from a link with its outline drawn, and clicking Illinois selects it. At 375 px the squares show and the page is no wider than the screen.
+
+### 00:09 A backup copy on Render
+- **Akshar decided:** a second live copy on Render, as on his last project, and signed in to Render himself.
+- **AI (Claude Code) did:** added `render.yaml`, created a static site on Render from the public repo (publish folder `site`, no build step) and checked that the pages, data, scripts and map load from it. Render does not redeploy a public repo by itself, so the copy is updated by hand.
