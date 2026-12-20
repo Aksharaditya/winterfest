@@ -8,7 +8,7 @@ import { initSnow } from "./snow.js";
 import { initCountUp } from "./count-up.js";
 import { initUmblesMotion } from "./umbles-motion.js";
 import { initRecordMotion } from "./record-motion.js";
-import { initFrostOverlay } from "./frost-overlay.js";
+import { initFrostOverlay, initStartFrost } from "./frost-overlay.js";
 import { initTestCrystal, initLoadingCrystal } from "./frost-crystal.js";
 import { initOrderMotion } from "./frost-order.js";
 import { settleTab, initFrostClock, initEngineBreath } from "./frost-pages.js";
@@ -30,6 +30,7 @@ if (isTestPage) {
   // The Umbles Test (app.html). Sets which screens get snow before it starts.
   initUmblesMotion();
   initFrostOverlay();
+  initStartFrost();
   initTestCrystal();
   initOrderMotion();
   const headline = initCountUp(document.getElementById("u-headline"), { fromZero: true });
