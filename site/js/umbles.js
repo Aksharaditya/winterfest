@@ -1,20 +1,24 @@
-// The Umbles Test: tap speed, pointing and standing sway, compared with your
-// own warm baseline. A screen for cold-slowed hands, not a diagnosis.
+// The Umbles Test: tap speed, pointing, tapping 1 to 9 in order and standing
+// sway, compared with your own warm baseline. A screen for cold-slowed hands,
+// not a diagnosis.
 //
 // Other scripts can listen on document for:
 //   "umbles:phase"  detail { phase, seconds, durationMs, startedAt }
-//                   phase = start|countdown|tap|point|sway|result|chill
+//                   phase = start|countdown|tap|point|order|sway|result|chill
 //                   startedAt is performance.now() time. In the tap phase the
 //                   clock only starts on the first tap: see "umbles:clock".
 //   "umbles:clock"  detail { phase, durationMs, startedAt }  the timed window began
 //   "umbles:tap"    detail { count, x, y }      after the tap is recorded
 //   "umbles:target" detail { el }               a pointing target appeared
 //   "umbles:hit"    detail { left }
+//   "umbles:order"  detail { number, correct, el }  a numbered circle was tapped in the 1-to-9 part
 //   "umbles:result" detail { run, baseline, change }
 //   "umbles:cue"    detail { phase }            a timer ended while the visitor may not be looking
 // Timing is taken from the tap events themselves, never from animation frames.
 
-import { tapRate, throughput, swayRms, compare, band } from "./umbles-score.js";
+// Versioned, so a phone still holding an older umbles-score.js (one without
+// orderTime) cannot break the page just after a deploy.
+import { tapRate, throughput, swayRms, compare, band, orderTime, scatter } from "./umbles-score.js?v=2";
 
 const TAP_SECONDS = 10;
 const POINT_TARGETS = 12;
@@ -23,6 +27,9 @@ const SWAY_SETTLE_MS = 4000; // time to get the phone to the chest before sway c
 const POINT_LIMIT_MS = 45000;
 const POINT_GRACE_MS = 500;
 const FINGER_ALLOWANCE = 8; // px of forgiveness around a target for a fingertip
+const ORDER_COUNT = 9; // the 1-to-9 part
+const ORDER_LIMIT_MS = 45000; // same limit as the circles part
+const ORDER_FLASH_MS = 450; // how long a wrong number stays marked
 const STORE_BASE = "umbles.baseline.v1";
 const PERSON_KEY = "umbles.person.v1"; // who is testing on this phone ("" = the owner)
 
@@ -44,7 +51,7 @@ const $ = (id) => document.getElementById(id);
 const CHILL_SECONDS = 180;
 const TAP_WAIT_MS = 120000; // give up on the tap part if nobody taps
 const PRACTICE_BASE = "umbles.practice.v1";
-const screens = ["u-start", "u-countdown", "u-tap", "u-point", "u-sway", "u-result", "u-chill"];
+const screens = ["u-start", "u-countdown", "u-tap", "u-point", "u-order", "u-sway", "u-result", "u-chill"];
 let run = null;
 let motionAllowed = null; // null until the visitor has been asked once
 let skipCurrent = null; // set by the phase that is running
@@ -273,6 +280,93 @@ function pointPhase() {
   });
 }
 
+// Tap 1 to 9 in order: nine numbered circles at once. The clock runs from the
+// tap on 1 to the tap on 9, taken from the taps' own timeStamps. A tap on the
+// wrong number is counted and flashes; there is no penalty time and no reset.
+// Resolves { seconds, errors }: both null unless all nine were tapped.
+function orderPhase() {
+  return new Promise((resolve) => {
+    const stage = $("u-order-stage");
+    const opened = performance.now();
+    const times = []; // timeStamp of each correct tap, in order
+    const flashes = []; // the timer that clears each circle's wrong-tap mark
+    let errors = 0;
+    let done = false;
+
+    const box = stage.getBoundingClientRect();
+    const size = Math.round(Math.max(64, Math.min(76, Math.min(box.width, box.height) / 5)));
+    const spots = scatter(ORDER_COUNT, size, box.width, box.height, FINGER_ALLOWANCE * 2, 8);
+    const dots = spots.map((spot, index) => {
+      const dot = document.createElement("span");
+      dot.className = "u-order-dot";
+      dot.textContent = String(index + 1);
+      dot.style.width = size + "px";
+      dot.style.height = size + "px";
+      // A share of the free space, so a small change in the stage's size
+      // (fonts loading, a toolbar) cannot push a circle off the edge.
+      const fx = box.width > size ? spot.x / (box.width - size) : 0;
+      const fy = box.height > size ? spot.y / (box.height - size) : 0;
+      dot.style.left = "calc((100% - " + size + "px) * " + fx.toFixed(4) + ")";
+      dot.style.top = "calc((100% - " + size + "px) * " + fy.toFixed(4) + ")";
+      return dot;
+    });
+    stage.replaceChildren(...dots);
+
+    function finish() {
+      if (done) return;
+      done = true;
+      clearTimeout(limit);
+      stage.removeEventListener("pointerdown", onDown);
+      skipCurrent = null;
+      const seconds = orderTime(times, ORDER_COUNT);
+      resolve({ seconds, errors: seconds === null ? null : errors });
+    }
+    // Never leave anyone stuck on this screen.
+    const limit = setTimeout(finish, ORDER_LIMIT_MS);
+    // The circles part's Skip button sits in the same place: a double tap on
+    // it must not skip this part too.
+    skipCurrent = () => {
+      if (performance.now() - opened >= POINT_GRACE_MS) finish();
+    };
+
+    function onDown(event) {
+      event.preventDefault();
+      // Taps carried over from the circles part do not count, as there.
+      if (performance.now() - opened < POINT_GRACE_MS) return;
+      // The nearest circle under the finger, measured where it is now.
+      let hit = null;
+      let nearest = Infinity;
+      dots.forEach((dot, index) => {
+        const r = dot.getBoundingClientRect();
+        const d = Math.hypot(event.clientX - (r.left + r.width / 2), event.clientY - (r.top + r.height / 2));
+        if (d <= r.width / 2 + FINGER_ALLOWANCE && d < nearest) {
+          nearest = d;
+          hit = index;
+        }
+      });
+      // Empty space, or a number already done (a double tap): neither is a wrong number.
+      if (hit === null || hit < times.length) return;
+      const dot = dots[hit];
+      const correct = hit === times.length;
+      if (correct) {
+        times.push(event.timeStamp);
+        dot.dataset.state = "done";
+      } else {
+        errors += 1;
+        dot.dataset.state = "wrong";
+        clearTimeout(flashes[hit]);
+        flashes[hit] = setTimeout(() => {
+          if (dot.dataset.state === "wrong") delete dot.dataset.state;
+        }, ORDER_FLASH_MS);
+      }
+      emit("umbles:order", { number: hit + 1, correct, el: dot });
+      if (times.length === ORDER_COUNT) finish();
+    }
+
+    stage.addEventListener("pointerdown", onDown);
+  });
+}
+
 // Returns the sway in m/s², or null when the phone gave no usable motion data.
 function swayPhase() {
   return new Promise((resolve) => {
@@ -433,7 +527,7 @@ function showResult(result) {
   const baseline = loadBaseline();
   const rows = $("u-rows");
   rows.replaceChildren();
-  const change = baseline ? compare(result, baseline) : { tap: null, point: null, sway: null, hands: null };
+  const change = baseline ? compare(result, baseline) : { tap: null, point: null, sway: null, hands: null, mind: null };
   let level = "none";
   replaceArmed = false;
   // A headline made of words is set smaller than one that is a number.
@@ -443,7 +537,7 @@ function showResult(result) {
     // Both hand parts were skipped: there is nothing to score or to save.
     $("u-headline").textContent = "No score";
     $("u-headline-note").textContent = "both hand parts were skipped";
-    $("u-verdict").textContent = "Nothing was measured this time, so there is no result. Run the test again and do the tap and circle parts.";
+    $("u-verdict").textContent = "Both hand parts were skipped, so there is no score. Run the test again and do the tap and circle parts.";
     $("u-again").textContent = "Test again";
     setActions(["again"]);
   } else if (baseline && change.hands !== null) {
@@ -498,6 +592,15 @@ function showResult(result) {
       (result.misses === 1 ? " miss" : " misses"), change.point, false));
   } else {
     rows.append(row("Pointing", "not measured (skipped or timed out)", null, false));
+  }
+  // A time, so higher is worse. Never part of the headline.
+  if (result.mind) {
+    let text = result.mind.toFixed(1) + " s, " + result.mindErrors +
+      (result.mindErrors === 1 ? " wrong tap" : " wrong taps");
+    if (baseline && change.mind === null) text += " (no baseline for this part yet)";
+    rows.append(row("Thinking: 1 to 9 in order", text, change.mind, true));
+  } else {
+    rows.append(row("Thinking: 1 to 9 in order", "not measured (skipped or timed out)", null, true));
   }
   if (result.sway === null) {
     rows.append(row("Standing sway", "not measured (no motion sensor, or access was not allowed)", null, true));
@@ -570,13 +673,19 @@ async function start() {
   show("u-point", "point");
   const point = await pointPhase();
 
+  show("u-order", "order");
+  const order = await orderPhase();
+
   let sway = null;
   if (motionAllowed && motionSeen) {
     show("u-sway", "sway", SWAY_SECONDS);
     sway = await swayPhase();
   }
 
-  run = { tap: tap || null, point: point.throughput || null, misses: point.misses, sway };
+  run = {
+    tap: tap || null, point: point.throughput || null, misses: point.misses, sway,
+    mind: order.seconds, mindErrors: order.errors,
+  };
   showResult(run);
 }
 

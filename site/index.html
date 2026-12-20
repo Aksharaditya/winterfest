@@ -22,7 +22,7 @@
   <link rel="preload" href="fonts/FiraSansCompressed-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/FiraSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="css/test.css?v=6">
+  <link rel="stylesheet" href="css/test.css?v=7">
   <link rel="stylesheet" href="css/motion.css?v=5">
 </head>
 <body>
@@ -51,6 +51,7 @@
       <ol class="steps">
         <li>Tap as fast as you can <span>10 s</span></li>
         <li>Hit 12 circles as they jump around <span>about 15 s</span></li>
+        <li>Tap 1 to 9 in order <span>about 10 s</span></li>
         <li>Stand still, phone flat on your chest <span>15 s</span></li>
       </ol>
       <button id="u-clear" class="quiet" type="button" hidden>Forget my baseline</button>
@@ -86,6 +87,13 @@
       <button class="quiet" type="button" data-skip>Skip this part</button>
     </section>
 
+    <section id="u-order" hidden>
+      <h2>Tap 1 to 9 in order</h2>
+      <p class="muted">Start at 1. The clock starts when you tap it.</p>
+      <div id="u-order-stage"></div>
+      <button class="quiet" type="button" data-skip>Skip this part</button>
+    </section>
+
     <section id="u-sway" class="center" hidden>
       <h2>Stand still</h2>
       <p class="muted">Feet together, phone flat against your chest, eyes forward. The first 4 seconds do not count, so you have time to get set. The screen flashes when it is done, and most phones also beep or buzz.</p>
@@ -107,7 +115,7 @@
       </div>
       <a class="onward" href="record.html">See how winter has killed in your US state
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <p class="fine">The "slower" and "much slower" labels use this project's own cut-offs (10% and 25% below baseline). They are not medical thresholds. Tiredness, gloves, a cracked screen or a different hand also change the score.</p>
+      <p class="fine">The "slower" and "much slower" labels use this project's own cut-offs (10% and 25% below baseline). They are not medical thresholds. Tiredness, gloves, a cracked screen or a different hand also change the score. The 1-to-9 part is this project's own simple timing task, not a validated test.</p>
     </section>
 
     <section id="u-chill" class="center" hidden>
@@ -123,8 +131,8 @@
       <p><a href="method.html">How it works and what it cannot tell you</a> · <a href="record.html">The record</a></p>
     </footer>
   </main>
-  <script src="js/umbles.js?v=9" type="module"></script>
-  <script src="js/umbles-extras.js?v=6" type="module"></script>
+  <script src="js/umbles.js?v=10" type="module"></script>
+  <script src="js/umbles-extras.js?v=7" type="module"></script>
   <script src="js/motion/main.js?v=5" type="module"></script>
 </body>
 </html>
