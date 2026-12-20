@@ -58,11 +58,14 @@
   z-index: -1;
   color: var(--accent, #7fc4ff);
   opacity: 0;
-  transition: opacity 250ms ease;
+  visibility: hidden;
 }
 
+/* Shown and hidden instantly: the entrances are separate animations, so a
+   screen never depends on a fade finishing (the pointing screen has no ring). */
 .motion-ring.is-on {
   opacity: 1;
+  visibility: visible;
 }
 
 .motion-ring > * {
@@ -133,18 +136,33 @@
   animation: motion-breathe 8s ease-in-out infinite;
 }
 
-/* Cold-hand challenge: the big ring drains over two minutes while it revolves,
-   with a faint cold glow behind the timer. */
+/* Cold-hand challenge: the big ring drains over two minutes while it revolves.
+   Bolder than the other screens, because a visitor watches it for two minutes. */
 .motion-ring[data-phase="chill"] .motion-ring__ticks {
   animation-duration: 24s;
 }
 
-.motion-ring[data-phase="chill"] .motion-ring__dial {
-  opacity: 0.85;
+.motion-ring[data-phase="chill"] .motion-ring__ticks line {
+  stroke-width: 1.6;
+  opacity: 0.6;
+}
+
+.motion-ring[data-phase="chill"] .motion-ring__ticks line.is-long {
+  stroke-width: 2.6;
+  opacity: 1;
+}
+
+.motion-ring[data-phase="chill"] .motion-ring__track {
+  stroke-width: 6;
+  stroke-opacity: 0.22;
+}
+
+.motion-ring[data-phase="chill"] .motion-ring__arc {
+  stroke-width: 6;
 }
 
 .motion-ring[data-phase="chill"] .motion-ring__orb {
-  opacity: 0.14;
+  opacity: 0.1;
   animation: motion-breathe 10s ease-in-out infinite;
 }
 
@@ -198,9 +216,6 @@
   html:not(.motion-recording) .motion-ring__ticks,
   html:not(.motion-recording) .motion-ring__orb {
     animation: none;
-  }
-  html:not(.motion-recording) .motion-ring {
-    transition: none;
   }
 }
 
