@@ -6,7 +6,7 @@ Built by Akshar, 16, a student in India, working solo.
 
 - Live: https://aksharaditya.github.io/winterfest/
 - Demo video: to come
-- Status: first working draft. Pick a US state, see how winter storms killed people there, read the official accounts. Design and final idea still in progress.
+- Status: working draft. A 60-second phone test of cold-slowed hands (the Umbles Test), backed by a 31-year record of how winter storms have killed people in each US state. Design in progress.
 
 ## Run it locally
 The site is plain HTML, CSS and JavaScript in `site/`, with no build step.
