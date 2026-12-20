@@ -39,7 +39,7 @@
 
 .car button { min-height: 3.5rem; font-size: 1.0625rem; }
 .car button.quiet { min-height: 3.5rem; border: 2px solid var(--edge); }
-.car button.quiet:hover { border-color: var(--ink-dim); }
+@media (hover: hover) { .car button.quiet:hover { border-color: var(--ink-dim); } }
 
 /* ---------- The checklist ---------- */
 

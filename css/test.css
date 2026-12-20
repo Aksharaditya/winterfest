@@ -134,7 +134,8 @@ a { color: var(--ice); text-underline-offset: 0.2em; text-decoration-thickness: 
   text-decoration: none;
   padding: 0.75rem 0;
 }
-.topnav a:hover, .topnav a[aria-current="page"] { color: var(--ink); }
+.topnav a[aria-current="page"] { color: var(--ink); }
+@media (hover: hover) { .topnav a:hover { color: var(--ink); } }
 @media (max-width: 400px) {
   .topnav { gap: 0.75rem; }
   .topnav a { font-size: 0.75rem; }
@@ -210,7 +211,7 @@ button.quiet {
   min-height: 3.25rem;
   font-weight: 550;
 }
-button.quiet:hover { border-color: var(--ink-faint); }
+@media (hover: hover) { button.quiet:hover { border-color: var(--ink-faint); } }
 
 /* ---------- Start ---------- */
 
@@ -658,7 +659,6 @@ body.is-app button.quiet {
   border: 1px solid var(--hair);
   box-shadow: none;
 }
-body.is-app button.quiet:hover { border-color: var(--hair); }
 @media (hover: hover) {
   body.is-app button.quiet:hover { border-color: rgb(220 227 236 / 0.18); }
   body.is-app .topnav a:hover { color: var(--ink); }
@@ -779,3 +779,36 @@ body.is-app .tabbar { border-top-color: var(--hair); }
 
 /* ---------- Hairlines everywhere in the app ---------- */
 body.is-app .topbar, body.is-app footer, body.is-app .onward { border-color: var(--hair); }
+
+/* ---------- better-ui pass on the app ---------- */
+/* Icon stroke follows the text beside it: 1.5px at 400, 2px beside the
+   500-600 weight of buttons and the wordmark. */
+body.is-app button .icon,
+body.is-app .mark .icon { stroke-width: 2; }
+
+/* Raised tiles and quiet buttons get their edge from a shadow ring, with a
+   transparent border kept so forced-colors mode still draws one. */
+body.is-app .u-parts li,
+body.is-app #u-tools a,
+body.is-app button.quiet,
+body.is-app .crew-empty {
+  border: 1px solid transparent;
+  box-shadow: 0 0 0 1px oklch(1 0 0 / 0.08);
+}
+@media (hover: hover) {
+  body.is-app #u-tools a:hover { border-color: transparent; box-shadow: 0 0 0 1px oklch(1 0 0 / 0.18); }
+  body.is-app button.quiet:hover { border-color: transparent; box-shadow: 0 0 0 1px oklch(1 0 0 / 0.18); }
+}
+
+/* Concentric corners on the laptop QR note: 8px image + 16px padding + 1px border. */
+@media (min-width: 900px) and (pointer: fine) {
+  body.is-app #u-desktop-note { border-radius: 1.5625rem; }
+}
+
+/* Website top bar on a phone: links never wrap; with the "Open the app"
+   button present, the wordmark folds to its mark so everything fits. */
+.topnav a { white-space: nowrap; }
+@media (max-width: 420px) {
+  .topbar:has(.nav-app) .mark { font-size: 0; gap: 0; }
+  .topbar:has(.nav-app) .topnav { gap: 0.875rem; align-items: center; }
+}
