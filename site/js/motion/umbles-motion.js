@@ -180,7 +180,11 @@ export function initUmblesMotion() {
     if (!durationMs || typeof arc.animate !== "function") return;
     const elapsed = Math.max(0, performance.now() - startedAt);
     // Reduced motion: the ring still shows time left, but steps once a second.
-    const easing = motionAllowed() ? "linear" : `steps(${Math.max(1, Math.round(durationMs / 1000))}, end)`;
+    // Long timers (the two-minute challenge) move 4 times a second: the arc
+    // only travels a pixel or so per step, and the phone repaints far less.
+    let easing = "linear";
+    if (!motionAllowed()) easing = `steps(${Math.max(1, Math.round(durationMs / 1000))}, end)`;
+    else if (durationMs >= 60000) easing = `steps(${Math.round(durationMs / 250)}, end)`;
     drainAnimation = arc.animate(
       [{ strokeDashoffset: "0px" }, { strokeDashoffset: CIRCUMFERENCE.toFixed(2) + "px" }],
       { duration: durationMs, delay: -elapsed, fill: "forwards", easing },
@@ -212,6 +216,10 @@ export function initUmblesMotion() {
 
   function apply(next, detail) {
     phase = next;
+    // Drop any entrance still running from the previous screen.
+    if (typeof ring.getAnimations === "function") {
+      for (const animation of ring.getAnimations()) animation.cancel();
+    }
     setSnowWanted(SNOW_PHASES.has(next));
     ring.dataset.phase = next || "";
     stopDrain();
@@ -230,7 +238,17 @@ export function initUmblesMotion() {
       enter(false);
     } else if (next === "chill") {
       drain(detail.durationMs, detail.startedAt);
-      spinIn(); // nothing is being timed by taps here
+      // A short quarter-turn in that starts half visible, so the ring reads
+      // clearly from the first frame even if the phone drops frames.
+      if (canAnimate(ring)) {
+        ring.animate(
+          [
+            { opacity: 0.5, transform: "rotate(-90deg) scale(1.12)" },
+            { opacity: 1, transform: "none" },
+          ],
+          { duration: 600, easing: EASE_OUT },
+        );
+      }
     } else if (next === "result") {
       spinIn();
     } else if (next === "start") {
