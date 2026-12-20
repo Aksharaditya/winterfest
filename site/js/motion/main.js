@@ -19,7 +19,7 @@ if (recording) document.documentElement.classList.add("motion-recording");
 if (!document.querySelector('link[href*="frostfx.css"]')) {
   const link = document.createElement("link");
   link.rel = "stylesheet";
-  link.href = new URL("../../css/frostfx.css?v=1", import.meta.url).href;
+  link.href = new URL("../../css/frostfx.css?v=2", import.meta.url).href;
   document.head.append(link);
 }
 
