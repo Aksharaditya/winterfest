@@ -12,7 +12,7 @@ import { initFrostOverlay } from "./frost-overlay.js";
 import { initStartCondensation } from "./condensation.js";
 import { initTestCrystal, initLoadingCrystal } from "./frost-crystal.js";
 import { initOrderMotion } from "./frost-order.js";
-import { settleTab, initFrostClock, initEngineBreath } from "./frost-pages.js";
+import { settleTab, initFrostClock, initEngineBreath, riseToolPage, drawTicks, openFolds } from "./frost-pages.js";
 import { initStoryMotion } from "./story-motion.js";
 
 if (recording) document.documentElement.classList.add("motion-recording");
@@ -63,6 +63,9 @@ if (isTestPage) {
 settleTab();
 initFrostClock();
 initEngineBreath();
+riseToolPage();
+drawTicks();
+openFolds();
 // The website's story (index.html).
 initStoryMotion();
 

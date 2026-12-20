@@ -9,7 +9,7 @@
 //   switches between engine on, engine off and not started.
 
 import { motionAllowed } from "./env.js";
-import { play } from "./reveal.js";
+import { play, riseIn } from "./reveal.js";
 import { buildCrystal } from "./frost-crystal.js";
 
 const NS = "http://www.w3.org/2000/svg";
@@ -199,3 +199,51 @@ export function initEngineBreath() {
   }).observe(engine, { attributes: true, attributeOldValue: true, attributeFilter: ["data-phase"] });
 }
 
+
+// ---------- Tool pages: enter, and ticks that draw ----------
+
+// frost.html, car.html, crew.html: the page's parts rise in one after another
+// on load (opacity and a 14 px rise, about half a second). Reduced motion: a
+// short fade, together. Nothing is hidden before the script runs.
+export function riseToolPage() {
+  const main = document.querySelector("main.page");
+  if (!main || document.getElementById("u-ring") || document.getElementById("story")) return;
+  if (!document.querySelector(".tabbar")) return;
+  const parts = [...main.children].filter((el) => !el.hidden && el.offsetHeight > 0);
+  riseIn(parts, { step: 60, distance: 14, duration: 520 });
+}
+
+// car.html checklist: when a step is ticked, its check mark draws on.
+export function drawTicks() {
+  if (!document.querySelector(".car")) return;
+  new MutationObserver((records) => {
+    for (const record of records) {
+      const button = record.target;
+      if (!button.classList || !button.classList.contains("car-tick")) continue;
+      if (button.getAttribute("aria-pressed") !== "true" || record.oldValue === "true") continue;
+      const path = button.querySelector(".car-box path");
+      if (!path || typeof path.animate !== "function") continue;
+      if (!path.hasAttribute("pathLength")) path.setAttribute("pathLength", "1");
+      if (motionAllowed()) {
+        play(path, [
+          { strokeDasharray: "1 1", strokeDashoffset: 1 },
+          { strokeDasharray: "1 1", strokeDashoffset: 0 },
+        ], { duration: 320 });
+      } else {
+        play(path, [{ opacity: 0 }, { opacity: 1 }], { duration: 200, evenReduced: true });
+      }
+    }
+  }).observe(document.body, { attributes: true, attributeOldValue: true, subtree: true, attributeFilter: ["aria-pressed"] });
+}
+
+// method.html folds: when one opens, what is inside fades and rises a few px
+// into place, one part after another. Opacity and transform only.
+export function openFolds() {
+  for (const fold of document.querySelectorAll("details.m-fold")) {
+    fold.addEventListener("toggle", () => {
+      if (!fold.open) return;
+      const parts = [...fold.children].filter((el) => el.tagName !== "SUMMARY");
+      riseIn(parts, { step: 40, distance: 6, duration: 320 });
+    });
+  }
+}
