@@ -121,3 +121,8 @@ Dated entries of what the AI tools wrote and what Akshar wrote or decided. Times
   - Link previews and a site icon on every page; screenshots in the README; a fuller README (what each file, data file and script is).
 - **Bug found by looking at a screenshot:** on the result screen the decorative ring was 11 px wider than a phone screen, which widened the page and pushed the top bar's links off the edge. One style rule fixes it and a test now guards it.
 - **Tested:** 16 Python tests and 9 JavaScript tests pass. The tour was stepped through in a browser at 1280 px; start, result and record screens were checked at 375 px.
+
+### 19:57 A map for the record page, and a wording error caught
+- **AI (Claude Code) wrote:** a tile map on the record page: one tappable square per state, brighter where NOAA records more deaths, with the list kept as a second way in. The map-as-the-main-thing idea is from Akshar's reference notes. No outside map shapes are used; the square positions are a layout choice.
+- **Error caught while testing it:** the page said NOAA filed an individual record "for 348 of the 346 deaths" in Texas. NOAA's individual death records and its event totals are two files that do not always agree, in either direction. The page and the method page now say that plainly, and a test checks the old wording cannot come back.
+- **Tested:** 17 Python tests pass. Tapping Texas on the map at 375 px selects it, updates the address to `#texas`, and shows the count and the comparison.
