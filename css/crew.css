@@ -273,3 +273,6 @@
 .crew-list .crew-row,
 .crew-list .crew-row[data-band] { border-left: 0; padding-left: 0; border-bottom-color: var(--glass-line); }
 .crew-page .crew-row .crew-test { min-height: 2.75rem; padding: 0 1.125rem; font-size: 0.9375rem; }
+
+/* Tidy pass: one radius system across the app, 14px controls, 20px panels. */
+.crew-page .crew-empty { border-radius: 1.25rem; }
