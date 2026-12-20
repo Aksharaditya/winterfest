@@ -1,0 +1,417 @@
+{
+ "state": "Texas",
+ "year": 2021,
+ "state_report": {
+  "total": 246,
+  "by_cause": {
+   "Hypothermia": 158,
+   "Frostbite": 3,
+   "Worsening of an existing illness": 25,
+   "Motor vehicle accident": 22,
+   "Carbon monoxide poisoning": 19,
+   "Fire": 10,
+   "Falls and other injuries": 9
+  },
+  "source": {
+   "name": "Texas Department of State Health Services, February 2021 Winter Storm-Related Deaths - Texas (31 Dec 2021)",
+   "url": "https://www.dshs.texas.gov/sites/default/files/news/updates/SMOC_FebWinterStorm_MortalitySurvReport_12-30-21.pdf",
+   "quote": "DSHS has confirmed 246 deaths as winter storm-related",
+   "transcribed": "Copied by hand from Table 1 and the text of the report on 20 Dec 2026. Checked: the county rows add up to the report's total.",
+   "dates": "Deaths dated 11 Feb 2021 to 4 Jun 2021, all traced by a medical certifier to the February 2021 storm."
+  }
+ },
+ "noaa": {
+  "total": 132,
+  "fatal_events": 49,
+  "matched_to_a_listed_county": 128
+ },
+ "difference": 114,
+ "counties": [
+  {
+   "county": "Harris",
+   "state_report": 43,
+   "noaa": 40
+  },
+  {
+   "county": "Travis",
+   "state_report": 28,
+   "noaa": 6
+  },
+  {
+   "county": "Dallas",
+   "state_report": 22,
+   "noaa": 15
+  },
+  {
+   "county": "Bexar",
+   "state_report": 16,
+   "noaa": 4
+  },
+  {
+   "county": "Tarrant",
+   "state_report": 11,
+   "noaa": 10
+  },
+  {
+   "county": "Galveston",
+   "state_report": 10,
+   "noaa": 10
+  },
+  {
+   "county": "Fort Bend",
+   "state_report": 7,
+   "noaa": 3
+  },
+  {
+   "county": "Taylor",
+   "state_report": 7,
+   "noaa": 0
+  },
+  {
+   "county": "Williamson",
+   "state_report": 6,
+   "noaa": 2
+  },
+  {
+   "county": "Culberson",
+   "state_report": 4,
+   "noaa": 0
+  },
+  {
+   "county": "Nacogdoches",
+   "state_report": 4,
+   "noaa": 0
+  },
+  {
+   "county": "Henderson",
+   "state_report": 3,
+   "noaa": 2
+  },
+  {
+   "county": "McLennan",
+   "state_report": 3,
+   "noaa": 1
+  },
+  {
+   "county": "Montgomery",
+   "state_report": 3,
+   "noaa": 3
+  },
+  {
+   "county": "Webb",
+   "state_report": 3,
+   "noaa": 0
+  },
+  {
+   "county": "Wichita",
+   "state_report": 3,
+   "noaa": 0
+  },
+  {
+   "county": "Burnet",
+   "state_report": 2,
+   "noaa": 0
+  },
+  {
+   "county": "Coleman",
+   "state_report": 2,
+   "noaa": 0
+  },
+  {
+   "county": "Collin",
+   "state_report": 2,
+   "noaa": 2
+  },
+  {
+   "county": "Ellis",
+   "state_report": 2,
+   "noaa": 2
+  },
+  {
+   "county": "Freestone",
+   "state_report": 2,
+   "noaa": 1
+  },
+  {
+   "county": "Hill",
+   "state_report": 2,
+   "noaa": 2
+  },
+  {
+   "county": "Hockley",
+   "state_report": 2,
+   "noaa": 0
+  },
+  {
+   "county": "Lavaca",
+   "state_report": 2,
+   "noaa": 2
+  },
+  {
+   "county": "Leon",
+   "state_report": 2,
+   "noaa": 1
+  },
+  {
+   "county": "Maverick",
+   "state_report": 2,
+   "noaa": 0
+  },
+  {
+   "county": "Polk",
+   "state_report": 2,
+   "noaa": 0
+  },
+  {
+   "county": "Wood",
+   "state_report": 2,
+   "noaa": 0
+  },
+  {
+   "county": "Angelina",
+   "state_report": 1,
+   "noaa": 0
+  },
+  {
+   "county": "Aransas",
+   "state_report": 1,
+   "noaa": 0
+  },
+  {
+   "county": "Armstrong",
+   "state_report": 1,
+   "noaa": 1
+  },
+  {
+   "county": "Bandera",
+   "state_report": 1,
+   "noaa": 1
+  },
+  {
+   "county": "Bastrop",
+   "state_report": 1,
+   "noaa": 0
+  },
+  {
+   "county": "Brazoria",
+   "state_report": 1,
+   "noaa": 1
+  },
+  {
+   "county": "Brazos",
+   "state_report": 1,
+   "noaa": 0
+  },
+  {
+   "county": "Brooks",
+   "state_report": 1,
+   "noaa": 1
+  },
+  {
+   "county": "Cass",
+   "state_report": 1,
+   "noaa": 0
+  },
+  {
+   "county": "Cherokee",
+   "state_report": 1,
+   "noaa": 0
+  },
+  {
+   "county": "Clay",
+   "state_report": 1,
+   "noaa": 0
+  },
+  {
+   "county": "Ector",
+   "state_report": 1,
+   "noaa": 0
+  },
+  {
+   "county": "Falls",
+   "state_report": 1,
+   "noaa": 1
+  },
+  {
+   "county": "Fayette",
+   "state_report": 1,
+   "noaa": 1
+  },
+  {
+   "county": "Frio",
+   "state_report": 1,
+   "noaa": 1
+  },
+  {
+   "county": "Grayson",
+   "state_report": 1,
+   "noaa": 1
+  },
+  {
+   "county": "Hale",
+   "state_report": 1,
+   "noaa": 0
+  },
+  {
+   "county": "Harrison",
+   "state_report": 1,
+   "noaa": 1
+  },
+  {
+   "county": "Hopkins",
+   "state_report": 1,
+   "noaa": 1
+  },
+  {
+   "county": "Howard",
+   "state_report": 1,
+   "noaa": 0
+  },
+  {
+   "county": "Hunt",
+   "state_report": 1,
+   "noaa": 1
+  },
+  {
+   "county": "Jasper",
+   "state_report": 1,
+   "noaa": 0
+  },
+  {
+   "county": "Jefferson",
+   "state_report": 1,
+   "noaa": 1
+  },
+  {
+   "county": "Kaufman",
+   "state_report": 1,
+   "noaa": 1
+  },
+  {
+   "county": "Kendall",
+   "state_report": 1,
+   "noaa": 1
+  },
+  {
+   "county": "Kerr",
+   "state_report": 1,
+   "noaa": 0
+  },
+  {
+   "county": "Kimble",
+   "state_report": 1,
+   "noaa": 1
+  },
+  {
+   "county": "Lamar",
+   "state_report": 1,
+   "noaa": 1
+  },
+  {
+   "county": "Lee",
+   "state_report": 1,
+   "noaa": 1
+  },
+  {
+   "county": "Limestone",
+   "state_report": 1,
+   "noaa": 1
+  },
+  {
+   "county": "Llano",
+   "state_report": 1,
+   "noaa": 0
+  },
+  {
+   "county": "Lubbock",
+   "state_report": 1,
+   "noaa": 0
+  },
+  {
+   "county": "Milam",
+   "state_report": 1,
+   "noaa": 0
+  },
+  {
+   "county": "Parker",
+   "state_report": 1,
+   "noaa": 0
+  },
+  {
+   "county": "Pecos",
+   "state_report": 1,
+   "noaa": 0
+  },
+  {
+   "county": "Randall",
+   "state_report": 1,
+   "noaa": 0
+  },
+  {
+   "county": "Rusk",
+   "state_report": 1,
+   "noaa": 1
+  },
+  {
+   "county": "San Jacinto",
+   "state_report": 1,
+   "noaa": 0
+  },
+  {
+   "county": "San Saba",
+   "state_report": 1,
+   "noaa": 0
+  },
+  {
+   "county": "Schleicher",
+   "state_report": 1,
+   "noaa": 0
+  },
+  {
+   "county": "Sutton",
+   "state_report": 1,
+   "noaa": 0
+  },
+  {
+   "county": "Terry",
+   "state_report": 1,
+   "noaa": 0
+  },
+  {
+   "county": "Trinity",
+   "state_report": 1,
+   "noaa": 1
+  },
+  {
+   "county": "Tyler",
+   "state_report": 1,
+   "noaa": 0
+  },
+  {
+   "county": "Uvalde",
+   "state_report": 1,
+   "noaa": 1
+  },
+  {
+   "county": "Val Verde",
+   "state_report": 1,
+   "noaa": 0
+  },
+  {
+   "county": "Wharton",
+   "state_report": 1,
+   "noaa": 1
+  },
+  {
+   "county": "Wise",
+   "state_report": 1,
+   "noaa": 0
+  },
+  {
+   "county": "Zapata",
+   "state_report": 1,
+   "noaa": 0
+  }
+ ],
+ "note": "The two records were made in different ways. The state checked death certificates for months after the storm. NOAA's record is compiled by local forecast offices from reports they receive. County figures are matched by name from NOAA forecast zones and are approximate."
+}
