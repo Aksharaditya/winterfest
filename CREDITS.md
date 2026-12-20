@@ -9,6 +9,8 @@ Libraries, data sources, fonts and icons used, with licences. Updated as things 
 | Safety guidance quoted from National Weather Service, NHTSA, CDC, FEMA Ready.gov and National Park Service pages (links in `site/data/guidance.json`) | Official advice shown beside each place of death | US Government works, public domain | https://www.weather.gov/safety/winter-during |
 | Cook County Medical Examiner Case Archive (counts only, fetched 20 Dec 2026) | Cold-related deaths in Cook County, Illinois, held against NOAA's record | Public Domain (as stated on the dataset) | https://datacatalog.cookcountyil.gov/d/cjeq-bs86 |
 | Open-Meteo weather API | Optional: the current temperature where the visitor is, shown beside their test result | Data under CC BY 4.0; free for non-commercial use | https://open-meteo.com/ |
+| `qrcode` Python library (build time only) | Made the QR code image that opens the site on a phone | BSD | https://github.com/lincolnloop/python-qrcode |
+| Motion layer (`site/js/motion/`, `site/css/motion.css`) | Countdown ring, ripples, snow | Written for this project, no outside library | |
 
 ## AI tools
 - Claude Code (model Claude Fable 5.2): see `BUILD-LOG.md` for what it wrote.

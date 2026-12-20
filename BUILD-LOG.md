@@ -73,3 +73,7 @@ Dated entries of what the AI tools wrote and what Akshar wrote or decided. Times
 - **Animations chat (AI) wrote:** `site/css/motion.css` and `site/js/motion/`: a countdown ring, tap ripples, a lock-on ring for the circles, a calm hold-still screen, a count-up on result numbers, light snow outside the timed parts, and a recording mode (`?rec`) for filming. The direction came from Akshar's notes on his reference designs (a revolving circle, light snow).
 - **Main chat (AI):** merged the branch after Akshar's go-ahead and loaded it on the test and record pages.
 - **Tested:** clicked through the test at phone width with the motion on: taps still count through the ripples, the circles are still hit-tested correctly, each screen shows alone, no console errors.
+
+### 19:21 Hands-off parts and laptop visitors
+- **AI (Claude Code) wrote:** the screen now stays awake during the chill timer and the stand-still part, and the phone beeps and buzzes when either ends (you may not be looking at it). Laptop visitors see a QR code that opens the test on their phone (`tools/make_qr.py`, `site/img/qr-live.svg`).
+- **Tested:** the QR note shows at laptop width and is hidden on phones. The keep-awake, beep and buzz need a real phone and are untested.
