@@ -21,7 +21,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="fonts/GeistSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="css/test.css?v=23">
+  <link rel="stylesheet" href="css/test.css?v=24">
   <link rel="stylesheet" href="css/motion.css?v=7">
   <link rel="stylesheet" href="css/crew.css?v=22">
 </head>
@@ -39,44 +39,48 @@
     <div id="u-ring" aria-hidden="true"></div>
     <p id="u-error" role="alert" hidden></p>
     <section id="u-start">
+      <figure class="u-backdrop" aria-hidden="true">
+        <img src="img/photo-germantown-2011-1600.jpg" srcset="img/photo-germantown-2011-800.jpg 800w, img/photo-germantown-2011-1600.jpg 1600w" sizes="100vw" width="1600" height="1065" alt="" fetchpriority="high" decoding="async">
+      </figure>
       <p class="eyebrow">A sobriety test for the cold</p>
       <h1>Has the cold got to your hands?</h1>
-      <p class="lead">A 60-second check of how far the cold has slowed your hands, measured against your own warm baseline.</p>
+      <p class="lead">60 seconds. Your hands against your own warm baseline</p>
       <div id="u-crew"></div>
       <button id="u-begin" type="button">Start the test</button>
       <p class="muted" id="u-baseline-note"></p>
+      <ol class="u-parts" aria-label="The four parts of the test">
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-4 0"/><path d="M14 10V4a2 2 0 0 0-4 0v2"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-6-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg><span>Tap</span><span class="u-part-time">10 s</span></li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/></svg><span>Circles</span><span class="u-part-time">~15 s</span></li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg><span>1 to 9</span><span class="u-part-time">~10 s</span></li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v-2.38C4 11.5 3 10.5 3 8c0-2.72 1.5-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0"/><path d="M20 20v-2.38c0-2.12 1-3.12 1-5.62 0-2.72-1.5-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0"/><path d="M16 17h4M4 13h4"/></svg><span>Stand still</span><span class="u-part-time">15 s</span></li>
+      </ol>
       <details class="u-more">
-        <summary>What the test asks you to do</summary>
-        <p class="muted">Set your baseline at home while you are warm. Then check yourself, or someone with you, before you shovel, drive or work outside in the cold.</p>
-        <ol class="steps">
-          <li>Tap as fast as you can <span>10 s</span></li>
-          <li>Hit 12 circles as they jump around <span>about 15 s</span></li>
-          <li>Tap 1 to 9 in order <span>about 10 s</span></li>
-          <li>Stand still, phone flat on your chest <span>15 s</span></li>
-        </ol>
+        <summary>When to test <svg class="icon u-more-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary>
+        <p class="muted">Set your baseline at home while warm. Then check yourself, or someone with you, before you shovel, drive or work outside.</p>
         <button id="u-clear" class="quiet" type="button" hidden>Forget my baseline</button>
       </details>
       <aside id="u-desktop-note">
         <img src="img/qr-live.svg" alt="QR code that opens this test on a phone" width="132" height="132">
-        <p>This test is built for a phone. Scan the code to open it on yours. It also works here with a mouse, without the standing part.</p>
+        <p>Built for a phone: scan to open it there. A mouse works here too, without the standing part.</p>
       </aside>
       <nav id="u-tools" aria-label="More tools">
-        <a href="frost.html">Frostbite clock</a>
-        <a href="car.html">Stuck in the car</a>
-        <a href="crew.html">Crew board</a>
-        <a href="record.html">The record</a>
+        <a href="frost.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h6.5L10 9"/><path d="M20 14.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0z"/><path d="m4 10 1.5 2L4 14"/><path d="m7 21 3-6-1.5-3"/><path d="m7 3 3 6h2"/></svg><span>Frostbite clock</span></a>
+        <a href="car.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 8-2 2-1.5-3.7A2 2 0 0 0 15.65 5H8.4a2 2 0 0 0-1.9 1.26L5 10 3 8"/><path d="M7 14h.01M17 14h.01"/><rect width="18" height="8" x="3" y="10" rx="2"/><path d="M5 18v2M19 18v2"/></svg><span>Stuck in the car</span></a>
+        <a href="crew.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg><span>Crew board</span></a>
+        <a href="record.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg><span>The record</span></a>
       </nav>
       <p class="fine">A screen for cold-slowed hands, not a diagnosis. In an emergency in the US, call 911. <a href="method.html">What it cannot tell you</a></p>
+      <p class="fine u-credit">Backdrop: heavy, wet snow in Germantown, Maryland, 26 January 2011. Photo: Aaron Skolnik, FEMA. Public domain.</p>
     </section>
 
     <section id="u-countdown" class="center" hidden>
-      <p class="muted">Get ready. Use the hand you write with.</p>
+      <p class="muted u-cue"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-4 0"/><path d="M14 10V4a2 2 0 0 0-4 0v2"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-6-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>Use the hand you write with</p>
       <p class="big" id="u-countdown-number">3</p>
     </section>
 
     <section id="u-tap" hidden>
       <h2>Tap as fast as you can</h2>
-      <p class="muted">One finger. The clock starts on your first tap. <span id="u-tap-time">10</span> s left.</p>
+      <p class="muted">One finger · starts on your first tap · <span id="u-tap-time">10</span> s left</p>
       <div id="u-tap-pad" role="button" aria-label="Tap here as fast as you can">
         <span class="big" id="u-tap-count">0</span>
         <span class="muted">taps</span>
@@ -86,21 +90,26 @@
 
     <section id="u-point" hidden>
       <h2>Tap each circle</h2>
-      <p class="muted"><span id="u-point-left">12</span> to go. Be quick and accurate.</p>
+      <p class="muted"><span id="u-point-left">12</span> to go · quick and accurate</p>
       <div id="u-stage"><div id="u-target"></div></div>
       <button class="quiet" type="button" data-skip>Skip this part</button>
     </section>
 
     <section id="u-order" hidden>
       <h2>Tap 1 to 9 in order</h2>
-      <p class="muted">Start at 1. The clock starts when you tap it.</p>
+      <p class="muted">The clock starts when you tap 1</p>
       <div id="u-order-stage"></div>
       <button class="quiet" type="button" data-skip>Skip this part</button>
     </section>
 
     <section id="u-sway" class="center" hidden>
       <h2>Stand still</h2>
-      <p class="muted">Feet together, phone flat against your chest, eyes forward. The first 4 seconds do not count, so you have time to get set. The screen flashes when it is done, and most phones also beep or buzz.</p>
+      <ul class="u-cues">
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v-2.38C4 11.5 3 10.5 3 8c0-2.72 1.5-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0"/><path d="M20 20v-2.38c0-2.12 1-3.12 1-5.62 0-2.72-1.5-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0"/><path d="M16 17h4M4 13h4"/></svg>Feet together</li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 18h.01"/></svg>Phone flat on your chest</li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></svg>Eyes forward</li>
+      </ul>
+      <p class="muted">The first 4 s do not count. It flashes and buzzes when done</p>
       <p class="big" id="u-sway-time">15</p>
       <button class="quiet" type="button" data-skip>Skip this part</button>
     </section>
@@ -117,16 +126,19 @@
         <button id="u-again" class="quiet" type="button">Test again</button>
         <p class="muted" id="u-save-note"></p>
       </div>
-      <a class="onward" href="record.html">See how winter has killed in your US state
+      <a class="onward" href="record.html">Winter deaths in your US state
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <p class="fine">The "slower" and "much slower" labels use this project's own cut-offs (10% and 25% below baseline). They are not medical thresholds. Tiredness, gloves, a cracked screen or a different hand also change the score. The 1-to-9 part is this project's own simple timing task, not a validated test.</p>
+      <p class="fine">"Slower" and "much slower" are this project's own cut-offs (10% and 25% below baseline), not medical thresholds. Tiredness, gloves, a cracked screen or a different hand also change the score. The 1-to-9 part is our own simple timing task, not a validated test.</p>
     </section>
 
     <section id="u-chill" class="center" hidden>
       <h2 id="u-chill-title">Chill the hand you tap with</h2>
-      <p>Best: hand and forearm under cold running water, or in a bowl of cold water. Or grip a bag of frozen peas wrapped in a cloth.</p>
+      <ul class="u-cues">
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05"/><path d="M12.56 6.6A11 11 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a7 7 0 0 1-11.91 4.97"/></svg>Hand and forearm in cold water</li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20M12 2v20M20 16l-4-4 4-4M4 8l4 4-4 4M16 4l-4 4-4-4M8 20l4-4 4 4"/></svg>Or frozen peas in a cloth</li>
+      </ul>
       <p class="big" id="u-chill-time">3:00</p>
-      <p class="fine">Dry your hand before the retest: a wet finger confuses the screen. Stop if it hurts or your skin goes numb or white. No dry ice, no bare ice on skin. When the timer ends the screen flashes and waits for you: dry your hand, then tap to start the retest.</p>
+      <p class="fine">Stop if it hurts or your skin goes numb or white. No dry ice, no bare ice on skin. Dry your hand before the retest: a wet finger confuses the screen.</p>
       <button id="u-chill-go" class="quiet" type="button" data-skip>My hand is cold, test now</button>
     </section>
 
