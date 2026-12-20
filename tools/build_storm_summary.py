@@ -23,7 +23,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / "cache" / "ncei"
 OUT = ROOT / "site" / "data" / "storm_summary.json"
-OUT_FATAL = ROOT / "site" / "data" / "fatal_events.json"
+OUT_STATES = ROOT / "site" / "data" / "states"
+OUT_INDEX = ROOT / "site" / "data" / "states.json"
 MONTHS = {m: i + 1 for i, m in enumerate(
     "JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split())}
 
@@ -136,6 +137,26 @@ def fatal_events(files):
     return sorted(events.values(), key=lambda e: (e["date"], e["id"]))
 
 
+def slug(name):
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+
+
+def state_index(summary, fatal):
+    """One small row per state for the picker, so a phone loads only what it needs."""
+    fatal_count = Counter(event["state"] for event in fatal)
+    index = []
+    for state, deaths in summary["deaths_by_state"].items():
+        index.append({
+            "state": state,
+            "slug": slug(state),
+            "deaths": deaths,
+            "fatal_events": fatal_count[state],
+            "place_of_death": summary["place_of_death_by_state"].get(state, {}),
+            "deaths_by_year": summary["deaths_by_state_year"].get(state, {}),
+        })
+    return sorted(index, key=lambda row: row["state"])
+
+
 def summarise(files):
     winter = set(WINTER_TYPES)
     event_state = {}
@@ -235,12 +256,22 @@ def main():
     OUT.write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8")
     print("wrote", OUT.relative_to(ROOT), summary["totals"])
     fatal = fatal_events(files)
-    OUT_FATAL.write_text(json.dumps({
-        "source": summary["source"],
-        "count": len(fatal),
-        "events": fatal,
+    index = state_index(summary, fatal)
+    OUT_INDEX.write_text(json.dumps({
+        "source": summary["source"], "totals": summary["totals"],
+        "years": summary["years"], "place_of_death": summary["place_of_death"],
+        "states": index,
     }, separators=(",", ":")) + "\n", encoding="utf-8")
-    print("wrote", OUT_FATAL.relative_to(ROOT), len(fatal), "fatal events")
+    OUT_STATES.mkdir(parents=True, exist_ok=True)
+    for old in OUT_STATES.glob("*.json"):
+        old.unlink()
+    for row in index:
+        events = [e for e in fatal if e["state"] == row["state"]]
+        (OUT_STATES / (row["slug"] + ".json")).write_text(json.dumps({
+            "state": row["state"], "count": len(events), "events": events,
+        }, separators=(",", ":")) + "\n", encoding="utf-8")
+    print("wrote", OUT_INDEX.relative_to(ROOT), "and", len(index), "state files,",
+          len(fatal), "fatal events")
 
 
 if __name__ == "__main__":

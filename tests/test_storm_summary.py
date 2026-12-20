@@ -68,6 +68,16 @@ class StormSummaryTest(unittest.TestCase):
         self.assertEqual(event["people"][0]["age"], 70)
         self.assertIsNone(event["people"][1]["age"])
 
+    def test_state_index_matches_summary(self):
+        files = build.newest_per_year(self.folder)
+        summary = build.summarise(files)
+        index = build.state_index(summary, build.fatal_events(files))
+        self.assertEqual(len(index), 1)
+        self.assertEqual(index[0]["slug"], "texas")
+        self.assertEqual(index[0]["deaths"], 3)
+        self.assertEqual(index[0]["fatal_events"], 1)
+        self.assertEqual(build.slug("New York"), "new-york")
+
     def test_fetch_picks_newest_stamp_per_year(self):
         listing = (
             "StormEvents_details-ftp_v1.0_d2020_c20210101.csv.gz "
