@@ -1,5 +1,5 @@
-// Motion for the Umbles Test: a countdown ring, tap ripples, a lock-on ring
-// when a target appears, a breathing orb for the hold-still part, and a
+// Motion for the Umbles Test: a ring of rime that shows the time left on the
+// timed screens, tap ripples, a lock-on ring when a target appears, and a
 // spin-in for the result.
 //
 // Tap timing is the measurement, so this file never listens to taps itself,
@@ -9,7 +9,7 @@
 // taps from event.timeStamp (set when the finger lands), so the drawing done
 // here cannot change a score.
 
-import { motionAllowed } from "./env.js";
+import { motionAllowed, makeRandom } from "./env.js";
 import { setSnowWanted } from "./snow.js";
 import { riseIn, play } from "./reveal.js";
 import { scrambleIn } from "./scramble.js";
@@ -29,7 +29,6 @@ const SCREENS = {
   "u-chill": "chill",
 };
 const SNOW_PHASES = new Set(["start", "result", "chill"]);
-const TICKS = 60;
 const RADIUS = 86;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 const RIPPLE_SIZE = 64;
@@ -38,20 +37,48 @@ const EASE_OUT = "cubic-bezier(0.16, 1, 0.3, 1)";
 
 const $ = (id) => document.getElementById(id);
 
-function ringMarkup() {
-  let ticks = "";
-  for (let i = 0; i < TICKS; i += 1) {
-    const long = i % 5 === 0;
-    ticks += `<line x1="100" y1="3" x2="100" y2="${long ? 13 : 8}" transform="rotate(${i * 6} 100 100)"${long ? ' class="is-long"' : ""}/>`;
+// The dial is a ring of rime: an ice line with frost needles growing out of
+// it, the way hoarfrost grows on a wire. The needles are masked by the same
+// dash as the line, so the frost shrinks back with the time left.
+function rimeNeedles() {
+  const random = makeRandom(11);
+  let out = "";
+  const count = 96;
+  for (let i = 0; i < count; i += 1) {
+    const deg = (i / count) * 360 + (random() - 0.5) * 2.5;
+    const a = (deg * Math.PI) / 180;
+    const cos = Math.cos(a);
+    const sin = Math.sin(a);
+    const at = (r) => `${(100 + cos * r).toFixed(2)} ${(100 + sin * r).toFixed(2)}`;
+    const outward = 3 + random() * 10;
+    const inward = 1.5 + random() * 4;
+    out += `M${at(RADIUS - inward)} L${at(RADIUS + outward)} `;
+    // Longer needles carry two small barbs, at 60 degrees, like a frost fern.
+    if (outward > 8) {
+      const r = RADIUS + outward * 0.55;
+      const barb = outward * 0.35;
+      for (const side of [-1, 1]) {
+        const b = a + side * (Math.PI / 3);
+        const x = 100 + cos * r;
+        const y = 100 + sin * r;
+        out += `M${x.toFixed(2)} ${y.toFixed(2)} L${(x + Math.cos(b) * barb).toFixed(2)} ${(y + Math.sin(b) * barb).toFixed(2)} `;
+      }
+    }
   }
+  return out.trim();
+}
+
+function ringMarkup() {
+  const dash = `stroke-dasharray="${CIRCUMFERENCE.toFixed(2)}" stroke-dashoffset="0"`;
   return (
     '<div class="motion-ring__body">' +
-    '<div class="motion-ring__orb"></div>' +
-    `<svg class="motion-ring__ticks" viewBox="0 0 200 200" focusable="false">${ticks}</svg>` +
     '<svg class="motion-ring__dial" viewBox="0 0 200 200" focusable="false">' +
+    '<defs><mask id="motion-rime-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200">' +
+    `<circle class="motion-ring__mask" cx="100" cy="100" r="${RADIUS}" transform="rotate(-90 100 100)" ${dash}/>` +
+    "</mask></defs>" +
     `<circle class="motion-ring__track" cx="100" cy="100" r="${RADIUS}"/>` +
-    `<circle class="motion-ring__arc" cx="100" cy="100" r="${RADIUS}" transform="rotate(-90 100 100)" ` +
-    `stroke-dasharray="${CIRCUMFERENCE.toFixed(2)}" stroke-dashoffset="0"/>` +
+    `<path class="motion-ring__rime" mask="url(#motion-rime-mask)" d="${rimeNeedles()}"/>` +
+    `<circle class="motion-ring__arc" cx="100" cy="100" r="${RADIUS}" transform="rotate(-90 100 100)" ${dash}/>` +
     "</svg>" +
     "</div>"
   );
@@ -67,6 +94,7 @@ export function initUmblesMotion() {
   ring.classList.add("motion-ring");
   ring.innerHTML = ringMarkup();
   const arc = ring.querySelector(".motion-ring__arc");
+  const rimeMask = ring.querySelector(".motion-ring__mask");
   // Entrances spin and zoom this inner layer. The outer box never moves or
   // scales and clips what is inside it, so the ring can't widen the page.
   const body = ring.querySelector(".motion-ring__body");
@@ -233,10 +261,15 @@ export function initUmblesMotion() {
   }
 
   // ---- The countdown arc.
+  let maskAnimation = null;
+
   function stopDrain() {
     if (drainAnimation) drainAnimation.cancel();
+    if (maskAnimation) maskAnimation.cancel();
     drainAnimation = null;
+    maskAnimation = null;
     arc.setAttribute("stroke-dashoffset", "0");
+    if (rimeMask) rimeMask.setAttribute("stroke-dashoffset", "0");
   }
 
   function drain(durationMs, startedAt) {
@@ -249,10 +282,17 @@ export function initUmblesMotion() {
     let easing = "linear";
     if (!motionAllowed()) easing = `steps(${Math.max(1, Math.round(durationMs / 1000))}, end)`;
     else if (durationMs >= 60000) easing = `steps(${Math.round(durationMs / 250)}, end)`;
-    drainAnimation = arc.animate(
-      [{ strokeDashoffset: "0px" }, { strokeDashoffset: CIRCUMFERENCE.toFixed(2) + "px" }],
-      { duration: durationMs, delay: -elapsed, fill: "forwards", easing },
-    );
+    const frames = [{ strokeDashoffset: "0px" }, { strokeDashoffset: CIRCUMFERENCE.toFixed(2) + "px" }];
+    const timing = { duration: durationMs, delay: -elapsed, fill: "forwards", easing };
+    drainAnimation = arc.animate(frames, timing);
+    // The frost on the ring melts back with the line.
+    if (rimeMask && typeof rimeMask.animate === "function") maskAnimation = rimeMask.animate(frames, timing);
+  }
+
+  // The frost needles grow out of the line when a timed screen opens.
+  function growRime(durationMs) {
+    if (!canAnimate(rimeMask)) return;
+    rimeMask.animate([{ strokeWidth: "0px" }, { strokeWidth: "40px" }], { duration: durationMs, easing: EASE_OUT });
   }
 
   // ---- Entrances. Blur only where nothing is being timed.
@@ -314,13 +354,17 @@ export function initUmblesMotion() {
     if (next === "countdown") {
       drain(detail.durationMs, detail.startedAt);
       enter(true);
+      growRime(1600);
     } else if (next === "tap") {
       enter(false); // full ring until the first tap starts the clock
+      growRime(900);
     } else if (next === "sway") {
       drain(detail.durationMs, detail.startedAt);
       enter(false);
+      growRime(1200);
     } else if (next === "chill") {
       drain(detail.durationMs, detail.startedAt);
+      growRime(2600);
       // A short quarter-turn in that starts half visible, so the ring reads
       // clearly from the first frame even if the phone drops frames.
       if (canAnimate(body)) {
@@ -439,6 +483,7 @@ export function initUmblesMotion() {
     const detail = event.detail || {};
     if (detail.phase !== "chill" || phase !== "chill") return;
     if (drainAnimation) drainAnimation.finish();
+    if (maskAnimation) maskAnimation.finish();
     ring.classList.add("is-done");
     if (canAnimate(body)) {
       body.animate(
