@@ -7,6 +7,7 @@ Libraries, data sources, fonts and icons used, with licences. Updated as things 
 | NOAA NCEI Storm Events Database (bulk CSV, 1996 to 2026) | Winter storm events, written accounts and deaths in the US | US Government work, public domain | https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/ |
 | Texas Department of State Health Services, "February 2021 Winter Storm-Related Deaths - Texas" (31 Dec 2021) | The state's own count of deaths, by county and cause, held against NOAA's record | Texas state government publication; figures quoted with source | https://www.dshs.texas.gov/sites/default/files/news/updates/SMOC_FebWinterStorm_MortalitySurvReport_12-30-21.pdf |
 | Safety guidance quoted from National Weather Service, NHTSA, CDC, FEMA Ready.gov and National Park Service pages (links in `site/data/guidance.json`) | Official advice shown beside each place of death | US Government works, public domain | https://www.weather.gov/safety/winter-during |
+| Cook County Medical Examiner Case Archive (counts only, fetched 20 Dec 2026) | Cold-related deaths in Cook County, Illinois, held against NOAA's record | Public Domain (as stated on the dataset) | https://datacatalog.cookcountyil.gov/d/cjeq-bs86 |
 
 ## AI tools
 - Claude Code (model Claude Fable 5.2): see `BUILD-LOG.md` for what it wrote.

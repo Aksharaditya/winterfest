@@ -44,9 +44,15 @@ Dated entries of what the AI tools wrote and what Akshar wrote or decided. Times
 - **Tested:** 7 scoring tests pass. In a desktop browser at phone width, a full first run works: countdown, 40 taps counted, 12 targets, result, baseline saved and shown on the start screen. Not yet tested: the sway part (needs a real phone's motion sensor) and a second run compared with a baseline on a real phone.
 - **Claims:** the result labels use our own cut-offs and say so. The science wording is waiting on a source check.
 
-### 19:15 Phone bug found and fixed; the test becomes the front page
+### 19:05 Phone bug found and fixed; the test becomes the front page
 - **Akshar tested** the first version on his own phone: tapping counted (91 taps) but the rest did not work. He then left for the evening and told the AI to carry on and build the merged product.
 - **Bug (AI's mistake):** a style rule overrode the `hidden` attribute, so every screen of the test showed at once. The AI's first browser check read the page's state from script and never looked at the screen, so it missed this. Fixed with one rule; later checks use screenshots.
 - **AI (Claude Code) wrote:** the fix; a sturdier pointing part (measures the circle where it is now, ignores carried-over taps, 45 second limit, skip buttons); sway that gives up cleanly when a phone sends no motion data; an on-screen error message; no pinch or double-tap zoom on the test.
 - **Structure:** the test is now the front page (`site/index.html`); the 31-year record moved to `site/record.html`.
 - **Tested:** by clicking through in a browser at phone width with screenshots: each screen shows alone, a first run ends in a result, and a second run against a saved baseline shows the percent change (-27% in the check). Still not tested on a real phone: the sway part.
+
+### 19:20 A second record: Chicago's medical examiner
+- **AI (Claude Code) wrote:** `tools/fetch_cook_county.py` (asks the Cook County Medical Examiner's open data for counts only, no case rows), `tools/build_extras.py` and `tests/test_extras.py`, and the record-page sections that show them.
+- **Finding:** the Medical Examiner has flagged 708 cold-related deaths in Cook County since 31 Oct 2014. NOAA's storm record has 83 deaths for all of Illinois in those years. The site says plainly that the two records count different things.
+- **Also added:** counts of how many of NOAA's 2,057 individually written fatal accounts mention words such as hypothermia (228), shoveling snow (43) or carbon monoxide (19). A mention is not a cause of death, and the site says so.
+- **Tested:** 8 Python tests and 7 JavaScript tests pass. Checked in a browser at phone width: the Chicago section shows only for Illinois, the word counts only for the national view, no console errors.
