@@ -141,4 +141,12 @@ export function initCountUp(el, options = {}) {
 
   new MutationObserver(onChange).observe(el, { childList: true, characterData: true, subtree: true });
   onChange();
+
+  // Count again even if the text is the same as last time (a repeat result).
+  return {
+    replay() {
+      lastText = null;
+      onChange();
+    },
+  };
 }
