@@ -6,12 +6,41 @@
 // transparent), so screen readers and the aria-live region only ever get the
 // final number; the moving digits are a separate aria-hidden layer on top.
 // No animation under reduced motion, when the number is off screen, or when
-// the text is not a plain number.
+// the text is not a number. Handles "4,069", "4.3", "+12%" and "-18%".
 
 import { motionAllowed, recording } from "./env.js";
 
-const format = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
-const PLAIN_NUMBER = /^\d{1,3}(,\d{3})*$|^\d+$/;
+// sign, whole part (with or without commas), decimals, optional percent sign
+const NUMBER = /^([+\-−]?)(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?(%?)$/;
+
+function parse(text) {
+  const match = NUMBER.exec(text);
+  if (!match) return null;
+  const [, sign, whole, fraction, suffix] = match;
+  const negative = sign !== "" && sign !== "+";
+  const magnitude = Number(whole.replace(/,/g, "") + (fraction ? "." + fraction : ""));
+  const decimals = fraction ? fraction.length : 0;
+  return {
+    value: negative ? -magnitude : magnitude,
+    decimals,
+    plus: sign === "+",
+    minus: negative ? sign : "-",
+    suffix,
+    digits: new Intl.NumberFormat("en-US", {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals,
+    }),
+  };
+}
+
+function formatAs(spec, value) {
+  const factor = Math.pow(10, spec.decimals);
+  const rounded = Math.round(value * factor) / factor;
+  let sign = "";
+  if (rounded < 0) sign = spec.minus;
+  else if (rounded > 0 && spec.plus) sign = "+";
+  return sign + spec.digits.format(Math.abs(rounded)) + spec.suffix;
+}
 
 function easeOutQuart(t) {
   return 1 - Math.pow(1 - t, 4);
@@ -35,7 +64,9 @@ function originFor(el) {
   return "0% 50%";
 }
 
-export function initCountUp(el) {
+// options.fromZero: count from 0 every time (a fresh result), instead of from
+// the number already on screen (switching between states).
+export function initCountUp(el, options = {}) {
   if (!el) return;
   el.classList.add("motion-count");
 
@@ -59,7 +90,8 @@ export function initCountUp(el) {
     shown = value;
   }
 
-  function animate(from, to) {
+  function animate(from, spec) {
+    const to = spec.value;
     const duration = durationFor(from, to);
     if (!el.classList.contains("is-counting")) {
       el.style.setProperty("--motion-count-ink", window.getComputedStyle(el).color);
@@ -70,7 +102,7 @@ export function initCountUp(el) {
     ticker.setAttribute("aria-hidden", "true");
     ticker.style.transformOrigin = originFor(el);
     ticker.style.animationDuration = duration + "ms";
-    ticker.textContent = format.format(from);
+    ticker.textContent = formatAs(spec, from);
     el.classList.add("is-counting");
     el.append(ticker);
 
@@ -78,8 +110,8 @@ export function initCountUp(el) {
     const start = performance.now();
     const step = (now) => {
       const t = Math.min(1, (now - start) / duration);
-      shown = Math.round(from + (to - from) * easeOutQuart(t));
-      if (ticker) ticker.textContent = format.format(shown);
+      shown = from + (to - from) * easeOutQuart(t);
+      if (ticker) ticker.textContent = formatAs(spec, shown);
       if (t < 1) raf = window.requestAnimationFrame(step);
       else settle(to);
     };
@@ -94,16 +126,17 @@ export function initCountUp(el) {
       return;
     }
     lastText = text;
-    if (!PLAIN_NUMBER.test(text)) {
+    const spec = parse(text);
+    if (!spec) {
       settle(0);
       return;
     }
-    const target = Number(text.replace(/,/g, ""));
-    if (!motionAllowed() || document.hidden || !onScreen(el) || target === shown) {
-      settle(target);
+    const from = options.fromZero ? 0 : shown;
+    if (!motionAllowed() || document.hidden || !onScreen(el) || spec.value === from) {
+      settle(spec.value);
       return;
     }
-    animate(shown, target);
+    animate(from, spec);
   }
 
   new MutationObserver(onChange).observe(el, { childList: true, characterData: true, subtree: true });

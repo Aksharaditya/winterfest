@@ -19,13 +19,25 @@ const SLOW_SAMPLES_TO_STOP = 2; // two slow windows in a row: give up
 const STALL_MS = 250; // a single gap this long is a stall, not slowness
 const START_DELAY_MS = 400; // let the page draw first
 
+const STOP_FADE_MS = 350; // quick fade when a page turns the snow off
+
 let snow = null;
+let wanted = true;
+let update = null;
+
+// Pages can turn the snow off and on (the Umbles Test keeps it off while a part
+// is being timed). Turning it off fades it out quickly, then frees the canvas.
+export function setSnowWanted(on) {
+  wanted = on;
+  if (update) update();
+}
 
 export function initSnow() {
-  const update = () => {
-    if (motionAllowed() && !snow) snow = createSnow();
-    else if (!motionAllowed() && snow) {
-      snow.destroy();
+  update = () => {
+    const want = wanted && motionAllowed();
+    if (want && !snow) snow = createSnow();
+    else if (!want && snow) {
+      snow.stop();
       snow = null;
     }
   };
@@ -70,6 +82,7 @@ function createSnow() {
   let slowSamples = 0;
   let fade = 0;
   let fadingOut = false;
+  let fadeOutMs = FADE_MS;
 
   function newFlake(anywhere) {
     const depth = 0.3 + random() * 0.7; // 0.3 far away, 1 close
@@ -131,7 +144,7 @@ function createSnow() {
     last = now;
     watchFrameRate(now, gap);
 
-    fade = fadingOut ? fade - dtMs / FADE_MS : Math.min(1, fade + dtMs / FADE_MS);
+    fade = fadingOut ? fade - dtMs / fadeOutMs : Math.min(1, fade + dtMs / FADE_MS);
     if (fade <= 0 && fadingOut) {
       destroy();
       return;
@@ -186,9 +199,18 @@ function createSnow() {
     if (snow && snow.destroy === destroy) snow = null;
   }
 
+  function stop() {
+    if (!raf) {
+      destroy(); // paused (hidden tab): nothing to fade
+      return;
+    }
+    fadingOut = true;
+    fadeOutMs = STOP_FADE_MS;
+  }
+
   resize();
   document.addEventListener("visibilitychange", onVisibility);
   window.addEventListener("resize", onResize);
   if (!document.hidden) play();
-  return { destroy };
+  return { destroy, stop };
 }
