@@ -697,3 +697,178 @@ h1 {
   body.is-site .topnav a[href="method.html"] { display: none; }
   body.is-site .topnav { gap: 0.75rem; }
 }
+
+/* ==========================================================================
+   App pass (unslop + better-ui), 21 Dec 2026. Scoped to body.is-app so the
+   website pages keep their own look.
+   Direction: a winter night under street light. Quiet lavender-grey chrome,
+   one accent (ice) for the action, the serif carries the numbers and the
+   one claim per screen, and one night photo is the moment on the start.
+   ========================================================================== */
+
+body.is-app {
+  --hair: rgb(220 227 236 / 0.08);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Icons: one set (Lucide), one stroke ---------- */
+body.is-app .icon { stroke-width: 1.5; }
+body.is-app .icon * { vector-effect: non-scaling-stroke; }
+
+/* ---------- Type: serif for claims and numbers, Inter 400/500 for the rest ---------- */
+body.is-app .eyebrow { color: var(--ink-dim); font-weight: 500; font-size: 0.8125rem; letter-spacing: 0; }
+body.is-app #u-start h1,
+body.is-app main.page h1 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(3.25rem, 1.5rem + 8vw, 5rem);
+  line-height: 0.96;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+body.is-app h2 { font-size: 1.375rem; font-weight: 500; letter-spacing: -0.05em; line-height: 1.25; }
+body.is-app .lead { font-size: 1.0625rem; line-height: 1.5; color: var(--ink-dim); max-width: 26rem; }
+body.is-app .mark { font-weight: 500; font-size: 0.8125rem; letter-spacing: 0; }
+body.is-app .big { letter-spacing: -0.05em; line-height: 0.88; }
+body.is-app .muted { line-height: 1.45; }
+body.is-app .onward { font-weight: 400; }
+body.is-app .u-row-label { font-weight: 500; }
+
+/* ---------- Buttons: control radius, not pills; tall for cold fingers ---------- */
+body.is-app button {
+  border-radius: 0.875rem;
+  min-height: 3.5rem;
+  font-weight: 500;
+  font-size: 1rem;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18);
+  transition: transform 140ms var(--ease-out), background-color 140ms var(--ease-out), border-color 140ms var(--ease-out);
+}
+body.is-app button:active { transform: scale(0.98); }
+body.is-app button.quiet {
+  min-height: 3rem;
+  font-weight: 400;
+  background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-edge);
+  border: 1px solid var(--hair);
+  box-shadow: none;
+}
+body.is-app button.quiet:hover { border-color: var(--hair); }
+@media (hover: hover) {
+  body.is-app button.quiet:hover { border-color: rgb(220 227 236 / 0.18); }
+  body.is-app .topnav a:hover { color: var(--ink); }
+}
+body.is-app #u-begin { min-height: 3.75rem; font-size: 1.0625rem; font-weight: 600; margin-top: 0.5rem; }
+
+/* ---------- Start: one photo, one claim, one button ---------- */
+body.is-app #u-start { position: relative; gap: 1rem; }
+body.is-app #u-start h1 { margin-top: -0.25rem; }
+.u-backdrop {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 100svh;
+  margin: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.u-backdrop img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  opacity: 0.26;
+  -webkit-mask-image: linear-gradient(180deg, rgb(0 0 0 / 0.55) 0%, #000 30%, rgb(0 0 0 / 0.6) 62%, transparent 92%);
+  mask-image: linear-gradient(180deg, rgb(0 0 0 / 0.55) 0%, #000 30%, rgb(0 0 0 / 0.6) 62%, transparent 92%);
+}
+.u-credit { margin-top: -0.5rem; }
+
+/* The four parts, as a row of icon tiles. */
+.u-parts {
+  list-style: none;
+  padding: 0;
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+}
+.u-parts li {
+  display: grid;
+  justify-items: start;
+  gap: 0.25rem;
+  padding: 0.75rem;
+  border-radius: 0.875rem;
+  background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-edge);
+  border: 1px solid var(--hair);
+  font-size: 0.8125rem;
+  line-height: 1.25;
+}
+.u-parts .icon { width: 1.25rem; height: 1.25rem; color: var(--ice); margin-bottom: 0.25rem; }
+.u-part-time { color: var(--ink-faint); font-variant-numeric: tabular-nums; font-size: 0.75rem; }
+
+body.is-app .u-more { margin-top: 0.5rem; border-top: 1px solid var(--hair); }
+body.is-app .u-more summary::after { content: none; }
+.u-more-icon { color: var(--ink-faint); transition: transform 180ms var(--ease-out); }
+.u-more[open] .u-more-icon { transform: rotate(45deg); }
+body.is-app .u-more > p { margin-bottom: 0.75rem; }
+
+/* The other tools: a 2 x 2 grid of tiles, icon over label. */
+body.is-app #u-tools {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  padding-top: 0;
+  border-top: 0;
+}
+body.is-app #u-tools a {
+  display: grid;
+  align-content: space-between;
+  justify-items: start;
+  gap: 1rem;
+  min-height: 5.5rem;
+  padding: 1rem;
+  border-radius: 0.875rem;
+  border: 1px solid var(--hair);
+  background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-edge);
+  color: var(--ink);
+  font-size: 0.9375rem;
+  line-height: 1.25;
+  transition: border-color 140ms var(--ease-out), background-color 140ms var(--ease-out);
+}
+body.is-app #u-tools a .icon { width: 1.25rem; height: 1.25rem; color: var(--ink-dim); }
+@media (hover: hover) {
+  body.is-app #u-tools a:hover { border-color: rgb(170 182 232 / 0.4); color: var(--ink); }
+}
+body.is-app #u-start > .fine { margin-top: 0.75rem; }
+body.is-app #u-start > .u-credit { margin-top: 0; }
+
+/* ---------- Timed screens ---------- */
+.u-cue { display: inline-flex; align-items: center; gap: 0.5rem; }
+.u-cue .icon { color: var(--ice); }
+.u-cues {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+  justify-items: start;
+  text-align: left;
+}
+.u-cues li { display: flex; align-items: center; gap: 0.625rem; color: var(--ink); font-size: 1rem; }
+.u-cues .icon { width: 1.25rem; height: 1.25rem; color: var(--ice); }
+body.is-app #u-tap-pad, body.is-app #u-stage, body.is-app #u-order-stage { border-radius: 1.25rem; }
+body.is-app #u-stage, body.is-app #u-order-stage { border-color: var(--hair); background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-edge); }
+body.is-app #u-target { border: 1px solid transparent; }
+
+/* ---------- Result ---------- */
+body.is-app #u-result .eyebrow { color: var(--ink-dim); }
+body.is-app #u-verdict { font-size: 1.0625rem; line-height: 1.5; }
+body.is-app #u-rows, body.is-app .u-row { border-color: var(--hair); }
+body.is-app .u-row { padding: 0.875rem 0; }
+body.is-app #u-record-line, body.is-app #u-advice blockquote { border-color: var(--hair); }
+
+/* ---------- Tab bar: quiet, one stroke, the current tab in the accent ---------- */
+body.is-app .tabbar a { font-weight: 400; letter-spacing: 0; font-size: 0.6875rem; }
+body.is-app .tabbar a .icon { width: 1.375rem; height: 1.375rem; stroke-width: 1.5; }
+body.is-app .tabbar { border-top-color: var(--hair); }
+
+/* ---------- Hairlines everywhere in the app ---------- */
+body.is-app .topbar, body.is-app footer, body.is-app .onward { border-color: var(--hair); }
