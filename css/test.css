@@ -520,3 +520,6 @@ main:has(#u-order:not([hidden])) footer { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .u-order-dot { transition: none; }
 }
+
+/* The crew picker and tools list take no space until they have something in them. */
+#u-crew:empty, #u-tools:empty { display: none; }
