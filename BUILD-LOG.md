@@ -68,3 +68,8 @@ Dated entries of what the AI tools wrote and what Akshar wrote or decided. Times
 ### 19:15 Run history and local temperature
 - **AI (Claude Code) wrote:** `site/js/umbles-extras.js` and `site/js/umbles-history.js`: a list of your last runs on the phone, and an optional button that fetches the temperature where you are from Open-Meteo and shows it with the result.
 - **Tested:** the history list in a browser at phone width. The weather service's reply was checked directly; the location step itself could not be tried in the test browser (it declines location), so that path is untested on a real phone.
+
+### 19:19 Motion merged
+- **Animations chat (AI) wrote:** `site/css/motion.css` and `site/js/motion/`: a countdown ring, tap ripples, a lock-on ring for the circles, a calm hold-still screen, a count-up on result numbers, light snow outside the timed parts, and a recording mode (`?rec`) for filming. The direction came from Akshar's notes on his reference designs (a revolving circle, light snow).
+- **Main chat (AI):** merged the branch after Akshar's go-ahead and loaded it on the test and record pages.
+- **Tested:** clicked through the test at phone width with the motion on: taps still count through the ripples, the circles are still hit-tested correctly, each screen shows alone, no console errors.
