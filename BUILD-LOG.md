@@ -177,3 +177,6 @@ Dated entries of what the AI tools wrote and what Akshar wrote or decided. Times
 - **Akshar decided:** add real photos, and asked the Better ui chat for "more photos better quality".
 - **AI (the Better ui chat) did:** found three public-domain US government photographs, checked each licence on its Wikimedia Commons page, and placed them on the record and method pages with captions that say what, where, when and who took them. They are from February 2011 and February 2021; they illustrate winter storms and are not pictures of any death in the record.
 - **AI (Claude Code, main chat) did:** merged it, read the captions, and looked at the photos at 375 px and 1280 px. The photos are not in the offline copy, so with no signal those spaces are empty.
+
+### 00:34 Photos on the tool pages
+- **AI (a research agent) found** ten more public-domain or CC0 winter photos and wrote down the source and licence of each. **AI (the Better ui chat) placed** one each on the car, frostbite and crew pages, with captions taken only from what the source pages state. It reports checking them at 375 px and 1280 px; the main chat merged them and ran the tests but did not look at them again.

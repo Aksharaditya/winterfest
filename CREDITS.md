@@ -16,10 +16,13 @@ Libraries, data sources, fonts and icons used, with licences. Updated as things 
 | Fira Sans, Fira Sans Compressed and Fira Mono (Mozilla Foundation, Telefonica S.A., Carrois Apostrophe) | All text on the site | SIL Open Font Licence 1.1; licence text in `site/fonts/Fira-OFL.txt`; original files, unchanged except WOFF2 packing | https://github.com/mozilla/Fira |
 
 ## Photographs
-All three are works of the US federal government, in the public domain, checked on their Wikimedia Commons pages. They are resized and cropped by the page, and faded at the bottom edge.
+Each licence was checked on the photo's Wikimedia Commons page. Five are works of the US federal government, in the public domain; one is CC0. They are resized and cropped by the page, and faded at the bottom edge.
 - Record page, top: Iowa Army National Guard on patrol in a blizzard near Iowa City, February 2011. Master Sgt. Mike Battien, Iowa National Guard. https://commons.wikimedia.org/wiki/File:Defense.gov_photo_essay_110201-F-2039B-018.jpg
 - Record page, lower: Illinois Army National Guard on Interstate 55 near Sherman, Illinois, February 2011. Staff Sgt. Kassidy Snyder, US Army. https://commons.wikimedia.org/wiki/File:Defense.gov_photo_essay_110201-A-2050S-008.jpg
 - Method page, top: Houston's night lights, 16 February 2021. NASA Earth Observatory, from the NOAA and NASA Suomi NPP satellite. https://commons.wikimedia.org/wiki/File:Houston_bmhd_2021047_lrg_Feb_16_2021.jpg (source: https://earthobservatory.nasa.gov/images/147941/extreme-winter-weather-causes-us-blackouts)
+- Car page: cars stuck on Lake Shore Drive, Chicago, uploaded 2 February 2011. Victorgrigas (Wikimedia Commons), CC0 1.0. https://commons.wikimedia.org/wiki/File:Cars_stuck_on_Lake_shore_drive_Chicago_Feb_2_2011_storm.JPG
+- Frostbite clock: a resident shovels snow in Fargo, North Dakota, 30 March 2009. Andrea Booher, FEMA, public domain. https://commons.wikimedia.org/wiki/File:FEMA_-_40421_-_North_Dakota_resident_shovels_snow_off_his_sidewalk.jpg
+- Crew board: DC National Guard members free a vehicle from the snow, Washington, DC, 23 January 2016. Sgt. 1st Class Khalia Jackson, DC National Guard, public domain. https://commons.wikimedia.org/wiki/File:DC_National_Guard_(24279353519).jpg
 
 ## Sources for the frostbite clock and the car page
 - US National Weather Service, Wind Chill Chart page and chart PDF (formula, valid range, frostbite bands). https://www.weather.gov/safety/cold-wind-chill-chart and https://www.weather.gov/media/safety/windchillchart3.pdf . US Government work, public domain.
