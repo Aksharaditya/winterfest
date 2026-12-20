@@ -6,8 +6,16 @@
   <title>How it works and what it cannot tell you</title>
   <meta name="description" content="What the Umbles Test measures, the studies behind it, its limits, and where every number on this site comes from.">
   <meta name="theme-color" content="#05080d">
-  <link rel="stylesheet" href="css/test.css?v=3">
-  <link rel="stylesheet" href="css/pages.css?v=2">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%2305080d'/%3E%3Cpath d='M12 4v16M5 8l14 8M19 8 5 16' fill='none' stroke='%23a9d8ff' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="canonical" href="https://aksharaditya.github.io/winterfest/method.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Umbles Test: how it works and what it cannot tell you">
+  <meta property="og:description" content="What the test measures, the studies behind it, what was checked and changed, and its limits.">
+  <meta property="og:url" content="https://aksharaditya.github.io/winterfest/method.html">
+  <meta property="og:image" content="https://aksharaditya.github.io/winterfest/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="css/test.css?v=4">
+  <link rel="stylesheet" href="css/pages.css?v=3">
 </head>
 <body>
   <header class="topbar">
@@ -57,7 +65,7 @@
     <ul>
       <li><strong>It does not measure body temperature.</strong> Hands slow down when the hands are cold, which can happen long before the body's core cools. A low score means cold-slowed hands. It does not mean hypothermia, and a normal score does not rule hypothermia out.</li>
       <li><strong>It has not been validated.</strong> No study has tested this test. We found published evidence that dexterity (a pegboard test) drops with hand cooling. We did not find a study of screen tapping speed in the cold.</li>
-      <li><strong>The sway evidence is mixed.</strong> One study found that <a href="https://europepmc.org/article/MED/2239205" rel="noopener">"Body-sway velocity was found to increase significantly during hypothermia of the feet"</a> (Magnusson and others, 1990). A 2026 study found no change in sway after a 10-minute cold-water immersion (<a href="https://europepmc.org/article/MED/41128912" rel="noopener">Smith and others, "Sway Velocity (p = 0.81)"</a>). That is why sway is shown as an extra reading only.</li>
+      <li><strong>The sway evidence is mixed.</strong> One study found that <a href="https://europepmc.org/article/MED/2239205" rel="noopener">"Body-sway velocity was found to increase significantly during hypothermia of the feet"</a> (Magnusson and others, 1990). A 2026 study found no change in sway after a 10-minute cold-water immersion (<a href="https://europepmc.org/article/MED/41128912" rel="noopener">Smith and others, European Journal of Applied Physiology, 2026</a>: "Sway Velocity (p = 0.81)"). That is why sway is shown as an extra reading only.</li>
       <li><strong>The labels are ours.</strong> "Slower" means 10% or more below your baseline and "much slower" means 25% or more. These cut-offs are this project's own choice for display. They are not medical thresholds.</li>
       <li><strong>Other things change the score:</strong> tiredness, gloves, a wet or cracked screen, a different hand, and a different phone. Practice matters too: people get quicker at the circles with repetition, so do a practice run before the one you save as your baseline.</li>
       <li><strong>People with hypothermia may not test themselves.</strong> The CDC says of hypothermia: "a person may not know that it's happening and won't be able to do anything about it." It also says: "If it is below 95° F, get medical attention immediately!" (<a href="https://www.cdc.gov/winter-weather/prevention/index.html" rel="noopener">CDC, Preventing Hypothermia</a>). This test never replaces calling for help. In the US, call 911.</li>
@@ -66,19 +74,38 @@
 
     <h2 id="record">Where the record comes from</h2>
     <ul>
-      <li><strong>NOAA Storm Events Database</strong>, 1996 to 2026, twelve winter event types: 343,354 events and 4,069 recorded deaths. Public domain. Python scripts in the project's repository download the files and count them. No number from this record is typed by hand. <a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/" rel="noopener">Source files</a>.</li>
+      <li><strong>NOAA Storm Events Database</strong>, 1996 to 2026, twelve winter event types (storms, cold, frost and avalanches): 343,354 events and 4,069 recorded deaths. 2026 is a part year, because NOAA's files were issued in November 2026. Public domain. Python scripts in the project's repository download the files and count them. The record page reads its numbers from data files those scripts write. The few figures written into this page and the README are checked against the same files by an automated test. <a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/" rel="noopener">Source files</a>.</li>
       <li><strong>Texas Department of State Health Services</strong> report on the February 2021 winter storm: 246 confirmed deaths, with county and cause tables copied into a data file and checked to add up. <a href="https://www.dshs.texas.gov/sites/default/files/news/updates/SMOC_FebWinterStorm_MortalitySurvReport_12-30-21.pdf" rel="noopener">Report (PDF)</a>.</li>
-      <li><strong>Cook County Medical Examiner Case Archive</strong>: counts of cases flagged as cold related. Public domain. Only counts are fetched, never individual cases. <a href="https://datacatalog.cookcountyil.gov/d/cjeq-bs86" rel="noopener">Dataset</a>.</li>
-      <li><strong>Safety guidance</strong> is quoted word for word from the National Weather Service, the CDC, FEMA's Ready.gov, NHTSA and the National Park Service, with a link beside each quote.</li>
+      <li><strong>Cook County Medical Examiner Case Archive</strong>: counts of cases flagged as cold related. Public domain. Only counts are fetched, never individual cases. The comparison with NOAA uses whole calendar years only, 2015 to 2025, because the flag starts part-way through 2014 and both records are still open for 2026. <a href="https://datacatalog.cookcountyil.gov/d/cjeq-bs86" rel="noopener">Dataset</a>.</li>
+      <li><strong>Safety guidance</strong> is quoted from the National Weather Service, the CDC, FEMA's Ready.gov, NHTSA and the National Park Service, with a link beside each quote. See "What we checked and changed" below for how each quote was checked.</li>
     </ul>
-    <p>Limits of the record: NOAA's record does not capture every death. The comparisons with Texas and Cook County show how large the difference can be. Those records were made in different ways and count different things, so the comparison is not an error count. County figures are matched by name from NOAA's forecast zones and are approximate. Word counts in the accounts are mentions, not causes of death.</p>
+    <p>Limits of the record: NOAA's record does not capture every death, and it files an individual record, with a place of death, for 4,056 of the 4,069. The comparisons with Texas and Cook County show how large the difference can be. Those records were made in different ways and count different things, so the comparison is not an error count. County figures are matched by name from NOAA's forecast zones and are approximate. Word counts in the accounts are mentions, not causes of death.</p>
+
+    <h2 id="checked">What we checked and changed</h2>
+    <p>The site was reviewed several times while it was being built, by research agents and by scripts. These are the things that changed because of it.</p>
+    <ul>
+      <li><strong>The 15 °C claim.</strong> The first notes said hands lose dexterity below 15 °C finger skin temperature. The paper says "local skin temperature", gives it as a minimum, and calls it an average. The site now quotes the paper.</li>
+      <li><strong>Tapping in the cold.</strong> The notes assumed screen tapping slows in the cold. No study of that was found. The site cites a pegboard study and says the tapping link is untested.</li>
+      <li><strong>Sway.</strong> The notes assumed cold raises sway. The evidence is mixed, so sway was taken out of the headline number.</li>
+      <li><strong>The headline number.</strong> It was the average of the two hand scores. In a check, a big gain in tap speed hid a 27% drop in pointing and the page said "close to baseline". It is now the weaker of the two.</li>
+      <li><strong>Practice.</strong> A reviewer pointed out that people get quicker with one repetition, so a cold retest could look better than a first-ever run. The first go is now a practice run and the next one sets the baseline.</li>
+      <li><strong>The cold-hand challenge.</strong> It began as two minutes holding a cold can. It is now three minutes with the hand and forearm in cold water, closer to the study quoted above. Tap water is rarely as cold as that study's 10 °C and three minutes is shorter than its five, so expect a smaller drop, or none.</li>
+      <li><strong>The Cook County comparison.</strong> The first version set the Medical Examiner's count from 31 October 2014 against NOAA's count for all of 2014. It now uses whole years only, 2015 to 2025.</li>
+      <li><strong>"Winter storms".</strong> The total includes cold, frost and avalanche events as well as storms, so the pages now say "winter weather".</li>
+      <li><strong>A bug.</strong> The first version of the test showed every screen at once, because a style rule overrode the browser's hidden attribute. The builder found it on his own phone. Checks since then use screenshots.</li>
+    </ul>
+    <p><strong>How the quotes were checked.</strong> A script fetched each quoted page on 20 December 2026 and looked for the quote word for word. Twelve quotes passed: all the National Weather Service ones, the National Park Service winter page and the NCOAE line. The four study quotes were checked the same way against the abstracts on Europe PMC. The CDC, Ready.gov and NHTSA pages refuse scripts, so their quotes were copied by a research agent reading the page, and nobody has re-checked them by script. If one of those is wrong, that is where to look.</p>
+
+    <h2 id="check">Check it yourself</h2>
+    <p>The data files the site reads are plain JSON and can be downloaded: <a href="data/storm_summary.json">the national summary</a>, <a href="data/states.json">the state index</a>, <a href="data/gap_texas_2021.json">the Texas comparison</a>, <a href="data/gap_cook_county.json">the Cook County comparison</a>, <a href="data/words.json">the word counts</a> and <a href="data/guidance.json">the guidance quotes</a>.</p>
+    <p>One check that takes a minute: open the <a href="https://www.dshs.texas.gov/sites/default/files/news/updates/SMOC_FebWinterStorm_MortalitySurvReport_12-30-21.pdf" rel="noopener">Texas report</a>, go to Table 1 on page 4, and find Travis County. It should say 28. Then open <a href="record.html#texas">the record for Texas</a> and compare.</p>
 
     <h2 id="privacy">Privacy</h2>
     <p>Your scores and your baseline are saved in your own browser and nowhere else. The site has no accounts, no tracking and no server that receives your results. Clearing your browser data removes them.</p>
     <p>One optional feature uses the network: if you press "Add the temperature where I am", your location, rounded to about 1 km, is sent to <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a> to fetch the current temperature. The location is not saved. Weather data by Open-Meteo, CC BY 4.0.</p>
 
     <h2 id="made">How this was made</h2>
-    <p>Built by Akshar, 16, a student in India, for the Hackstead: Winterfest hackathon, inside the event window. The idea, the choice of what to build and what to leave out, and the design direction are his. The code, data scripts and tests were written by an AI coding tool (Claude Code) working to his decisions, and research agents found and checked the sources. The repository has a dated build log that separates the two.</p>
+    <p>Built by Akshar, 16, a student in India, for the Hackstead: Winterfest hackathon, inside the event window. The idea, the choice of what to build and what to leave out, and the design direction are his. The code, data scripts and tests were written by an AI coding tool (Claude Code) working to his decisions. Research agents found the data sources and read the studies, and two more reviewed the finished site, one of them as a blind judge. The repository has a dated build log that separates his work from the AI's.</p>
     <p>This site is not an emergency service and cannot contact one.</p>
     <a class="onward" href="index.html" style="margin-top:3rem">Take the test <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </main>

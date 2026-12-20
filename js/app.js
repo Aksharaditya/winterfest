@@ -1,4 +1,4 @@
-// Core flow: pick a US state, see how winter storms killed people there,
+// Core flow: pick a US state, see how winter weather killed people there,
 // and read NOAA's own account of each fatal event.
 // All numbers come from data/states.json and data/states/<slug>.json,
 // which tools/build_storm_summary.py builds from the NOAA Storm Events Database.
