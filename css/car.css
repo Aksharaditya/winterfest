@@ -226,3 +226,15 @@ body.car-flash::after {
 .car-cues { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 0.625rem; }
 .car-cues li { display: flex; align-items: flex-start; gap: 0.625rem; color: var(--ink-dim); font-size: 0.875rem; line-height: 1.4; }
 .car-cues .icon { width: 1.125rem; height: 1.125rem; margin-top: 0.0625rem; color: var(--ice); }
+
+/* Polish: no bar down one side of a rounded box. A full tinted edge and a
+   leading phone icon mark the 911 line; the engine reminder gets a full
+   edge in its own colour. */
+.car-honest {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  border: 1px solid rgb(170 182 232 / 0.35);
+}
+.car-honest .icon { width: 1.375rem; height: 1.375rem; flex: none; margin-top: 0.125rem; color: var(--ice); stroke-width: 1.5; }
+.reminder { border: 1px solid color-mix(in oklab, var(--engine-on) 45%, transparent); }
