@@ -1,0 +1,93 @@
+{
+ "note": "Official guidance for a driver stuck in a winter storm, quoted word for word from US federal government pages. This site did not write any of this advice. It is general guidance, not medical advice. This page cannot call anyone. In an emergency in the US, call 911.",
+ "checked_note": "\"script\": this project's script fetched the page on the date given and found the quote word for word. \"agent\": the page refuses scripts, so a research agent read it in a browser-like tool on the date given and copied the quote; nobody has re-checked it by script. The agent quotes are the same text as in guidance.json.",
+ "sources": {
+  "nws-during": {
+   "publisher": "National Weather Service (NOAA)",
+   "short": "NWS",
+   "title": "What To Do If You're Caught in a Winter Storm",
+   "url": "https://www.weather.gov/safety/winter-during",
+   "section": "In Vehicles",
+   "checked": "script",
+   "checked_on": "2026-12-21"
+  },
+  "nhtsa": {
+   "publisher": "National Highway Traffic Safety Administration",
+   "short": "NHTSA",
+   "title": "Winter Weather Driving Tips",
+   "url": "https://www.nhtsa.gov/winter-driving-tips",
+   "checked": "agent",
+   "checked_on": "2026-12-20"
+  },
+  "ready": {
+   "publisher": "FEMA, Ready.gov",
+   "short": "Ready.gov",
+   "title": "Winter Weather",
+   "url": "https://www.ready.gov/winter-weather",
+   "checked": "agent",
+   "checked_on": "2026-12-20"
+  }
+ },
+ "timer": {
+  "on_minutes": 10,
+  "off_minutes": 50,
+  "sentence": "Run the motor about 10 minutes each hour for heat.",
+  "source": "nws-during",
+  "how": "The source gives about 10 minutes each hour. The timer runs the engine for 10 minutes, then off for the other 50 minutes of the hour, and repeats."
+ },
+ "groups": [
+  {
+   "heading": "If your car gets stuck during a storm:",
+   "source": "nws-during",
+   "steps": [
+    {
+     "id": "stay",
+     "text": "Stay in the vehicle!",
+     "detail": "If you leave your vehicle, you will become disoriented quickly in wind-driven snow and cold."
+    },
+    {
+     "id": "motor",
+     "text": "Run the motor about 10 minutes each hour for heat.",
+     "timer": true
+    },
+    {
+     "id": "window",
+     "text": "While running the motor, open the window a little for fresh air to avoid carbon monoxide poisoning."
+    },
+    {
+     "id": "exhaust",
+     "text": "Clear snow from the exhaust pipe to avoid gas poisoning."
+    }
+   ]
+  },
+  {
+   "heading": "Be visible to rescuers.",
+   "source": "nws-during",
+   "steps": [
+    {
+     "id": "dome",
+     "text": "Turn on the dome light at night when running the engine."
+    },
+    {
+     "id": "cloth",
+     "text": "Tie a bright colored cloth, preferably red, to your antenna or door."
+    },
+    {
+     "id": "hood",
+     "text": "After snow stops falling, raise the hood to indicate you need help."
+    }
+   ]
+  }
+ ],
+ "engine_on_reminder": ["exhaust", "window", "dome"],
+ "also": [
+  {
+   "text": "Clear any snow from your exhaust pipe and run your car only sporadically — just long enough to stay warm.",
+   "source": "nhtsa"
+  },
+  {
+   "text": "Stay off roads if at all possible. If trapped in your car, then stay inside.",
+   "source": "ready"
+  }
+ ]
+}

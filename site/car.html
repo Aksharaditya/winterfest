@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Stuck in the car</title>
+  <meta name="description" content="For a driver stuck in a winter storm: the National Weather Service steps as a checklist, and an engine timer that follows its advice to run the motor about 10 minutes each hour.">
+  <meta name="theme-color" content="#05080d">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%2305080d'/%3E%3Cpath d='M12 4v16M5 8l14 8M19 8 5 16' fill='none' stroke='%23a9d8ff' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Umbles">
+  <link rel="canonical" href="https://aksharaditya.github.io/winterfest/car.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Stuck in the car: an engine timer and the official steps">
+  <meta property="og:description" content="The National Weather Service steps for a car stuck in a winter storm, and a timer for running the engine about 10 minutes each hour.">
+  <meta property="og:url" content="https://aksharaditya.github.io/winterfest/car.html">
+  <meta property="og:image" content="https://aksharaditya.github.io/winterfest/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="fonts/FiraSansCompressed-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/FiraSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/test.css?v=8">
+  <link rel="stylesheet" href="css/pages.css?v=8">
+  <link rel="stylesheet" href="css/car.css?v=1">
+</head>
+<body>
+  <header class="topbar">
+    <a class="mark" href="index.html">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17M12 6l-2.5-2.5M12 6l2.5-2.5M12 18l-2.5 2.5M12 18l2.5 2.5"/></svg>
+      Umbles Test
+    </a>
+    <nav class="topnav" aria-label="Pages">
+      <a href="index.html">The test</a>
+      <a href="record.html">The record</a>
+      <a href="method.html">How it works</a>
+    </nav>
+  </header>
+  <main class="page car">
+    <p class="eyebrow">Winter storm, on the road</p>
+    <h1>Stuck in the car</h1>
+    <p class="car-honest">If you can, call 911. This page cannot call anyone or share your location. It is a timer and a checklist of official advice.</p>
+    <p id="car-why" class="car-why" hidden></p>
+
+    <section class="car-steps" aria-labelledby="steps-title">
+      <h2 id="steps-title">What to do</h2>
+      <p class="car-hint">The National Weather Service's steps, word for word. Tap one to tick it off.</p>
+      <div id="steps"></div>
+      <p id="steps-failed" class="car-hint" hidden>The steps did not load. They are on the National Weather Service page <a href="https://www.weather.gov/safety/winter-during" rel="noopener">What To Do If You're Caught in a Winter Storm</a>, under "In Vehicles".</p>
+      <p id="steps-source" class="car-source" hidden></p>
+      <button id="steps-clear" class="quiet" type="button" hidden>Clear the ticks</button>
+    </section>
+
+    <section id="engine" class="engine" data-phase="idle" aria-labelledby="engine-title">
+      <h2 id="engine-title">Engine timer</h2>
+      <p class="car-hint">It follows this line from the National Weather Service: <q id="engine-sentence">Run the motor about 10 minutes each hour for heat.</q></p>
+
+      <div class="face">
+        <p id="engine-paused" class="paused-badge" hidden>Paused</p>
+        <p id="engine-state" class="state" aria-live="assertive" aria-atomic="true">Not started</p>
+        <p id="engine-count" class="count" role="timer">10:00</p>
+        <p id="engine-next" class="next">Engine on for <span data-on>10</span> minutes, off for <span data-off>50</span>, every hour.</p>
+      </div>
+
+      <div id="engine-reminder" class="reminder">
+        <h3>Each time you start the engine</h3>
+        <ul id="engine-reminder-list">
+          <li>&ldquo;Clear snow from the exhaust pipe to avoid gas poisoning.&rdquo;</li>
+          <li>&ldquo;While running the motor, open the window a little for fresh air to avoid carbon monoxide poisoning.&rdquo;</li>
+          <li>&ldquo;Turn on the dome light at night when running the engine.&rdquo;</li>
+        </ul>
+        <p class="car-source">National Weather Service</p>
+      </div>
+
+      <div class="controls" id="engine-idle-controls">
+        <button id="engine-start" type="button">Start: engine on now</button>
+        <button id="engine-start-off" class="quiet" type="button">Start with the engine off</button>
+      </div>
+      <div class="controls two" id="engine-run-controls" hidden>
+        <button id="engine-pause" class="quiet" type="button">Pause</button>
+        <button id="engine-reset" class="quiet" type="button">Reset</button>
+      </div>
+
+      <p id="engine-sound" class="car-hint" hidden>Tap the screen once so the timer can beep.</p>
+      <p class="car-hint">Keep this page open on the screen. It keeps the screen on where the phone allows it, and it beeps, buzzes and flashes at each change. If the phone locks, the timer still keeps the right time, but it cannot alert you until you open the page again. It needs no signal once loaded.</p>
+    </section>
+
+    <section class="car-also" aria-labelledby="also-title" id="also" hidden>
+      <h2 id="also-title">Other agencies say the same</h2>
+      <div id="also-list"></div>
+      <p class="car-hint">These two pages refuse scripts, so these quotes were copied by a research agent on 20 Dec 2026 and have not been re-checked by script.</p>
+    </section>
+
+    <footer class="fine">
+      <p>A student project for Hackstead: Winterfest. It is not an emergency service and cannot contact one. The timer and your ticks are saved on this phone only.</p>
+      <p><a href="index.html">The Umbles Test</a> · <a href="method.html">How it works</a> · <a href="data/car.json">The quotes as data</a></p>
+    </footer>
+  </main>
+  <script src="js/car.js?v=1" type="module"></script>
+</body>
+</html>
