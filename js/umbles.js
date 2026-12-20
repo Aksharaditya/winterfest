@@ -1,5 +1,5 @@
 // The Umbles Test: tap speed, pointing and standing sway, compared with your
-// own warm baseline. A screen for cold-slowed hands and balance, not a diagnosis.
+// own warm baseline. A screen for cold-slowed hands, not a diagnosis.
 //
 // Other scripts can listen on document for:
 //   "umbles:phase"  detail { phase, seconds, durationMs, startedAt }
@@ -11,6 +11,7 @@
 //   "umbles:target" detail { el }               a pointing target appeared
 //   "umbles:hit"    detail { left }
 //   "umbles:result" detail { run, baseline, change }
+//   "umbles:cue"    detail { phase }            a timer ended while the visitor may not be looking
 // Timing is taken from the tap events themselves, never from animation frames.
 
 import { tapRate, throughput, swayRms, compare, band } from "./umbles-score.js";
@@ -18,7 +19,7 @@ import { tapRate, throughput, swayRms, compare, band } from "./umbles-score.js";
 const TAP_SECONDS = 10;
 const POINT_TARGETS = 12;
 const SWAY_SECONDS = 15;
-const SWAY_SETTLE_MS = 2000;
+const SWAY_SETTLE_MS = 4000; // time to get the phone to the chest before sway counts
 const POINT_LIMIT_MS = 45000;
 const POINT_GRACE_MS = 500;
 const FINGER_ALLOWANCE = 8; // px of forgiveness around a target for a fingertip
@@ -26,7 +27,7 @@ const STORE_KEY = "umbles.baseline.v1";
 
 const $ = (id) => document.getElementById(id);
 const CHILL_SECONDS = 180;
-const TAP_WAIT_MS = 30000; // give up on the tap part if nobody taps
+const TAP_WAIT_MS = 120000; // give up on the tap part if nobody taps
 const PRACTICE_KEY = "umbles.practice.v1";
 const screens = ["u-start", "u-countdown", "u-tap", "u-point", "u-sway", "u-result", "u-chill"];
 let run = null;
@@ -141,19 +142,21 @@ function tapPhase() {
     $("u-tap-count").textContent = "0";
     $("u-tap-time").textContent = String(TAP_SECONDS);
 
-    function finish() {
+    // Only a full ten-second window gives a tap rate. A skipped or abandoned
+    // part gives null, "not measured", never a rate of zero.
+    function finish(complete) {
       if (done) return;
       done = true;
       clearTimeout(waiting);
       skipCurrent = null;
       pad.removeEventListener("pointerdown", onTap);
-      resolve(tapRate(count, TAP_SECONDS));
+      resolve(complete === true && count > 0 ? tapRate(count, TAP_SECONDS) : null);
     }
     // Nobody is left stuck here: a skip button, and a limit if no tap ever comes.
     const waiting = setTimeout(() => {
-      if (first === null) finish();
+      if (first === null) finish(false);
     }, TAP_WAIT_MS);
-    skipCurrent = finish;
+    skipCurrent = () => finish(false);
 
     function onTap(event) {
       event.preventDefault();
@@ -161,7 +164,7 @@ function tapPhase() {
       if (first === null) {
         // The clock starts on the first tap, so reading the screen costs nothing.
         first = event.timeStamp;
-        setTimeout(finish, TAP_SECONDS * 1000);
+        setTimeout(() => finish(true), TAP_SECONDS * 1000);
         emit("umbles:clock", { phase: "tap", durationMs: TAP_SECONDS * 1000, startedAt: performance.now() });
         tick($("u-tap-time"), TAP_SECONDS);
       }
@@ -321,8 +324,9 @@ const VERDICTS = {
   "much-slower": "Your hands are much slower than your warm baseline. If you are out in the cold, get somewhere warm now.",
 };
 
-// One line from the 31-year record under the result, built from data/states.json
-// so the number is never typed by hand. The page works without it.
+// One line from the 31-year record under the result, read from data/states.json.
+// All three figures come from the same file of NOAA's individual death records.
+// The page works without it.
 async function showRecordLine() {
   let line = $("u-record-line");
   if (!line) {
@@ -337,9 +341,10 @@ async function showRecordLine() {
     const data = await response.json();
     const outside = data.place_of_death["Outside/Open Areas"];
     const vehicle = data.place_of_death["Vehicle/Towed Trailer"];
-    if (!outside || !vehicle) return;
-    line.textContent = "From the US record, " + data.years[0] + " to " + data.years[1] + ": NOAA lists " +
-      data.totals.deaths.toLocaleString("en-US") + " deaths in winter weather, " +
+    const records = data.totals.fatality_rows;
+    if (!outside || !vehicle || !records) return;
+    line.textContent = "From the US record, " + data.years[0] + " to " + data.years[1] + ": NOAA's files hold " +
+      records.toLocaleString("en-US") + " individual records of deaths in winter weather, " +
       vehicle.toLocaleString("en-US") + " of them in vehicles and " +
       outside.toLocaleString("en-US") + " outside.";
     line.hidden = false;
@@ -354,7 +359,7 @@ async function showAdvice(level) {
   if (!box) {
     box = document.createElement("section");
     box.id = "u-advice";
-    $("u-verdict").after(box);
+    $("u-actions").after(box);
   }
   box.replaceChildren();
   box.hidden = true;
@@ -405,9 +410,8 @@ function setActions(order) {
     box.append(button);
   });
   box.append($("u-save-note"));
-  // What to do next sits right under the verdict, above the detail rows.
-  const anchor = $("u-advice") || $("u-verdict");
-  anchor.after(box);
+  // Always the same order: verdict, what to do next, official words, detail rows.
+  $("u-verdict").after(box);
 }
 
 function showResult(result) {
@@ -417,11 +421,24 @@ function showResult(result) {
   const change = baseline ? compare(result, baseline) : { tap: null, point: null, sway: null, hands: null };
   let level = "none";
   replaceArmed = false;
+  // A headline made of words is set smaller than one that is a number.
+  $("u-headline").dataset.kind = result.tap === null && (!result.point || !baseline) ? "words" : "number";
 
-  if (baseline && change.hands !== null) {
+  if (result.tap === null && !result.point) {
+    // Both hand parts were skipped: there is nothing to score or to save.
+    $("u-headline").textContent = "No score";
+    $("u-headline-note").textContent = "both hand parts were skipped";
+    $("u-verdict").textContent = "Nothing was measured this time, so there is no result. Run the test again and do the tap and circle parts.";
+    $("u-again").textContent = "Test again";
+    setActions(["again"]);
+  } else if (baseline && change.hands !== null) {
     const rounded = Math.round(change.hands);
     $("u-headline").textContent = (rounded > 0 ? "+" : "") + rounded + "%";
-    $("u-headline-note").textContent = "your weaker hand score against your warm baseline";
+    $("u-headline-note").textContent = change.tap === null
+      ? "your pointing score against your warm baseline (tap part skipped)"
+      : change.point === null
+        ? "your tap speed against your warm baseline (circle part not measured)"
+        : "your weaker hand score against your warm baseline";
     level = band(change.hands);
     $("u-verdict").textContent = VERDICTS[level];
     $("u-save-baseline").textContent = "Replace my baseline with this run";
@@ -429,6 +446,13 @@ function showResult(result) {
     // The cold test is the main thing to do next. Replacing the baseline is
     // last and needs two taps, so a cold run cannot overwrite it by accident.
     setActions(["chill", "again", "save"]);
+  } else if (result.tap === null) {
+    // No tap score and nothing to compare with: this run cannot be a baseline.
+    $("u-headline").textContent = "No tap score";
+    $("u-headline-note").textContent = "the tap part was skipped";
+    $("u-verdict").textContent = "A baseline needs the tap part. Run the test again, warm and indoors, and tap for the full ten seconds.";
+    $("u-again").textContent = "Test again";
+    setActions(["again"]);
   } else if (!hasPractised()) {
     $("u-headline").textContent = result.tap.toFixed(1);
     $("u-headline-note").textContent = "taps per second, practice run";
@@ -475,9 +499,11 @@ function showResult(result) {
 }
 
 // The cold-hand challenge: a three-minute timer while the visitor chills one
-// hand, then the test starts again. It lets anyone see the effect for themselves.
+// hand. When it ends the test waits for a tap: a hand that is still in the
+// water, or still wet, must not start a retest on its own.
 function chill() {
   return new Promise((resolve) => {
+    const button = $("u-chill-go");
     let done = false;
     function finish() {
       if (done) return;
@@ -486,6 +512,9 @@ function chill() {
       resolve();
     }
     skipCurrent = finish;
+    $("u-chill-title").textContent = "Chill the hand you tap with";
+    button.textContent = "My hand is cold, test now";
+    button.classList.add("quiet");
     show("u-chill", "chill", CHILL_SECONDS);
     (async () => {
       for (let left = CHILL_SECONDS; left > 0 && !done; left -= 1) {
@@ -493,7 +522,12 @@ function chill() {
         $("u-chill-time").textContent = minutes + ":" + String(left % 60).padStart(2, "0");
         await wait(1000);
       }
-      finish();
+      if (done) return;
+      $("u-chill-time").textContent = "0:00";
+      $("u-chill-title").textContent = "Time. Dry your hand";
+      button.textContent = "Hand is dry: start the retest";
+      button.classList.remove("quiet");
+      emit("umbles:cue", { phase: "chill" });
     })();
   });
 }
@@ -527,7 +561,7 @@ async function start() {
     sway = await swayPhase();
   }
 
-  run = { tap: tap || 0, point: point.throughput || null, misses: point.misses, sway };
+  run = { tap: tap || null, point: point.throughput || null, misses: point.misses, sway };
   showResult(run);
 }
 

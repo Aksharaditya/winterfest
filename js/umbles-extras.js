@@ -114,7 +114,7 @@ function drawHistory(history) {
   const list = el("ol", "u-history-list");
   for (const entry of history.slice(-6).reverse()) {
     const time = new Date(entry.at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-    let text = time + ": " + entry.tap.toFixed(1) + " taps a second";
+    let text = time + ": " + (entry.tap ? entry.tap.toFixed(1) + " taps a second" : "tap part skipped");
     if (entry.hands !== null && entry.hands !== undefined) {
       const rounded = Math.round(entry.hands);
       text += ", hands " + (rounded > 0 ? "+" : "") + rounded + "% vs baseline";
@@ -147,7 +147,7 @@ document.addEventListener("umbles:result", (event) => {
   if (!line) {
     line = el("p", "u-weather-result");
     line.className = "muted";
-    $("u-verdict").after(line);
+    $("u-headline-note").after(line);
   }
   line.hidden = !weather;
   if (weather) line.textContent = describeWeather(weather);
@@ -157,6 +157,7 @@ document.addEventListener("umbles:result", (event) => {
 // or phone against the chest), and give a sound and a buzz when that part ends,
 // because they may not be looking at the screen.
 let wakeLock = null;
+let wantAwake = false;
 let audio = null;
 let lastPhase = "start";
 
@@ -174,7 +175,23 @@ async function keepAwake(on) {
   }
 }
 
+// Phones drop the wake lock when the page is hidden (a call, a notification
+// pulled down). Ask again when the page comes back mid-test.
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && wantAwake) keepAwake(true);
+});
+
+// iPhones cannot vibrate from a web page and may be on silent, so the cue is
+// also a flash of the whole screen.
+function flash() {
+  document.body.classList.remove("u-flash");
+  void document.body.offsetWidth; // restart the animation if it is already running
+  document.body.classList.add("u-flash");
+  setTimeout(() => document.body.classList.remove("u-flash"), 1300);
+}
+
 function cue() {
+  flash();
   try {
     if (navigator.vibrate) navigator.vibrate([120, 80, 120]);
     if (!audio) return;
@@ -209,10 +226,13 @@ document.addEventListener("touchend", unlockAudio, { capture: true, passive: tru
 
 document.addEventListener("umbles:phase", (event) => {
   const phase = event.detail.phase;
-  keepAwake(phase !== "start" && phase !== "result");
-  if ((lastPhase === "sway" || lastPhase === "chill") && phase !== lastPhase) cue();
+  wantAwake = phase !== "start" && phase !== "result";
+  keepAwake(wantAwake);
+  if (lastPhase === "sway" && phase !== lastPhase) cue();
   lastPhase = phase;
 });
+// The chill timer ends without a change of screen: umbles.js says when.
+document.addEventListener("umbles:cue", cue);
 
 $("u-clear").addEventListener("click", () => {
   try {

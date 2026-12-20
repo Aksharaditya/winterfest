@@ -85,6 +85,8 @@
       const style = frame.contentDocument.createElement("style");
       style.textContent = "html { scrollbar-width: none; } ::-webkit-scrollbar { display: none; }";
       frame.contentDocument.head.append(style);
+      // A click inside the frame moves the keyboard there: keep the keys working.
+      frame.contentDocument.addEventListener("keydown", onKey);
     });
 
     function samePage(src) {
@@ -195,12 +197,15 @@
       }
     }
 
-    document.addEventListener("keydown", (event) => {
+    function onKey(event) {
+      const field = event.target && event.target.tagName;
+      if (field === "SELECT" || field === "INPUT" || field === "BUTTON") return;
       if (event.code === "Space") { event.preventDefault(); toggle(); }
       if (event.key === "ArrowRight") go(index + 1);
       if (event.key === "ArrowLeft") go(index - 1);
       if (event.key === "r" || event.key === "R") { playing = true; document.body.classList.add("playing"); go(0); }
-    });
+    }
+    document.addEventListener("keydown", onKey);
   </script>
 </body>
 </html>

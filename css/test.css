@@ -435,3 +435,27 @@ footer {
   main { padding-top: calc(var(--bar) + 3rem); }
   #u-tap-pad, #u-stage { min-height: 26rem; }
 }
+
+/* ---------- The end-of-timer cue ---------- */
+/* A flash of the whole screen when a timer ends, for phones that cannot buzz
+   or are on silent. Two slow pulses, nothing that strobes. */
+body.u-flash::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  background: var(--ice);
+  opacity: 0;
+  animation: u-flash 1.2s ease-out 1;
+}
+@keyframes u-flash {
+  0% { opacity: 0; }
+  12% { opacity: 0.55; }
+  45% { opacity: 0; }
+  57% { opacity: 0.4; }
+  100% { opacity: 0; }
+}
+
+/* A result headline that is words ("No score"), not a number. */
+#u-headline[data-kind="words"] { font-size: clamp(2.75rem, 1rem + 9vw, 4rem); line-height: 1.05; margin: 1rem 0 0.75rem; }
