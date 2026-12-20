@@ -157,3 +157,8 @@ Dated entries of what the AI tools wrote and what Akshar wrote or decided. Times
 - **Akshar decided:** he typed "animate everything" in the Animations chat.
 - **AI (the Animations chat) wrote:** entrances on the test page's start, result and cold-hand screens; on the record page the map squares sweep in, bars grow, the Texas and Cook County figures count up to their real numbers, and the picked state's outline draws itself; a short crossfade between pages. Timed screens and the timing of taps are untouched, and all of it is off under reduced motion.
 - **AI (Claude Code, main chat) did:** merged it, added the two new motion files to the offline list, and checked at 375 px that a result (-35%, pointing only) and the Texas comparison (132 and 246) end fully visible with the page no wider than the screen. The page-to-page crossfade is untested.
+
+### 00:12 iPhone settings
+- **Akshar decided:** the phone website should be iPhone-ready.
+- **AI (Claude Code) did:** added the settings that let an iPhone open the test full-screen from the home screen, and made all three pages use the whole screen around the notch. Already in place and re-checked in the code: motion access is asked for on a tap (iPhones need that), no double-tap zoom on the tap pad, the list on the record page does not trigger zoom, and a screen flash stands in for the buzz iPhones cannot make.
+- **Not tested:** no iPhone was available. All of this is untested on a real iPhone.
