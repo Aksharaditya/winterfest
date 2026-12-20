@@ -6,17 +6,17 @@
 */
 
 .sw {
-  --sw-vehicle: var(--signal, #ff6b8a);
-  --sw-outside: var(--ice, #aab6e8);
-  --sw-home: var(--orchid, #b07cc0);
+  --sw-vehicle: var(--signal, #e8894f);
+  --sw-outside: var(--ice, #91c9df);
+  --sw-home: var(--orchid, #c57e4d);
   --sw-other: var(--ink-faint, #6b7694);
-  --sw-ink: var(--ink, #dce3ec);
+  --sw-ink: var(--ink, #dce9ef);
   --sw-faint: var(--ink-faint, #6b7694);
   position: relative;
   width: min(100%, 1480px);
   margin: 1.25rem auto 0;
   font-family: var(--font, system-ui, sans-serif);
-  color: var(--ink, #dce3ec);
+  color: var(--ink, #dce9ef);
 }
 
 .sw-stage {
@@ -46,7 +46,7 @@
   gap: 0.15rem;
   max-width: 17rem;
   padding: 0.55rem 0.7rem;
-  background: var(--bg-raised, #1c1c2a);
+  background: var(--bg-raised, #0e2a38);
   border: 1px solid var(--rule, #2a2b40);
   border-radius: 6px;
   box-shadow: 0 8px 24px rgb(0 0 0 / 0.35);
@@ -58,9 +58,9 @@
   white-space: nowrap;
 }
 .sw-tip[hidden] { display: none; }
-.sw-tip-date { color: var(--ink, #dce3ec); font-weight: 500; }
+.sw-tip-date { color: var(--ink, #dce9ef); font-weight: 500; }
 .sw-tip-place,
-.sw-tip-who { color: var(--ink-dim, #9fb3c6); }
+.sw-tip-who { color: var(--ink-dim, #a3c2d0); }
 .sw-tip-type { color: var(--ink-faint, #6b7694); }
 .sw-tip-place {
   display: flex;
@@ -91,7 +91,7 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 1.1rem 1.25rem 1.4rem;
-  background: var(--bg-raised, #1c1c2a);
+  background: var(--bg-raised, #0e2a38);
   border: 1px solid var(--rule, #2a2b40);
   border-radius: 8px;
   box-shadow: 0 18px 48px rgb(0 0 0 / 0.45);
@@ -112,17 +112,17 @@
   padding: 0.35rem 0.7rem;
   font: inherit;
   font-size: 0.8125rem;
-  color: var(--ink-dim, #9fb3c6);
+  color: var(--ink-dim, #a3c2d0);
   background: transparent;
   border: 1px solid var(--rule, #2a2b40);
   border-radius: 999px;
   cursor: pointer;
 }
-.sw-close:hover { color: var(--ink, #dce3ec); border-color: var(--ink-faint, #6b7694); }
+.sw-close:hover { color: var(--ink, #dce9ef); border-color: var(--ink-faint, #6b7694); }
 .sw-close:focus-visible,
 .sw-key-btn:focus-visible,
 .sw-link:focus-visible {
-  outline: 2px solid var(--ice, #aab6e8);
+  outline: 2px solid var(--ice, #91c9df);
   outline-offset: 2px;
 }
 
@@ -139,7 +139,7 @@
   font-weight: 400;
   font-size: 1.6rem;
   line-height: 1.15;
-  color: var(--ink, #dce3ec);
+  color: var(--ink, #dce9ef);
 }
 .sw-panel-title:focus { outline: none; }
 
@@ -159,7 +159,7 @@
   display: flex;
   align-items: center;
   gap: 0.45rem;
-  color: var(--ink, #dce3ec);
+  color: var(--ink, #dce9ef);
   font-variant-numeric: tabular-nums;
 }
 
@@ -167,25 +167,25 @@
   margin: 1rem 0 0.4rem;
   font-size: 0.8125rem;
   font-weight: 500;
-  color: var(--ink-dim, #9fb3c6);
+  color: var(--ink-dim, #a3c2d0);
 }
 .sw-panel-note {
   margin: 0 0 0.6rem;
   font-size: 0.875rem;
   line-height: 1.5;
-  color: var(--ink-dim, #9fb3c6);
+  color: var(--ink-dim, #a3c2d0);
 }
 .sw-account-text {
   margin: 0 0 0.9rem;
   font-size: 0.9375rem;
   line-height: 1.6;
-  color: var(--ink, #dce3ec);
+  color: var(--ink, #dce9ef);
 }
 .sw-link {
   display: inline-block;
   margin-top: 0.4rem;
   font-size: 0.875rem;
-  color: var(--ice, #aab6e8);
+  color: var(--ice, #91c9df);
   text-underline-offset: 3px;
 }
 
@@ -207,17 +207,17 @@
   padding: 0.38rem 0.8rem;
   font: inherit;
   font-size: 0.8125rem;
-  color: var(--ink-dim, #9fb3c6);
+  color: var(--ink-dim, #a3c2d0);
   background: transparent;
   border: 1px solid var(--rule, #2a2b40);
   border-radius: 999px;
   cursor: pointer;
   transition: color 120ms ease, border-color 120ms ease, background-color 120ms ease;
 }
-.sw-key-btn:hover { color: var(--ink, #dce3ec); }
+.sw-key-btn:hover { color: var(--ink, #dce9ef); }
 .sw-key-btn[aria-pressed="true"] {
-  color: var(--ink, #dce3ec);
-  background: var(--bg-raised, #1c1c2a);
+  color: var(--ink, #dce9ef);
+  background: var(--bg-raised, #0e2a38);
   border-color: var(--ink-faint, #6b7694);
 }
 .sw-key-n {
@@ -225,14 +225,14 @@
   font-variant-numeric: tabular-nums;
   color: var(--ink-faint, #6b7694);
 }
-.sw-key-btn[aria-pressed="true"] .sw-key-n { color: var(--ink-dim, #9fb3c6); }
+.sw-key-btn[aria-pressed="true"] .sw-key-n { color: var(--ink-dim, #a3c2d0); }
 
 .sw-caption {
   max-width: 72ch;
   margin: 0;
   font-size: 0.875rem;
   line-height: 1.55;
-  color: var(--ink-dim, #9fb3c6);
+  color: var(--ink-dim, #a3c2d0);
 }
 .sw-help {
   margin: 0;

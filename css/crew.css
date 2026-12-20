@@ -202,7 +202,7 @@
 }
 .crew-list .crew-band[data-band="no-run"],
 .crew-list .crew-band[data-band="no-baseline"] { border-style: dashed; }
-.crew-list .crew-band[data-band="near"] { color: var(--ice); border-color: rgb(170 182 232 / 0.5); }
+.crew-list .crew-band[data-band="near"] { color: var(--ice); border-color: rgb(145 201 223 / 0.5); }
 .crew-list .crew-band[data-band="slower"] { color: var(--signal); border-color: var(--signal); }
 .crew-list .crew-band[data-band="much-slower"] { color: #1a0500; background: var(--signal); border-color: var(--signal); }
 
@@ -264,6 +264,6 @@
 }
 
 /* App pass: the empty state leads with an icon; hairlines at 8%. */
-.crew-page .crew-empty { border-color: rgb(220 227 236 / 0.08); }
+.crew-page .crew-empty { border-color: rgb(220 233 239 / 0.08); }
 .crew-page .crew-empty p { display: flex; align-items: flex-start; gap: 0.625rem; }
 .crew-page .crew-empty .icon { width: 1.25rem; height: 1.25rem; flex: none; color: var(--ice); margin-top: 0.125rem; }

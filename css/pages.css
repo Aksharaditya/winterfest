@@ -73,7 +73,7 @@ select {
   padding: 0;
   border-radius: 4px;
   border: 1px solid transparent;
-  background: rgb(255 107 138 / var(--heat, 0));
+  background: rgb(232 137 79 / var(--heat, 0));
   color: var(--ink);
   font-family: var(--mono);
   font-size: clamp(0.5625rem, 2.4vw, 0.8125rem);
@@ -92,7 +92,7 @@ select {
    out a small state; .has-map is set once the shapes have loaded. */
 #state-map { display: none; width: 100%; height: auto; margin-top: 1.5rem; overflow: visible; }
 #state-map path[data-slug] {
-  fill: rgb(255 107 138 / var(--heat, 0));
+  fill: rgb(232 137 79 / var(--heat, 0));
   stroke: var(--bg);
   stroke-width: 1;
   stroke-linejoin: round;

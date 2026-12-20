@@ -16,7 +16,7 @@ const FILL_MS = 1500;
 const DIM = 0.13;
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July",
   "August", "September", "October", "November", "December"];
-const FALLBACK = ["#ff6b8a", "#aab6e8", "#b07cc0", "#6b7694"];
+const FALLBACK = ["#e8894f", "#91c9df", "#c57e4d", "#6b7694"];
 
 const fmt = (n) => n.toLocaleString("en-US");
 
@@ -155,7 +155,7 @@ function build(section, data) {
 
   // ---- colours ----
   let colours = FALLBACK.slice();
-  let ink = "#dce3ec";
+  let ink = "#dce9ef";
   let faint = "#6b7694";
   let mono = 'ui-sans-serif, system-ui, sans-serif';
   function readColours() {

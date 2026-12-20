@@ -62,15 +62,15 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgb(11 14 36 / 0.94) 0%, rgb(11 14 36 / 0.72) 45%, rgb(11 14 36 / 0.3) 100%),
-    linear-gradient(0deg, var(--bg) 0%, rgb(11 14 36 / 0) 40%),
-    linear-gradient(180deg, var(--bg) 0%, rgb(11 14 36 / 0) 22%);
+    linear-gradient(90deg, rgb(7 26 36 / 0.94) 0%, rgb(7 26 36 / 0.72) 45%, rgb(7 26 36 / 0.3) 100%),
+    linear-gradient(0deg, var(--bg) 0%, rgb(7 26 36 / 0) 40%),
+    linear-gradient(180deg, var(--bg) 0%, rgb(7 26 36 / 0) 22%);
 }
 .st-screen.is-dark .st-photo img { filter: saturate(0.6) brightness(0.45); }
 #st-title .st-photo::after {
   background:
-    linear-gradient(90deg, rgb(11 14 36 / 0.9) 0%, rgb(11 14 36 / 0.5) 55%, rgb(11 14 36 / 0.12) 100%),
-    linear-gradient(0deg, var(--bg) 0%, rgb(11 14 36 / 0) 50%);
+    linear-gradient(90deg, rgb(7 26 36 / 0.9) 0%, rgb(7 26 36 / 0.5) 55%, rgb(7 26 36 / 0.12) 100%),
+    linear-gradient(0deg, var(--bg) 0%, rgb(7 26 36 / 0) 50%);
 }
 
 .st-credit {
@@ -407,7 +407,7 @@
 .st-card-line { color: var(--ink-dim); font-size: 1rem; line-height: 1.45; max-width: 30ch; }
 .st-card-go { position: absolute; top: clamp(1.25rem, 2.4vw, 2.25rem); right: clamp(1.25rem, 2.4vw, 2.25rem); color: var(--ink-dim); transition: transform 0.2s var(--ease), color 0.2s; }
 .st-card:hover .st-card-go { color: var(--ice); transform: translateX(3px); }
-.st-card.is-main { background: rgb(170 182 232 / 0.12); border-color: color-mix(in srgb, var(--ice) 40%, transparent); }
+.st-card.is-main { background: rgb(145 201 223 / 0.12); border-color: color-mix(in srgb, var(--ice) 40%, transparent); }
 
 /* ---------- 9. Close ---------- */
 
