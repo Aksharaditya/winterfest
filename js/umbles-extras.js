@@ -146,6 +146,7 @@ document.addEventListener("umbles:result", (event) => {
     tap: run.tap,
     point: run.point,
     sway: run.sway,
+    mind: typeof run.mind === "number" ? run.mind : null, // seconds for 1 to 9, null if not measured
     hands: baseline ? fromBaseline(change) : null,
     feelsC: weather ? weather.feelsC : null,
   });

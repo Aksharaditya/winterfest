@@ -459,3 +459,65 @@ body.u-flash::after {
 
 /* A result headline that is words ("No score"), not a number. */
 #u-headline[data-kind="words"] { font-size: clamp(2.75rem, 1rem + 9vw, 4rem); line-height: 1.05; margin: 1rem 0 0.75rem; }
+
+/* ---------- The 1-to-9 part ---------- */
+/* Nine numbered circles on one stage, the same kind as the circles part.
+   Taps land on the stage and the script finds the circle from its live box,
+   so the circles never catch a tap themselves. */
+
+#u-order { gap: 0.5rem; }
+
+#u-order-stage {
+  position: relative;
+  flex: 1;
+  min-height: 55svh;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 1.75rem;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.u-order-dot {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--ice);
+  border-radius: 50%;
+  background: var(--ice);
+  color: #04121f;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 2.25rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  transition: background-color 200ms, border-color 200ms, color 200ms;
+}
+/* Done: hollow and faint, so the numbers still to find stand out. */
+.u-order-dot[data-state="done"] {
+  background: transparent;
+  border-color: var(--rule);
+  color: var(--ink-faint);
+}
+/* A wrong number shows at once in the warm colour, then fades back. */
+.u-order-dot[data-state="wrong"] {
+  background: var(--signal);
+  border-color: var(--signal);
+  color: #1a0500;
+  transition: none;
+}
+
+/* A timed part: the footer gets out of the way, as on the other timed screens. */
+main:has(#u-order:not([hidden])) footer { display: none; }
+
+@media (min-width: 900px) {
+  #u-order-stage { min-height: 26rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .u-order-dot { transition: none; }
+}
