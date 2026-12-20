@@ -1,0 +1,70 @@
+"""Tests for the storm data scripts. Run: python3 -m unittest discover tests"""
+import csv
+import gzip
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
+import build_storm_summary as build  # noqa: E402
+import fetch_storm_events as fetch  # noqa: E402
+
+DETAILS = ["EVENT_ID", "STATE", "YEAR", "EVENT_TYPE", "DEATHS_DIRECT",
+           "DEATHS_INDIRECT", "EVENT_NARRATIVE"]
+FATALITIES = ["EVENT_ID", "FATALITY_AGE", "FATALITY_SEX", "FATALITY_LOCATION"]
+
+
+def write_gz(path, header, records):
+    with gzip.open(path, "wt", encoding="latin-1", newline="") as handle:
+        writer = csv.writer(handle)
+        writer.writerow(header)
+        writer.writerows(records)
+
+
+class StormSummaryTest(unittest.TestCase):
+    def setUp(self):
+        self.folder = Path(tempfile.mkdtemp())
+        # An older issue of 2021 that must be ignored in favour of the newer one.
+        write_gz(self.folder / "StormEvents_details-ftp_v1.0_d2021_c20220101.csv.gz",
+                 DETAILS, [["1", "TEXAS", "2021", "Winter Storm", "9", "9", "old"]])
+        write_gz(self.folder / "StormEvents_details-ftp_v1.0_d2021_c20260101.csv.gz",
+                 DETAILS, [
+                     ["1", "TEXAS", "2021", "Winter Storm", "2", "1", "ice on roads"],
+                     ["2", "TEXAS", "2021", "Tornado", "5", "0", "not winter"],
+                     ["3", "NEW YORK", "2021", "Blizzard", "0", "0", ""],
+                 ])
+        write_gz(self.folder / "StormEvents_fatalities-ftp_v1.0_d2021_c20260101.csv.gz",
+                 FATALITIES, [
+                     ["1", "70", "M", "Vehicle/Towed Trailer"],
+                     ["1", "", "F", "Permanent Home"],
+                     ["2", "30", "M", "Outside/Open Areas"],
+                 ])
+
+    def test_counts_winter_rows_from_newest_file_only(self):
+        summary = build.summarise(build.newest_per_year(self.folder))
+        totals = summary["totals"]
+        self.assertEqual(totals["events"], 2)
+        self.assertEqual(totals["events_with_narrative"], 1)
+        self.assertEqual(totals["deaths"], 3)
+        self.assertEqual(totals["fatality_rows"], 2)
+        self.assertEqual(summary["deaths_by_state"], {"Texas": 3})
+        self.assertEqual(summary["place_of_death"],
+                         {"Vehicle/Towed Trailer": 1, "Permanent Home": 1})
+        self.assertEqual(summary["age_band"], {"60-79": 1, "Unknown": 1})
+
+    def test_fetch_picks_newest_stamp_per_year(self):
+        listing = (
+            "StormEvents_details-ftp_v1.0_d2020_c20210101.csv.gz "
+            "StormEvents_details-ftp_v1.0_d2020_c20250101.csv.gz "
+            "StormEvents_fatalities-ftp_v1.0_d2020_c20250101.csv.gz "
+            "StormEvents_details-ftp_v1.0_d1990_c20250101.csv.gz"
+        )
+        self.assertEqual(fetch.latest_files(listing, 1996, 2026), [
+            "StormEvents_details-ftp_v1.0_d2020_c20250101.csv.gz",
+            "StormEvents_fatalities-ftp_v1.0_d2020_c20250101.csv.gz",
+        ])
+
+
+if __name__ == "__main__":
+    unittest.main()
