@@ -48,8 +48,8 @@
   color: var(--ink-dim);
   font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  text-transform: none;
 }
 
 #u-crew .crew-who { border: 0; margin: 0; padding: 0; min-width: 0; }
@@ -202,7 +202,7 @@
 }
 .crew-list .crew-band[data-band="no-run"],
 .crew-list .crew-band[data-band="no-baseline"] { border-style: dashed; }
-.crew-list .crew-band[data-band="near"] { color: var(--ice); border-color: rgb(169 216 255 / 0.5); }
+.crew-list .crew-band[data-band="near"] { color: var(--ice); border-color: rgb(170 182 232 / 0.5); }
 .crew-list .crew-band[data-band="slower"] { color: var(--signal); border-color: var(--signal); }
 .crew-list .crew-band[data-band="much-slower"] { color: #1a0500; background: var(--signal); border-color: var(--signal); }
 

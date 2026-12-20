@@ -111,7 +111,7 @@ $("crew-board").addEventListener("click", (event) => {
     error.hidden = false;
     return;
   }
-  location.href = "index.html#u-crew";
+  location.href = "app.html#u-crew";
 });
 
 // Times and "stale" go out of date while the board is open: redraw each minute,

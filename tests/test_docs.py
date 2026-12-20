@@ -16,6 +16,7 @@ DOCS = [
     ROOT / "docs" / "SUBMISSION-DRAFT.md",
     ROOT / "docs" / "DEMO-SCRIPT-DRAFT.md",
     SITE / "index.html",
+    SITE / "app.html",
     SITE / "record.html",
     SITE / "method.html",
 ]

@@ -2,11 +2,11 @@
  "name": "Umbles Test",
  "short_name": "Umbles",
  "description": "A 60-second check of how far the cold has slowed your hands, against your own warm baseline.",
- "start_url": "./",
+ "start_url": "app.html",
  "scope": "./",
  "display": "standalone",
- "background_color": "#05080d",
- "theme_color": "#05080d",
+ "background_color": "#12121c",
+ "theme_color": "#12121c",
  "icons": [
   {
    "src": "img/icon-192.png",

@@ -11,7 +11,7 @@ from pathlib import Path
 import qrcode
 import qrcode.image.svg
 
-URL = "https://aksharaditya.github.io/winterfest/"
+URL = "https://aksharaditya.github.io/winterfest/app.html"
 OUT = Path(__file__).resolve().parent.parent / "site" / "img" / "qr-live.svg"
 
 

@@ -4,10 +4,13 @@
 // network and the fresh copy is saved. Only when the network fails is the
 // saved copy used. So an online visitor never gets a stale page from here.
 
-const CACHE = "umbles-v14";
+const CACHE = "umbles-v16";
 const CORE = [
   "./",
   "index.html",
+  "app.html",
+  "css/story.css",
+  "js/story.js",
   "record.html",
   "frost.html",
   "car.html",
@@ -32,6 +35,9 @@ const CORE = [
   "js/app.js",
   "data/states.json",
   "data/guidance.json",
+  "fonts/Inter-Variable.woff2",
+  "fonts/InstrumentSerif-Regular.ttf",
+  "fonts/InstrumentSerif-Italic.ttf",
   "css/test.css",
   "css/pages.css",
   "css/motion.css",
@@ -49,10 +55,6 @@ const CORE = [
   "img/icon-192.png",
   "img/apple-touch-icon.png",
   "manifest.webmanifest",
-  "fonts/FiraSans-Regular.woff2",
-  "fonts/FiraSans-Medium.woff2",
-  "fonts/FiraSansCompressed-ExtraBold.woff2",
-  "fonts/FiraMono-Medium.woff2",
 ];
 
 self.addEventListener("install", (event) => {

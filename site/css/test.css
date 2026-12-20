@@ -8,54 +8,49 @@
   switches screens with the hidden attribute.
 */
 
-/* Fira Sans, Fira Sans Compressed and Fira Mono (Mozilla, Carrois Apostrophe),
-   SIL Open Font Licence 1.1. Original files, unchanged; licence in fonts/. */
+/* Inter (The Inter Project Authors) and Instrument Serif (Instrument), both SIL
+   Open Font Licence 1.1. Original files; licences in fonts/. */
 @font-face {
-  font-family: "Fira Sans";
-  src: url("../fonts/FiraSans-Regular.woff2") format("woff2");
+  font-family: "Inter";
+  src: url("../fonts/Inter-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("../fonts/InstrumentSerif-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "Fira Sans";
-  src: url("../fonts/FiraSans-Medium.woff2") format("woff2");
-  font-weight: 500 700; /* one file covers every heavier weight, so nothing is faked */
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Fira Sans Compressed";
-  src: url("../fonts/FiraSansCompressed-ExtraBold.woff2") format("woff2");
-  font-weight: 800;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Fira Mono";
-  src: url("../fonts/FiraMono-Medium.woff2") format("woff2");
-  font-weight: 400 700;
-  font-style: normal;
+  font-family: "Instrument Serif";
+  src: url("../fonts/InstrumentSerif-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
   font-display: swap;
 }
 
 :root {
   color-scheme: dark;
-  --bg: #05080d;
-  --bg-raised: #0c121a;
-  --glass: rgb(8 12 18 / 0.62);
-  --ink: #eef3f8;
-  --ink-dim: #9aa9ba;
-  --ink-faint: #5d6b7c;
-  --rule: #1b2633;
-  --ice: #a9d8ff;
-  --signal: #ff5a36;
+  --bg: #12121c;
+  --bg-raised: #1c1c2a;
+  --glass: rgb(18 18 28 / 0.62);
+  --ink: #dce3ec;
+  --ink-dim: #9fb3c6;
+  --ink-faint: #6b7694;
+  --rule: #2a2b40;
+  --ice: #aab6e8; /* periwinkle, lifted for contrast on the dark ground */
+  --orchid: #b07cc0;
+  --periwinkle: #7d8cc0;
+  --signal: #ff6b8a; /* danger only: slower, missing, engine on */
   --accent: var(--ice); /* the motion ring follows this */
   --bar: 3.25rem;
   --gutter: clamp(1rem, 4vw, 2rem);
-  --font: "Fira Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --display: "Fira Sans Compressed", "Fira Sans", ui-sans-serif, system-ui, sans-serif;
-  --mono: "Fira Mono", ui-monospace, "SF Mono", "Roboto Mono", Menlo, Consolas, monospace;
+  --font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --mono: "Inter", ui-sans-serif, system-ui, sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -114,8 +109,8 @@ a { color: var(--ice); text-underline-offset: 0.2em; text-decoration-thickness: 
   text-decoration: none;
   font-size: 0.75rem;
   font-weight: 650;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  text-transform: none;
   white-space: nowrap;
 }
 
@@ -178,14 +173,14 @@ h2 {
   color: var(--ice);
   font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  text-transform: none;
 }
 
 .big {
   font-family: var(--display);
   font-variant-numeric: tabular-nums;
-  font-weight: 800;
+  font-weight: 400;
   line-height: 0.9;
   letter-spacing: 0;
   font-size: clamp(5.5rem, 1rem + 30vw, 11rem);
@@ -230,8 +225,8 @@ button.quiet:hover { border-color: var(--ink-faint); }
   font-size: clamp(3.5rem, 1.2rem + 12vw, 5.5rem);
   line-height: 0.92;
   letter-spacing: 0;
-  font-weight: 800;
-  text-transform: uppercase;
+  font-weight: 400;
+  text-transform: none;
 }
 
 .lead { font-size: 1.125rem; line-height: 1.45; color: var(--ink); max-width: 30rem; }
@@ -298,7 +293,7 @@ button.quiet:hover { border-color: var(--ink-faint); }
 #u-tap-pad, #u-stage {
   flex: 1;
   min-height: 55svh;
-  border: 1px solid rgb(169 216 255 / 0.22);
+  border: 1px solid rgb(170 182 232 / 0.22);
   border-radius: 1.75rem;
   touch-action: none;
   user-select: none;
@@ -323,7 +318,7 @@ button.quiet:hover { border-color: var(--ink-faint); }
   top: 0;
   border-radius: 50%;
   background: var(--ice);
-  box-shadow: 0 0 0 6px rgb(169 216 255 / 0.14);
+  box-shadow: 0 0 0 6px rgb(170 182 232 / 0.14);
 }
 
 /* During a timed part the footer and the nav links get out of the way. */
@@ -489,7 +484,7 @@ body.u-flash::after {
   background: var(--ice);
   color: #04121f;
   font-family: var(--display);
-  font-weight: 800;
+  font-weight: 400;
   font-size: 2.25rem;
   line-height: 1;
   font-variant-numeric: tabular-nums;
@@ -558,3 +553,54 @@ main:has(#u-order:not([hidden])) footer { display: none; }
 }
 @media (hover: hover) { #u-tools a:hover { border-color: var(--ice); color: var(--ice); } }
 #u-start > .fine { margin-top: 1.25rem; }
+
+/* ---------- Two faces: the website and the app ---------- */
+/* The website's way into the app. */
+.topnav a.nav-app {
+  color: var(--bg);
+  background: var(--ice);
+  padding: 0.375rem 0.75rem;
+  border-radius: 999px;
+  font-weight: 600;
+}
+/* The app's tab bar: every tool one tap away, on every app page. */
+.tabbar {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 0.375rem 0.5rem calc(0.375rem + env(safe-area-inset-bottom, 0px));
+  background: rgb(18 18 28 / 0.86);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-top: 1px solid var(--rule);
+}
+.tabbar a {
+  display: grid;
+  justify-items: center;
+  gap: 0.125rem;
+  min-height: 3rem;
+  padding: 0.375rem 0;
+  color: var(--ink-faint);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  border-radius: 0.75rem;
+}
+.tabbar a .icon { width: 1.375rem; height: 1.375rem; stroke-width: 1.75; }
+.tabbar a[aria-current="page"] { color: var(--ice); }
+@media (hover: hover) { .tabbar a:hover { color: var(--ink); } }
+body.is-app main { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)); }
+/* Nothing to tap by accident while a part of the test is being timed. */
+body:has(#u-countdown:not([hidden]), #u-tap:not([hidden]), #u-point:not([hidden]), #u-order:not([hidden]), #u-sway:not([hidden]), #u-chill:not([hidden])) .tabbar { display: none; }
+@media (min-width: 900px) {
+  .tabbar { left: 50%; right: auto; bottom: 1.25rem; transform: translateX(-50%); width: 26rem; border: 1px solid var(--rule); border-radius: 1.25rem; padding: 0.375rem 0.5rem; }
+}
+
+/* ---------- Type: a serif for claims and numbers, Inter for everything else ---------- */
+h1, .big { letter-spacing: -0.02em; line-height: 0.98; }
+body { font-feature-settings: "cv11", "ss01"; }
+.big, #u-tap-time, #u-chill-time, #u-sway-time, #u-countdown-number { font-variant-numeric: tabular-nums lining-nums; }
+.eyebrow { color: var(--orchid); font-weight: 600; }

@@ -15,7 +15,7 @@
 }
 
 /* Nothing smaller than 16 px on this page. */
-.car .eyebrow { font-size: 1rem; letter-spacing: 0.06em; }
+.car .eyebrow { font-size: 1rem; letter-spacing: 0.01em; }
 .car .fine,
 .car .fine a { font-size: 1rem; color: var(--ink-dim); }
 
@@ -129,14 +129,14 @@
   border: 2px solid currentColor;
   font-size: 1rem;
   font-weight: 650;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  text-transform: none;
 }
 
 .engine .state {
   font-family: var(--display);
-  font-weight: 800;
-  text-transform: uppercase;
+  font-weight: 400;
+  text-transform: none;
   font-size: clamp(2.5rem, 1.25rem + 6vw, 3.75rem);
   line-height: 1;
   color: var(--ink-dim);
@@ -144,7 +144,7 @@
 
 .engine .count {
   font-family: var(--display);
-  font-weight: 800;
+  font-weight: 400;
   font-variant-numeric: tabular-nums;
   font-size: clamp(5.5rem, 1rem + 22vw, 9.5rem);
   line-height: 0.95;

@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Crew board: check each other before a winter job</title>
   <meta name="description" content="One shared phone, one warm baseline each. See who on a winter crew is slower than their own warm self, and who still needs a test.">
-  <meta name="theme-color" content="#05080d">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%2305080d'/%3E%3Cpath d='M12 4v16M5 8l14 8M19 8 5 16' fill='none' stroke='%23a9d8ff' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#12121c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%2312121c'/%3E%3Cpath d='M12 4v16M5 8l14 8M19 8 5 16' fill='none' stroke='%23aab6e8' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -19,23 +19,21 @@
   <meta property="og:url" content="https://aksharaditya.github.io/winterfest/crew.html">
   <meta property="og:image" content="https://aksharaditya.github.io/winterfest/img/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preload" href="fonts/FiraSansCompressed-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/FiraSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/InstrumentSerif-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="css/test.css?v=10">
-  <link rel="stylesheet" href="css/pages.css?v=9">
-  <link rel="stylesheet" href="css/crew.css?v=1">
+  <link rel="stylesheet" href="css/test.css?v=20">
+  <link rel="stylesheet" href="css/pages.css?v=20">
+  <link rel="stylesheet" href="css/crew.css?v=20">
 </head>
-<body>
+<body class="is-app">
   <header class="topbar">
-    <a class="mark" href="index.html">
+    <a class="mark" href="app.html">
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17M12 6l-2.5-2.5M12 6l2.5-2.5M12 18l-2.5 2.5M12 18l2.5 2.5"/></svg>
-      Umbles Test
+      Umbles
     </a>
-    <nav class="topnav" aria-label="Pages">
-      <a href="index.html">The test</a>
-      <a href="record.html">The record</a>
-      <a href="method.html">How it works</a>
+    <nav class="topnav" aria-label="Site">
+      <a href="index.html">About the project</a>
     </nav>
   </header>
   <main class="page crew-page">
@@ -45,7 +43,7 @@
 
     <section id="crew-empty" class="crew-empty" hidden>
       <p>No crew on this phone yet. Add people on the test page: each one sets a warm baseline, and this board shows whose hands have slowed in the cold since.</p>
-      <a class="crew-cta" href="index.html#u-crew">Add a crew on the test page</a>
+      <a class="crew-cta" href="app.html#u-crew">Add a crew on the test page</a>
     </section>
 
     <p id="crew-summary" class="crew-summary" role="status" aria-live="polite"></p>
@@ -58,8 +56,14 @@
     </figure>
 
     <p class="fine">Names and scores stay on this phone only. Nothing is sent anywhere, and this board is not connected to any dispatch or emergency service. It is a screen for cold-slowed hands, not a medical or fitness-for-duty decision. "Slower" means 10% or more below that person's warm baseline and "much slower" 25% or more: this project's own cut-offs, not medical thresholds. A run older than 30 minutes is marked stale.</p>
-    <a class="onward" href="index.html">Back to the test <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="onward" href="app.html">Back to the test <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </main>
   <script src="js/crew.js?v=1" type="module"></script>
+  <nav class="tabbar" aria-label="Tools">
+    <a href="app.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/></svg><span>Test</span></a>
+    <a href="frost.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.5M12 13.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7ZM9.5 5.5a2.5 2.5 0 0 1 5 0v8.6"/></svg><span>Frostbite</span></a>
+    <a href="car.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v-3l2-5h12l2 5v3M4 16h16M4 16v2M20 16v2M7.5 13h.01M16.5 13h.01"/></svg><span>In a car</span></a>
+    <a href="crew.html" aria-current="page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.5" cy="9" r="3"/><circle cx="16.5" cy="10" r="2.5"/><path d="M3 19c.6-3 2.7-4.5 5.5-4.5S13.4 16 14 19M14.5 15c2.6-.5 5 .8 5.5 4"/></svg><span>Crew</span></a>
+  </nav>
 </body>
 </html>
