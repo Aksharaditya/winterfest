@@ -1,0 +1,189 @@
+// Frost on the glass, on the Umbles Test result screen.
+//
+// How far the frost reaches in from the screen edges follows how much the
+// hands score fell against the warm baseline: none at the baseline or better,
+// full at 25% slower or worse. No baseline yet means no frost: it only ever
+// shows a measured change, never a guess.
+//
+// Cost: the frost is painted once into one canvas when the result arrives.
+// After that only the canvas's transform and opacity change (it creeps in from
+// slightly outside the screen), so the browser does no painting per frame.
+// It never takes a tap (pointer-events: none) and is aria-hidden: the result
+// text already says the numbers. Under reduced motion it fades in, no creep.
+
+import { motionAllowed, makeRandom } from "./env.js";
+
+const FULL_AT = 25; // percent slower that gives full frost
+const DPR_CAP = 1.5;
+
+let canvas = null;
+let hideTimer = 0;
+
+function readColour(name, fallback) {
+  const raw = window.getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  const hex = /^#([0-9a-f]{6})$/i.exec(raw);
+  if (!hex) return fallback;
+  const n = parseInt(hex[1], 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+
+// One frost fern: a stem that splits at 60 degrees, like ice crystals do,
+// with each side branch shorter than the last. `fade(x, y)` is 1 at the
+// screen edge and 0 at the inner end of the frost band; nothing grows past it.
+function fern(ctx, random, fade, x, y, angle, length, depth, alpha, rgb) {
+  if (length < 3 || depth < 0) return;
+  const ex = x + Math.cos(angle) * length;
+  const ey = y + Math.sin(angle) * length;
+  const strength = fade((x + ex) / 2, (y + ey) / 2);
+  if (strength <= 0) return;
+  ctx.strokeStyle = `rgb(${rgb[0]} ${rgb[1]} ${rgb[2]} / ${(alpha * strength).toFixed(3)})`;
+  ctx.lineWidth = Math.max(0.5, depth * 0.3 + 0.5);
+  ctx.beginPath();
+  ctx.moveTo(x, y);
+  ctx.lineTo(ex, ey);
+  ctx.stroke();
+  if (depth === 0) return;
+  const splits = 2 + Math.floor(random() * 2);
+  for (let i = 1; i <= splits; i += 1) {
+    const at = (i / (splits + 1)) * (0.75 + random() * 0.2);
+    const bx = x + Math.cos(angle) * length * at;
+    const by = y + Math.sin(angle) * length * at;
+    const side = (1 - at) * length * (0.45 + random() * 0.2);
+    const tilt = Math.PI / 3 + (random() - 0.5) * 0.2;
+    fern(ctx, random, fade, bx, by, angle - tilt, side, depth - 1, alpha * 0.85, rgb);
+    fern(ctx, random, fade, bx, by, angle + tilt, side * (0.7 + random() * 0.3), depth - 1, alpha * 0.85, rgb);
+  }
+}
+
+// A small six-armed crystal resting in the frost band.
+function star(ctx, x, y, r, alpha, rgb) {
+  ctx.strokeStyle = `rgb(${rgb[0]} ${rgb[1]} ${rgb[2]} / ${alpha.toFixed(3)})`;
+  ctx.lineWidth = 0.8;
+  ctx.beginPath();
+  for (let k = 0; k < 6; k += 1) {
+    const a = (k * Math.PI) / 3;
+    ctx.moveTo(x, y);
+    ctx.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r);
+  }
+  ctx.stroke();
+}
+
+function paint(level) {
+  const w = document.documentElement.clientWidth;
+  const h = window.innerHeight;
+  const dpr = Math.min(DPR_CAP, window.devicePixelRatio || 1);
+  canvas.width = Math.round(w * dpr);
+  canvas.height = Math.round(h * dpr);
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+  ctx.lineCap = "round";
+
+  const ice = readColour("--ice", [170, 182, 232]);
+  const ink = readColour("--ink", [220, 227, 236]);
+  const random = makeRandom(31);
+  const reach = Math.min(w, h) * (0.07 + 0.15 * level); // how far in the frost gets
+  const fade = (x, y) => Math.max(0, 1 - Math.min(x, y, w - x, h - y) / reach);
+
+  // A cold haze along each edge, thickest at the corners where the edges meet.
+  const haze = (x0, y0, x1, y1) => {
+    const g = ctx.createLinearGradient(x0, y0, x1, y1);
+    g.addColorStop(0, `rgb(${ice[0]} ${ice[1]} ${ice[2]} / ${(0.14 * level).toFixed(3)})`);
+    g.addColorStop(1, `rgb(${ice[0]} ${ice[1]} ${ice[2]} / 0)`);
+    return g;
+  };
+  ctx.fillStyle = haze(0, 0, reach, 0);
+  ctx.fillRect(0, 0, reach, h);
+  ctx.fillStyle = haze(w, 0, w - reach, 0);
+  ctx.fillRect(w - reach, 0, reach, h);
+  ctx.fillStyle = haze(0, 0, 0, reach);
+  ctx.fillRect(0, 0, w, reach);
+  ctx.fillStyle = haze(0, h, 0, h - reach);
+  ctx.fillRect(0, h - reach, w, reach);
+
+  // Ferns grow in from points along every edge; more of them, and longer,
+  // the more the score fell.
+  const spacing = 60 - 22 * level;
+  const edges = [
+    { len: w, at: (s) => [s, 0], inward: Math.PI / 2 },
+    { len: w, at: (s) => [s, h], inward: -Math.PI / 2 },
+    { len: h, at: (s) => [0, s], inward: 0 },
+    { len: h, at: (s) => [w, s], inward: Math.PI },
+  ];
+  for (const edge of edges) {
+    for (let s = random() * spacing; s < edge.len; s += spacing * (0.6 + random() * 0.8)) {
+      const [x, y] = edge.at(s);
+      const length = reach * (0.35 + random() * 0.45);
+      const angle = edge.inward + (random() - 0.5) * 0.9;
+      const rgb = random() < 0.3 ? ink : ice;
+      fern(ctx, random, fade, x, y, angle, length, 2, 0.2 + 0.25 * level, rgb);
+    }
+  }
+  // The corners freeze first and furthest.
+  const corners = [[0, 0, Math.PI / 4], [w, 0, (3 * Math.PI) / 4], [0, h, -Math.PI / 4], [w, h, (-3 * Math.PI) / 4]];
+  for (const [x, y, angle] of corners) {
+    for (let k = -1; k <= 1; k += 1) {
+      fern(ctx, random, fade, x, y, angle + k * 0.45, reach * (1.1 + random() * 0.3), 3, 0.24 + 0.3 * level, ice);
+    }
+  }
+  // A few loose crystals in the band.
+  const count = Math.round(4 + 12 * level);
+  for (let i = 0; i < count; i += 1) {
+    const edge = edges[Math.floor(random() * 4)];
+    const [ex, ey] = edge.at(random() * edge.len);
+    const depth = random() * reach * 0.7;
+    const x = ex + Math.cos(edge.inward) * depth;
+    const y = ey + Math.sin(edge.inward) * depth;
+    star(ctx, x, y, 2 + random() * 3, (0.2 + 0.3 * level) * fade(x, y), ink);
+  }
+}
+
+function hide() {
+  if (!canvas || !canvas.classList.contains("is-on")) return;
+  window.clearTimeout(hideTimer);
+  canvas.classList.remove("is-on");
+  canvas.classList.add("is-leaving");
+  hideTimer = window.setTimeout(() => {
+    canvas.classList.remove("is-leaving");
+    canvas.hidden = true;
+  }, 320);
+}
+
+function show(level) {
+  if (!canvas) {
+    canvas = document.createElement("canvas");
+    canvas.className = "motion-frost";
+    canvas.setAttribute("aria-hidden", "true");
+    canvas.hidden = true;
+    document.body.append(canvas);
+  }
+  window.clearTimeout(hideTimer);
+  canvas.classList.remove("is-on", "is-leaving", "is-still");
+  canvas.hidden = false;
+  paint(level);
+  canvas.style.setProperty("--motion-frost-level", level.toFixed(3));
+  if (!motionAllowed()) canvas.classList.add("is-still");
+  // Restart the creep: drop the class, let the browser see it gone, add it back.
+  void canvas.offsetWidth;
+  canvas.classList.add("is-on");
+}
+
+export function frostLevel(change) {
+  const hands = change && typeof change.hands === "number" ? change.hands : null;
+  if (hands === null || !Number.isFinite(hands)) return 0;
+  return Math.max(0, Math.min(1, -hands / FULL_AT));
+}
+
+export function initFrostOverlay() {
+  document.addEventListener("umbles:result", (event) => {
+    const level = frostLevel((event.detail || {}).change);
+    if (level <= 0) {
+      hide();
+      return;
+    }
+    show(level);
+  });
+  document.addEventListener("umbles:phase", (event) => {
+    if ((event.detail || {}).phase !== "result") hide();
+  });
+}
