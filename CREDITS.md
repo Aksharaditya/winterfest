@@ -15,6 +15,12 @@ Libraries, data sources, fonts and icons used, with licences. Updated as things 
 | Motion layer (`site/js/motion/`, `site/css/motion.css`) | Countdown ring, ripples, snow | Written for this project, no outside library | |
 | Fira Sans, Fira Sans Compressed and Fira Mono (Mozilla Foundation, Telefonica S.A., Carrois Apostrophe) | All text on the site | SIL Open Font Licence 1.1; licence text in `site/fonts/Fira-OFL.txt`; original files, unchanged except WOFF2 packing | https://github.com/mozilla/Fira |
 
+## Photographs
+All three are works of the US federal government, in the public domain, checked on their Wikimedia Commons pages. They are resized and cropped by the page, and faded at the bottom edge.
+- Record page, top: Iowa Army National Guard on patrol in a blizzard near Iowa City, February 2011. Master Sgt. Mike Battien, Iowa National Guard. https://commons.wikimedia.org/wiki/File:Defense.gov_photo_essay_110201-F-2039B-018.jpg
+- Record page, lower: Illinois Army National Guard on Interstate 55 near Sherman, Illinois, February 2011. Staff Sgt. Kassidy Snyder, US Army. https://commons.wikimedia.org/wiki/File:Defense.gov_photo_essay_110201-A-2050S-008.jpg
+- Method page, top: Houston's night lights, 16 February 2021. NASA Earth Observatory, from the NOAA and NASA Suomi NPP satellite. https://commons.wikimedia.org/wiki/File:Houston_bmhd_2021047_lrg_Feb_16_2021.jpg (source: https://earthobservatory.nasa.gov/images/147941/extreme-winter-weather-causes-us-blackouts)
+
 ## Sources for the frostbite clock and the car page
 - US National Weather Service, Wind Chill Chart page and chart PDF (formula, valid range, frostbite bands). https://www.weather.gov/safety/cold-wind-chill-chart and https://www.weather.gov/media/safety/windchillchart3.pdf . US Government work, public domain.
 - US National Weather Service, "During Extreme Cold" guidance. https://www.weather.gov/safety/cold-during
