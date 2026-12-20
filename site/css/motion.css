@@ -225,12 +225,18 @@
   @view-transition {
     navigation: auto;
   }
+  /* The bars hold still; only the page under them cross-fades. */
   .topbar {
     view-transition-name: topbar;
   }
-  ::view-transition-old(root),
+  .tabbar {
+    view-transition-name: tabbar;
+  }
+  ::view-transition-old(root) {
+    animation: motion-page-out 160ms ease-in both;
+  }
   ::view-transition-new(root) {
-    animation-duration: 260ms;
+    animation: motion-page-in 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 }
 
@@ -254,29 +260,54 @@
   }
 }
 
-/* ---------- Press and release (every button and pill) ----------
-   One easing curve. The press is quick and small (scale 0.97); the release
-   is a touch slower so the control settles back. Timed hit areas (the tap pad,
-   the circles stage and the numbered dots) are never scaled. */
+/* ---------- Press and release (buttons, tiles, tab bar) ----------
+   One easing curve, transform and opacity only. The press is quick and small;
+   the release is a touch slower so the control settles back. Big tiles move
+   less than buttons. Timed hit areas (the tap pad, the circles stage and the
+   numbered dots) are never scaled. */
 button,
-.tabbar a,
 .pill,
 .chip,
-[role="tab"] {
+[role="tab"],
+.st-btn,
+.topbar a,
+#u-tools a,
+.st-card,
+.crew-chip > span,
+.u-more > summary,
+.tabbar a .icon {
   transition:
-    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
-    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
-    color 180ms cubic-bezier(0.16, 1, 0.3, 1),
-    opacity 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 200ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 button:active,
-.tabbar a:active,
 .pill:active,
 .chip:active,
-[role="tab"]:active {
+[role="tab"]:active,
+.st-btn:active,
+.topbar a:active,
+.crew-chip:active > span {
   transform: scale(0.97);
+  transition-duration: 90ms;
+}
+
+#u-tools a:active,
+.st-card:active,
+.u-more > summary:active {
+  transform: scale(0.98);
+  transition-duration: 90ms;
+}
+
+/* Tab bar: the icon presses in and the tab dims, like a native tab bar. */
+.tabbar a:active {
+  opacity: 0.7;
+}
+.tabbar a:active .icon {
+  transform: scale(0.9);
   transition-duration: 90ms;
 }
 
@@ -289,20 +320,28 @@ button:active,
   transform: none;
 }
 
-/* Tab bar: stays put while the page under it crossfades. */
-@media (prefers-reduced-motion: no-preference) {
-  .tabbar {
-    view-transition-name: tabbar;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   button:active,
-  .tabbar a:active,
   .pill:active,
   .chip:active,
-  [role="tab"]:active {
+  [role="tab"]:active,
+  .st-btn:active,
+  .topbar a:active,
+  .crew-chip:active > span,
+  #u-tools a:active,
+  .st-card:active,
+  .u-more > summary:active,
+  .tabbar a:active .icon {
     transform: none;
     opacity: 0.85;
   }
+}
+
+/* Page cross-fade (only where the browser supports cross-page view
+   transitions; elsewhere the page simply changes). Opacity only. */
+@keyframes motion-page-out {
+  to { opacity: 0; }
+}
+@keyframes motion-page-in {
+  from { opacity: 0; }
 }
