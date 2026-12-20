@@ -111,3 +111,13 @@ Dated entries of what the AI tools wrote and what Akshar wrote or decided. Times
   - State links: `record.html#illinois` opens a state directly.
 - **Quote check:** a script re-fetched the quoted pages. 12 quotes match word for word (National Weather Service, National Park Service, NCOAE). The CDC, Ready.gov and NHTSA pages refuse scripts, so their quotes were read by a research agent only. `site/data/guidance.json` records which is which.
 - **Tested:** 13 Python tests and 9 JavaScript tests pass. Clicked through at 375 px: practice run, baseline run, save, a slower retest with the guidance shown, and the two-tap replace. No console errors apart from the test browser refusing to vibrate.
+
+### 19:55 Documents guarded by tests, a guided tour, and screenshots
+- **AI (Claude Code) wrote:**
+  - `tests/test_docs.py`: every figure in the README, the method page, the two drafts and the pages must be in the data files; every local link in the pages must exist; the two style rules that caused layout bugs must stay.
+  - `tools/build_findings.py`: the README's "What the record shows" section is written from the data files (a Lag Phase practice).
+  - `site/reel.html`: a timed, captioned tour of the real pages inside a phone-shaped frame, for filming (the phone-in-frame idea is from Akshar's reference notes).
+  - New sections on the method page: "What we checked and changed" and "Check it yourself", with download links to the data.
+  - Link previews and a site icon on every page; screenshots in the README; a fuller README (what each file, data file and script is).
+- **Bug found by looking at a screenshot:** on the result screen the decorative ring was 11 px wider than a phone screen, which widened the page and pushed the top bar's links off the edge. One style rule fixes it and a test now guards it.
+- **Tested:** 16 Python tests and 9 JavaScript tests pass. The tour was stepped through in a browser at 1280 px; start, result and record screens were checked at 375 px.
