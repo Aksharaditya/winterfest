@@ -80,7 +80,7 @@ function star(out, x, y, r, alpha, rgb, t) {
 
 // All the strokes for a screen of w by h px. `level` 0..1 is how frozen;
 // `scale` makes the band deeper (the start screen, where it sits behind text).
-function buildFrost(w, h, level, scale = 1, stars = true) {
+function buildFrost(w, h, level, scale = 1, stars = true, strength = 1) {
   const ice = readColour("--ice", [145, 201, 223]);
   const ink = readColour("--ink", [238, 245, 248]);
   const random = makeRandom(31);
@@ -103,14 +103,14 @@ function buildFrost(w, h, level, scale = 1, stars = true) {
       const length = reach * (0.35 + random() * 0.45);
       const angle = edge.inward + (random() - 0.5) * 0.9;
       const rgb = random() < 0.3 ? ink : ice;
-      fern(out, random, fade, x, y, angle, length, 2, 0.2 + 0.25 * level, rgb, random() * reach * 0.3);
+      fern(out, random, fade, x, y, angle, length, 2, Math.min(0.9, (0.2 + 0.25 * level) * strength), rgb, random() * reach * 0.3);
     }
   }
   // The corners freeze first and furthest.
   const corners = [[0, 0, Math.PI / 4], [w, 0, (3 * Math.PI) / 4], [0, h, -Math.PI / 4], [w, h, (-3 * Math.PI) / 4]];
   for (const [x, y, angle] of corners) {
     for (let k = -1; k <= 1; k += 1) {
-      fern(out, random, fade, x, y, angle + k * 0.45, reach * (1.1 + random() * 0.3), 3, 0.24 + 0.3 * level, ice, 0);
+      fern(out, random, fade, x, y, angle + k * 0.45, reach * (1.1 + random() * 0.3), 3, Math.min(0.95, (0.24 + 0.3 * level) * strength), strength > 1 ? ink : ice, 0);
     }
   }
   // A few loose crystals in the band.
@@ -231,8 +231,8 @@ export function initFrostOverlay() {
 // Grow frost into `layer` (a canvas) of w by h px: strokes are drawn in the
 // order they form, over `ms`, then nothing more is drawn. Returns a stop
 // function. Without `animate`, or under reduced motion, it is drawn at once.
-export function growFrost(layer, w, h, { level = 1, scale = 1, haze = 0.2, animate = true, ms = GROW_MS, stars = false } = {}) {
-  const frost = buildFrost(w, h, level, scale, stars);
+export function growFrost(layer, w, h, { level = 1, scale = 1, haze = 0.2, animate = true, ms = GROW_MS, stars = false, strength = 1 } = {}) {
+  const frost = buildFrost(w, h, level, scale, stars, strength);
   const ctx = prepare(layer, frost, w, h, haze);
   const strokes = frost.strokes;
   const total = strokes.length ? strokes[strokes.length - 1].t : 0;
@@ -275,8 +275,9 @@ export function growFrost(layer, w, h, { level = 1, scale = 1, haze = 0.2, anima
 // only the strokes that formed since the last one. Under reduced motion it is
 // drawn complete and fades in.
 
-const START_LEVEL = 0.6;
+const START_LEVEL = 0.85;
 const START_SCALE = 1.6;
+const START_STRENGTH = 1.6; // behind the text, so the lines can be clear
 
 export function initStartFrost() {
   const start = document.getElementById("u-start");
@@ -302,7 +303,7 @@ export function initStartFrost() {
     layer.hidden = false;
     layer.classList.remove("is-leaving");
     const [w, h] = screenSize();
-    stopGrowth = growFrost(layer, w, h, { level: START_LEVEL, scale: START_SCALE, haze: 0.12, animate });
+    stopGrowth = growFrost(layer, w, h, { level: START_LEVEL, scale: START_SCALE, haze: 0.14, animate, strength: START_STRENGTH });
     if (!shown) {
       layer.classList.remove("is-on", "is-still");
       if (!motionAllowed()) layer.classList.add("is-still");
