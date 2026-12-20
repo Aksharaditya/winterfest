@@ -16,6 +16,10 @@ import { initStoryMotion } from "./story-motion.js";
 
 if (recording) document.documentElement.classList.add("motion-recording");
 
+// iPhone Safari only shows :active (the press feedback) when the page listens
+// for touches. Passive, so it never delays a tap or a scroll.
+document.addEventListener("touchstart", () => {}, { passive: true });
+
 // The frost styles live in their own file; load it once, from next to this one.
 if (!document.querySelector('link[href*="frostfx.css"]')) {
   const link = document.createElement("link");
