@@ -7,7 +7,7 @@
 //
 // Called by story.js: import("./story-wall.js").then(m => m.mount(section))
 
-const CSS_URL = new URL("../css/story-wall.css", import.meta.url).href;
+const CSS_URL = new URL("../css/story-wall.css?v=2", import.meta.url).href;
 const DATA_URL = new URL("../data/people.json", import.meta.url).href;
 const STATE_URL = (slug) => new URL("../data/states/" + slug + ".json", import.meta.url).href;
 const RECORD_URL = (slug) => new URL("../record.html#" + slug, import.meta.url).href;
