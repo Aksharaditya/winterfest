@@ -81,7 +81,9 @@ select {
   letter-spacing: 0;
   line-height: 1;
 }
-.tile:hover { border-color: var(--ink-dim); }
+@media (hover: hover) {
+  .tile:hover { border-color: var(--ink-dim); }
+}
 .tile[aria-pressed="true"] { border-color: var(--ink); box-shadow: 0 0 0 2px var(--ink); z-index: 1; position: relative; }
 .tile:disabled { background: transparent; border: 1px dashed var(--rule); color: var(--ink-faint); cursor: default; }
 .tile:active { transform: none; }
@@ -99,8 +101,10 @@ select {
   transition: fill 120ms;
 }
 #state-map path.no-data { fill: transparent; stroke: var(--rule); stroke-dasharray: 3 3; cursor: default; }
-#state-map path[data-slug]:not(.no-data):hover,
 #state-map path[data-slug]:focus-visible { stroke: var(--ink); stroke-width: 1.75; }
+@media (hover: hover) {
+  #state-map path[data-slug]:not(.no-data):hover { stroke: var(--ink); stroke-width: 1.75; }
+}
 #state-map .map-outline { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; pointer-events: none; }
 @media (min-width: 720px) {
   .has-map #state-map { display: block; }
