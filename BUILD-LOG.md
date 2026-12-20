@@ -215,3 +215,9 @@ Dated entries of what the AI tools wrote and what Akshar wrote or decided. Times
 - AI wrote: a taller top bar with a larger wordmark and nav text, a slow drifting blue light behind every page, a soft breathing halo on the main button, a glow on the big numbers (all in `site/css/test.css`). Merged the Better ui chat's place-of-death cards and method icon folds, and the Animations chat's stronger start-screen frost.
 - Checked on screen at 375 px: app start, record (Texas), method, website title. No console errors, no sideways scroll. Not checked on a real phone.
 - Akshar then said "No aura": the drifting light, button halo and number glow were removed. The bigger top bar stays.
+
+## 21 Dec 2026, late merges
+- Akshar told the Animations chat the frost ferns were bad and picked "soft frosted edge"; he told the Better ui chat the photos looked like blocks and pointed at his Red Ledger story page as the reference.
+- AI wrote (side chats): soft frost haze at the edges in place of the ferns; press feedback on buttons, tiles and tabs; a cross-fade between pages; photo bands that run edge to edge and fade into the page, with no glass on photos; calmer crew rows and result-screen spacing.
+- AI wrote: `docs/LAUNCH-VIDEO-BRIEF.md`, a fact sheet for the video with every number traced to the site, and six screenshots in `docs/video/`.
+- Checked on screen at 375 px: app start, car page photo band, website title. Not checked: the cross-fade in a visible browser, press feedback on a touch screen, anything on a real phone.
