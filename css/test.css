@@ -1010,8 +1010,40 @@ body {
   .topnav a { font-size: 0.9375rem; }
   .topbar:has(.nav-app) .mark { font-size: 1.625rem; }
 }
+/* Main button: a plain soft drop shadow (Better ui, unslop pass). */
+main button:not(.quiet):not(.tile):not([role="checkbox"]):not(.crew-link):not(.car-tick):not([aria-pressed]) {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 6px 18px rgb(3 12 18 / 0.35);
+}
 /* Result screen, checked with a baseline and a -30% run: the verdict, the
    actions and the guidance read as three groups, not one stack. */
 body.is-app #u-actions { margin-top: 0.5rem; }
 body.is-app #u-advice { margin-top: 1rem; }
 body.is-app #u-headline-note { margin-top: -0.25rem; }
+
+/* ---------- Press and hover (micro-interaction pass) ----------
+   Instant press feedback on everything you can tap: a 0.96 scale in 120ms,
+   transform only. Hover is a colour or edge step, mouse only. */
+body.is-app button,
+body.is-app #u-tools a,
+.tabbar a,
+.topnav a.nav-app,
+.m-fold > summary,
+.u-more > summary,
+.f-limits > summary {
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), background-color 160ms ease, border-color 160ms ease, color 160ms ease, opacity 160ms ease;
+}
+body.is-app button:active,
+body.is-app #u-tools a:active,
+.tabbar a:active,
+.topnav a.nav-app:active { transform: scale(0.96); }
+.m-fold > summary:active,
+.u-more > summary:active,
+.f-limits > summary:active { opacity: 0.7; }
+@media (hover: hover) {
+  .tabbar a:hover { color: var(--ink); }
+  .topnav a.nav-app:hover { background: var(--ink); }
+  .m-fold > summary:hover h2 { color: var(--ice); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.is-app button:active, body.is-app #u-tools a:active, .tabbar a:active, .topnav a.nav-app:active { transform: none; }
+}
