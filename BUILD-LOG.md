@@ -28,7 +28,7 @@ Dated entries of what the AI tools wrote and what Akshar wrote or decided. Times
 - **Tested:** in a browser at phone width (375 px). Texas loads 346 deaths and 206 fatal events; the place filter and "Show more" work; no console errors; no sideways scroll.
 - **Not final:** the look is plain on purpose. The shape of the idea is still Akshar's call.
 
-### 18:45 Texas comparison and official guidance
+### 18:35 Texas comparison and official guidance
 - **AI (Claude Code) wrote:** the Texas 2021 comparison (`data/official/texas_dshs_2021.json`, copied from the state report and checked to add up to 246; `site/data/gap_texas_2021.json`, built by script) and `site/data/guidance.json`, plus the code in `site/js/app.js` that shows official guidance for the most common place of death.
 - **Guidance quotes:** gathered by a research agent from US government pages. The seven National Weather Service quotes were re-checked by script against the live page. The Ready.gov, CDC, NHTSA and NPS quotes were read by the agent only; Ready.gov blocked the re-check.
 - **Tested:** at phone width. Guidance changes with the state and the place filter and hides for "Unknown". No console errors.
