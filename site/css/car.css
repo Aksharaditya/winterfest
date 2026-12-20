@@ -15,7 +15,7 @@
 }
 
 /* Nothing smaller than 16 px on this page. */
-.car .eyebrow { font-size: 1rem; letter-spacing: 0.01em; }
+.car .eyebrow { font-size: 1rem; letter-spacing: -0.05em; }
 .car .fine,
 .car .fine a { font-size: 1rem; color: var(--ink-dim); }
 
@@ -27,7 +27,7 @@
   font-size: 1.125rem;
   line-height: 1.45;
   padding: 0.875rem 1rem;
-  background: var(--bg-raised);
+  background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-edge);
   border: 1px solid var(--rule);
   border-left: 3px solid var(--ice);
   border-radius: 0.75rem;
@@ -117,7 +117,7 @@
   text-align: center;
   padding: 1.25rem 1rem 1.5rem;
   border-radius: 1.5rem;
-  background: var(--bg-raised);
+  background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-edge);
   border: 3px solid var(--rule);
 }
 
@@ -129,7 +129,7 @@
   border: 2px solid currentColor;
   font-size: 1rem;
   font-weight: 650;
-  letter-spacing: 0.01em;
+  letter-spacing: -0.05em;
   text-transform: none;
 }
 
@@ -170,7 +170,7 @@
 /* The quotes to act on each time the engine starts. */
 .reminder {
   padding: 0.875rem 1rem;
-  background: var(--bg-raised);
+  background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-edge);
   border: 1px solid var(--rule);
   border-left: 3px solid var(--engine-on);
   border-radius: 0.75rem;

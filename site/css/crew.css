@@ -48,7 +48,7 @@
   color: var(--ink-dim);
   font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.01em;
+  letter-spacing: -0.05em;
   text-transform: none;
 }
 
@@ -113,7 +113,7 @@
   padding: 1rem;
   border: 1px solid var(--rule);
   border-radius: 1rem;
-  background: var(--bg-raised);
+  background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-edge);
 }
 #u-crew .crew-add-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.5rem; }
 #u-crew .crew-add input {
@@ -139,7 +139,7 @@
   padding: 1rem 1.125rem;
   border: 1px solid var(--rule);
   border-radius: 1rem;
-  background: var(--bg-raised);
+  background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-edge);
 }
 .crew-page .crew-cta {
   display: inline-flex;

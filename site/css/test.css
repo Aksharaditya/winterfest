@@ -103,7 +103,7 @@ a { color: var(--ice); text-underline-offset: 0.2em; text-decoration-thickness: 
   text-decoration: none;
   font-size: 0.75rem;
   font-weight: 650;
-  letter-spacing: 0.01em;
+  letter-spacing: -0.05em;
   text-transform: none;
   white-space: nowrap;
 }
@@ -159,7 +159,7 @@ main > section {
 h2 {
   font-size: 1.375rem;
   line-height: 1.2;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.05em;
   font-weight: 650;
 }
 
@@ -167,7 +167,7 @@ h2 {
   color: var(--ice);
   font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.01em;
+  letter-spacing: -0.05em;
   text-transform: none;
 }
 
@@ -176,7 +176,7 @@ h2 {
   font-variant-numeric: tabular-nums;
   font-weight: 400;
   line-height: 0.9;
-  letter-spacing: 0;
+  letter-spacing: -0.05em;
   font-size: clamp(5.5rem, 1rem + 30vw, 11rem);
 }
 
@@ -218,7 +218,7 @@ button.quiet:hover { border-color: var(--ink-faint); }
   font-family: var(--display);
   font-size: clamp(3.5rem, 1.2rem + 12vw, 5.5rem);
   line-height: 0.92;
-  letter-spacing: 0;
+  letter-spacing: -0.05em;
   font-weight: 400;
   text-transform: none;
 }
@@ -261,7 +261,7 @@ button.quiet:hover { border-color: var(--ink-faint); }
     padding: 1rem;
     border: 1px solid var(--rule);
     border-radius: 1rem;
-    background: var(--bg-raised);
+    background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-edge);
   }
   #u-desktop-note img { background: #fff; border-radius: 0.5rem; padding: 4px; flex: none; }
 }
@@ -368,7 +368,7 @@ main:has(#u-countdown:not([hidden]), #u-tap:not([hidden]), #u-point:not([hidden]
 #u-advice blockquote {
   margin: 0;
   padding: 0.75rem 1rem;
-  background: var(--bg-raised);
+  background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-edge);
   border: 1px solid var(--rule);
   border-radius: 0.75rem;
 }
@@ -377,7 +377,7 @@ main:has(#u-countdown:not([hidden]), #u-tap:not([hidden]), #u-point:not([hidden]
 #u-record-line {
   padding: 1rem;
   border-radius: 1rem;
-  background: var(--bg-raised);
+  background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-edge);
   border: 1px solid var(--rule);
   font-size: 0.9375rem;
 }
@@ -594,7 +594,7 @@ body:has(#u-countdown:not([hidden]), #u-tap:not([hidden]), #u-point:not([hidden]
 }
 
 /* ---------- Type: a serif for claims and numbers, Inter for everything else ---------- */
-h1, .big { letter-spacing: -0.02em; line-height: 0.98; }
+h1, .big { letter-spacing: -0.05em; line-height: 0.98; }
 .big, #u-tap-time, #u-chill-time, #u-sway-time, #u-countdown-number { font-variant-numeric: tabular-nums lining-nums; }
 .eyebrow { color: var(--orchid); font-weight: 600; }
 
@@ -611,3 +611,89 @@ body {
 strong, b, h2, h3, button, .tabbar a { font-weight: 400; }
 /* The dial belongs to the timed parts. It is not a backdrop for the start screen. */
 #u-ring[data-phase="start"], #u-ring[data-phase=""], #u-ring:not([data-phase]) { display: none !important; }
+
+/* ---------- Liquid glass, and the palette blended into everything ---------- */
+:root {
+  --glass-bg: linear-gradient(135deg, rgb(220 227 236 / 0.13) 0%, rgb(125 140 192 / 0.10) 45%, rgb(176 124 192 / 0.10) 100%);
+  --glass-blur: blur(22px) saturate(170%);
+  --glass-edge: inset 0 1px 0 rgb(255 255 255 / 0.22), inset 0 -1px 0 rgb(255 255 255 / 0.04), 0 10px 30px rgb(4 6 22 / 0.35);
+  --glass-line: rgb(220 227 236 / 0.16);
+  --blend: linear-gradient(120deg, #dce3ec 0%, #aab6e8 38%, #b07cc0 100%);
+}
+/* -5% tracking on all text set in the serif. The mono keeps a lighter touch. */
+body { letter-spacing: -0.05em; }
+h1, h2, h3, .lead, .big, button, p, li, a, summary, label, input, select { letter-spacing: -0.05em; }
+[style*="mono"], .steps span, .u-row-change, code { letter-spacing: -0.02em; }
+
+/* Colour lives in the ground, so the glass has something to bend. */
+body {
+  background:
+    radial-gradient(60% 45% at 8% 4%, rgb(170 182 232 / 0.42) 0%, transparent 70%),
+    radial-gradient(55% 40% at 96% 12%, rgb(176 124 192 / 0.34) 0%, transparent 70%),
+    radial-gradient(70% 50% at 70% 78%, rgb(125 140 192 / 0.30) 0%, transparent 72%),
+    radial-gradient(50% 40% at 10% 92%, rgb(159 179 198 / 0.20) 0%, transparent 70%),
+    #0b0e24;
+  background-attachment: fixed;
+}
+
+/* Bars: clear glass over whatever scrolls beneath. */
+.topbar, .tabbar {
+  background: linear-gradient(180deg, rgb(11 14 36 / 0.42), rgb(11 14 36 / 0.28));
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  backdrop-filter: blur(26px) saturate(180%);
+  border-color: var(--glass-line);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.10);
+}
+.tabbar a[aria-current="page"] {
+  color: var(--ink);
+  background: var(--glass-bg);
+  box-shadow: var(--glass-edge);
+}
+
+/* The main button: the three palette colours in one piece of glass. */
+main button:not(.quiet):not(.tile):not([role="checkbox"]):not(.crew-link) {
+  color: #0b0e24;
+  background: var(--blend);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55), inset 0 -10px 22px rgb(125 140 192 / 0.35), 0 12px 34px rgb(125 140 192 / 0.35);
+}
+/* Quiet buttons, pills, folds, inputs, quotes: frosted panes with a lit top edge. */
+button.quiet, #u-tools a, .u-more, select, input[type="number"], input[type="text"], blockquote, #u-desktop-note, .tabbar a:active {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-line);
+  box-shadow: var(--glass-edge);
+}
+.u-more { border-radius: 1.25rem; padding: 0 1.125rem; }
+#u-tools { border-top: 0; padding-top: 0; }
+#u-tap-pad, #u-stage, #u-order-stage, [id$="-stage"] {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border-color: var(--glass-line);
+  box-shadow: var(--glass-edge);
+}
+/* Headlines take the blend as their ink. */
+h1 {
+  background: var(--blend);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-bottom: 0.08em;
+}
+.eyebrow { color: var(--ice); }
+/* Browsers without backdrop blur get a solid pane, still readable. */
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .topbar, .tabbar { background: rgb(11 14 36 / 0.94); }
+  button.quiet, #u-tools a, .u-more, select, blockquote { background: #161a3a; }
+}
+
+/* The crew picker's text links stay plain text. */
+#u-crew button.quiet, #u-crew button[class*="link"] { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+
+/* The website's top bar on a phone: one line, the app button always visible. */
+.topnav a { white-space: nowrap; }
+@media (max-width: 480px) {
+  body.is-site .topnav a[href="method.html"] { display: none; }
+  body.is-site .topnav { gap: 0.75rem; }
+}
