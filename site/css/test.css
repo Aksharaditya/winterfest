@@ -1000,3 +1000,51 @@ body {
   .topbar:has(.nav-app) .mark { font-size: 1.375rem; gap: 0; }
   .topbar:has(.nav-app) .logo-rest { display: none; }
 }
+
+/* ---------- A slightly bigger top bar ---------- */
+:root { --bar: 3.75rem; }
+.topbar .mark, body.is-app .mark { font-size: 1.625rem; }
+.topnav a { font-size: 1rem; }
+.topnav a.nav-app { padding: 0.5rem 1rem; font-size: 1rem; }
+@media (max-width: 420px) {
+  .topnav a { font-size: 0.9375rem; }
+  .topbar:has(.nav-app) .mark { font-size: 1.625rem; }
+}
+
+/* ---------- Aura ---------- */
+/* Two soft lights in the palette's blues, drifting slowly behind everything.
+   One colour family, no sparkle. Transform and opacity only. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(38% 30% at 28% 26%, rgb(22 131 176 / 0.55) 0%, transparent 70%),
+    radial-gradient(34% 28% at 74% 64%, rgb(145 201 223 / 0.30) 0%, transparent 72%);
+  filter: blur(40px);
+  animation: aura-drift 26s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+@keyframes aura-drift {
+  0%   { transform: translate3d(-4%, -3%, 0) scale(1);    opacity: 0.75; }
+  50%  { transform: translate3d(5%, 4%, 0) scale(1.12);   opacity: 1; }
+  100% { transform: translate3d(-2%, 7%, 0) scale(1.04);  opacity: 0.8; }
+}
+/* The main button and the big numbers carry a soft halo that breathes. */
+main button:not(.quiet):not(.tile):not([role="checkbox"]):not(.crew-link):not(.car-tick):not([aria-pressed]) {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 0 0 0 rgb(145 201 223 / 0), 0 10px 40px rgb(145 201 223 / 0.35);
+  animation: aura-breathe 4.8s ease-in-out infinite;
+}
+@keyframes aura-breathe {
+  0%, 100% { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 8px 28px rgb(145 201 223 / 0.22); }
+  50%      { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 12px 52px rgb(145 201 223 / 0.5); }
+}
+.big, #u-headline { text-shadow: 0 0 42px rgb(145 201 223 / 0.35); }
+#u-result[data-band="slower"] #u-headline, #u-result[data-band="much-slower"] #u-headline { text-shadow: 0 0 46px rgb(232 137 79 / 0.45); }
+.tabbar a[aria-current="page"] { box-shadow: var(--glass-edge), 0 0 24px rgb(145 201 223 / 0.25); }
+@media (prefers-reduced-motion: reduce) {
+  body::before { animation: none; }
+  main button { animation: none !important; }
+}

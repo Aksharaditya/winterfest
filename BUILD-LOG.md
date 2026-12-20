@@ -209,3 +209,8 @@ Dated entries of what the AI tools wrote and what Akshar wrote or decided. Times
 - **AI (Claude Code) did:** removed the gradient headline and button and the coloured background patches; put the wordmark on every page (on a narrow website header it shortens to "U."); redrew the favicon and the home-screen icons with `tools/make_icons.py`.
 - **AI (the Animations chat) did:** a thin ring of ice in place of the tick-mark dial, and quiet frost at the edges of the website title.
 - **Tested:** the wordmark at 375 px on the app and the website and at 1280 px; the 192 px icon looked at directly. 25 Python tests pass.
+
+## 21 Dec 2026, bigger top bar and aura
+- Akshar asked: "Tiny bit bigger top fonts more animations more aura style". He decided the direction.
+- AI wrote: a taller top bar with a larger wordmark and nav text, a slow drifting blue light behind every page, a soft breathing halo on the main button, a glow on the big numbers (all in `site/css/test.css`). Merged the Better ui chat's place-of-death cards and method icon folds, and the Animations chat's stronger start-screen frost.
+- Checked on screen at 375 px: app start, record (Texas), method, website title. No console errors, no sideways scroll. Not checked on a real phone.
