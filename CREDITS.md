@@ -10,6 +10,7 @@ Libraries, data sources, fonts and icons used, with licences. Updated as things 
 | Cook County Medical Examiner Case Archive (counts only, fetched 20 Dec 2026) | Cold-related deaths in Cook County, Illinois, held against NOAA's record | Public Domain (as stated on the dataset) | https://datacatalog.cookcountyil.gov/d/cjeq-bs86 |
 | Open-Meteo weather API | Optional: the current temperature where the visitor is, shown beside their test result | Data under CC BY 4.0; free for non-commercial use | https://open-meteo.com/ |
 | `qrcode` Python library (build time only) | Made the QR code image that opens the site on a phone | BSD | https://github.com/lincolnloop/python-qrcode |
+| us-atlas 3.0.1, `states-albers-10m.json` (build time only) | The state outlines in the map on the record page | ISC, copyright Michael Bostock; made from US Census Bureau cartographic boundary files, public domain | https://github.com/topojson/us-atlas |
 | Pillow Python library (build time only) | Drew the PNG home-screen icons | MIT-CMU | https://github.com/python-pillow/Pillow |
 | Motion layer (`site/js/motion/`, `site/css/motion.css`) | Countdown ring, ripples, snow | Written for this project, no outside library | |
 | Fira Sans, Fira Sans Compressed and Fira Mono (Mozilla Foundation, Telefonica S.A., Carrois Apostrophe) | All text on the site | SIL Open Font Licence 1.1; licence text in `site/fonts/Fira-OFL.txt`; original files, unchanged except WOFF2 packing | https://github.com/mozilla/Fira |

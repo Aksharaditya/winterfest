@@ -121,6 +121,12 @@ class DocsTest(unittest.TestCase):
                     continue
                 self.assertTrue((SITE / local).exists(), f"{page.name} links to {target}, which does not exist")
 
+    def test_the_map_has_a_shape_for_every_state_in_the_record(self):
+        svg = (SITE / "img" / "us-states.svg").read_text(encoding="utf-8")
+        shapes = set(re.findall(r'data-slug="([^"]+)"', svg))
+        for row in load("states.json")["states"]:
+            self.assertIn(row["slug"], shapes, f"no map shape for {row['state']}")
+
     def test_readme_images_and_files_exist(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         for target in re.findall(r"!\[[^\]]*\]\(([^)]+)\)", readme):

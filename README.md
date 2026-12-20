@@ -73,7 +73,7 @@ The tests cover the scoring, the data counting, and the documents: every figure 
 | `site/index.html`, `site/js/umbles.js` | The test: practice run, baseline, retest, cold-hand challenge. Timing comes from the touch events themselves. |
 | `site/js/umbles-score.js` | Scoring as pure functions: tap rate, Fitts's law throughput, sway, comparison with the baseline. |
 | `site/js/umbles-extras.js` | Run history, the optional local temperature, keep-awake, the end-of-timer flash, beep and buzz, offline registration. |
-| `site/record.html`, `site/js/app.js` | The record: state picker, counts, place of death, guidance, comparisons, accounts. `record.html#texas` opens a state directly. |
+| `site/record.html`, `site/js/app.js` | The record: a map of the states shaded by recorded deaths (squares on a phone), counts, place of death, guidance, comparisons, accounts. `record.html#texas` opens a state directly. |
 | `site/method.html` | Method, sources, checks and limits. |
 | `site/reel.html` | A timed tour of the pages for recording. |
 | `site/sw.js` | Service worker. Network first, with a saved copy for no signal or a weak one. |
@@ -98,6 +98,7 @@ The tests cover the scoring, the data counting, and the documents: every figure 
 | `tools/build_extras.py` | Builds the Cook County comparison (whole calendar years only) and the word counts. |
 | `tools/build_findings.py` | Rewrites "What the record shows" above from the data. `--check` fails if it is stale. |
 | `tools/make_qr.py` | Makes the QR code that laptop visitors scan to open the test on a phone. |
+| `tools/build_map_svg.py` | Turns the us-atlas states file into `site/img/us-states.svg`, the map on the record page. |
 | `tools/make_icons.py` | Draws the PNG icons a phone uses when the test is added to its home screen. |
 | `deploy.sh` | Publishes `site/` to GitHub Pages. |
 
