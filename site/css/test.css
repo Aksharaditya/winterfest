@@ -1193,3 +1193,62 @@ body.is-app .u-row-change {
   font-variant-numeric: tabular-nums;
 }
 body.is-app .u-row-change[data-worse="true"] { color: var(--signal); }
+
+/* ==========================================================================
+   Red Ledger editorial type (Akshar, 21 Dec 2026: "copy the fonts from
+   editorial site"). Inter for headlines and text. Headlines in capitals at
+   500 with -0.035em, and one word per headline in Instrument Serif italic
+   (<em>). Geist Mono stays for small labels and credits; the wordmark keeps
+   Geist Serif. Inter and Instrument Serif: SIL OFL 1.1, licences in fonts/.
+   ========================================================================== */
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/Inter-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("../fonts/InstrumentSerif-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+:root {
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif-accent: "Instrument Serif", Georgia, serif;
+}
+body { font-family: var(--font); }
+body, h1, h2, h3, .lead, .big, button, p, li, a, summary, label, input, select { letter-spacing: -0.011em; }
+.topbar .mark, body.is-app .mark { font-family: "Geist Serif", Georgia, serif; letter-spacing: -0.05em; }
+
+/* Headlines: capitals, 500, tight. Website story page keeps its own sizes. */
+body.is-app h1,
+body.is-app #u-start h1,
+body.is-app main.page h1,
+.is-doc main.page h1 {
+  font-family: var(--display);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+}
+body.is-app .u-hero h1,
+body.is-app main.page h1 { font-size: clamp(2.625rem, 0.9rem + 8vw, 4.75rem); }
+.is-doc main.page h1 { font-size: clamp(2.625rem, 1rem + 7vw, 5.125rem); }
+h1 em {
+  font-family: var(--serif-accent);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.08em;
+  text-transform: none;
+  letter-spacing: -0.01em;
+}
+
+h2, h3, body.is-app h2 { font-weight: 500; letter-spacing: -0.02em; }
+.big, body.is-app .big { font-weight: 500; letter-spacing: -0.04em; }
+body.is-app .u-part-time { font-weight: 500; letter-spacing: -0.03em; }
+body.is-app #u-verdict { letter-spacing: -0.015em; }
+body.is-app .u-row-change { font-weight: 500; letter-spacing: -0.03em; }

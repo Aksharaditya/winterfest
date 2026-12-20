@@ -3,10 +3,11 @@
 Every decision here is Akshar's. Read this before changing how anything looks, and add to it when he approves or rejects something. Do not bring back anything under "Rejected".
 
 ## Type
-- One family: **Geist Serif**, weight 400 only, no italic, no fake bold (`font-synthesis: none`).
+- 21 Dec 2026, about 02:00 IST: Akshar switched to the fonts of his Red Ledger editorial site ("copy the fonts from editorial site", then "Yes, switch fonts").
+- **Inter** (variable) for headlines and text. Headlines in capitals, weight 500, letter spacing -0.035em.
+- One word or phrase per headline in **Instrument Serif italic** (an `<em>` in the h1), lower case.
 - **Geist Mono** for small labels, units and photo credits only.
-- Letter spacing **-0.05em** on Geist Serif.
-- Hierarchy comes from size and colour, never from weight.
+- The wordmark keeps **Geist Serif**.
 
 ## Colour (palette 2)
 | Token | Hex | Use |
@@ -45,7 +46,7 @@ Every decision here is Akshar's. Read this before changing how anything looks, a
 - Wordmark "Umbles." with a frosted U and a copper full stop (his option 5).
 
 ## Rejected (do not bring back)
-- Fira fonts; Instrument Serif with Inter; any default sans (Inter, Roboto, Arial).
+- Fira fonts; Roboto, Arial or any other default sans. (Inter with Instrument Serif was rejected earlier, then approved on 21 Dec, see Type.)
 - Palette 1 and anything purple, indigo or orchid.
 - The aura, glowing blobs, the breathing button halo, glow on big numbers, the tab glow.
 - "Too much glimmer mixing colours"; gradient headlines.
