@@ -1,0 +1,264 @@
+/*
+  crew.css: Crew check. Two parts, both namespaced so nothing else moves:
+   1. the "Who is testing?" picker inside #u-crew on the test page, and
+   2. the crew board (crew.html, main.crew-page).
+  Loaded after test.css (palette, buttons) and, on crew.html, pages.css.
+  Colour follows test.css: ice is the interface, the one warm colour means a
+  result that got worse. Every band is also written in words.
+*/
+
+/* ---------- 1. The picker on the test page ---------- */
+
+#u-crew {
+  position: relative;
+  display: grid;
+  gap: 0.625rem;
+  min-width: 0;
+  scroll-margin-top: calc(var(--bar) + env(safe-area-inset-top, 0px) + 1rem);
+}
+#u-crew:empty { display: none; }
+
+/* A link-looking button: quiet, but a full 44 px to tap. */
+#u-crew .crew-link {
+  display: inline-flex;
+  align-items: center;
+  width: auto;
+  min-height: 2.75rem;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  color: var(--ink-dim);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: var(--ink-faint);
+  text-underline-offset: 0.25em;
+  justify-self: start;
+}
+#u-crew .crew-link:hover { color: var(--ink); }
+#u-crew .crew-link:active { transform: none; }
+#u-crew .crew-remove[data-armed] { color: var(--signal); text-decoration-color: currentColor; }
+
+#u-crew .crew-legend {
+  display: block;
+  padding: 0;
+  margin: 0 0 0.5rem;
+  color: var(--ink-dim);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+#u-crew .crew-who { border: 0; margin: 0; padding: 0; min-width: 0; }
+
+#u-crew .crew-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+/* Each person is a real radio button, drawn as a chip. */
+#u-crew .crew-chip {
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+#u-crew .crew-chip input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+#u-crew .crew-chip span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  max-width: 100%;
+  padding: 0 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 550;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: background-color 120ms, border-color 120ms, color 120ms;
+}
+#u-crew .crew-chip:hover span { border-color: var(--ink-faint); }
+#u-crew .crew-chip input:checked + span { background: var(--ice); border-color: var(--ice); color: #04121f; }
+#u-crew .crew-chip input:focus-visible + span { outline: 2px solid var(--ice); outline-offset: 3px; }
+
+#u-crew .crew-status { color: var(--ink-dim); font-size: 0.875rem; }
+/* Empty live regions stay in place for screen readers but take no space. */
+#u-crew .crew-status:empty,
+#u-crew .crew-error:empty {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+#u-crew .crew-tools { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.25rem; }
+
+#u-crew .crew-add {
+  position: relative;
+  display: grid;
+  gap: 0.5rem;
+  padding: 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 1rem;
+  background: var(--bg-raised);
+}
+#u-crew .crew-add-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.5rem; }
+#u-crew .crew-add input {
+  width: 100%;
+  min-width: 0;
+  min-height: 3rem;
+  padding: 0 1.125rem;
+  font: inherit;
+  font-size: 1rem; /* 16 px: phones do not zoom in on focus */
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+}
+#u-crew .crew-add input:focus-visible { outline: 2px solid var(--ice); outline-offset: 2px; border-color: transparent; }
+#u-crew .crew-add input[aria-invalid="true"] { border-color: var(--signal); }
+#u-crew .crew-add-go { width: auto; min-height: 3rem; padding: 0 1.375rem; }
+#u-crew .crew-error { color: var(--signal); font-size: 0.875rem; }
+
+/* ---------- 2. The crew board ---------- */
+
+.crew-page .crew-empty {
+  padding: 1rem 1.125rem;
+  border: 1px solid var(--rule);
+  border-radius: 1rem;
+  background: var(--bg-raised);
+}
+.crew-page .crew-cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-top: 0.5rem;
+  font-weight: 600;
+}
+
+.crew-page .crew-summary { font-weight: 550; margin-top: 2rem; }
+.crew-page .crew-summary:empty {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.crew-page .crew-list {
+  list-style: none;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+
+/* Phone: name and band on one line, details under, the button last. */
+.crew-list .crew-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.375rem 1rem;
+  margin: 0;
+  padding: 1rem 0 1rem 0.875rem;
+  border-bottom: 1px solid var(--rule);
+  border-left: 3px solid var(--rule);
+}
+.crew-list .crew-row[data-band="slower"],
+.crew-list .crew-row[data-band="much-slower"] { border-left-color: var(--signal); }
+.crew-list .crew-row[data-band="near"] { border-left-color: var(--ice); }
+
+.crew-list .crew-name {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 1.125rem;
+  font-weight: 650;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.crew-list .crew-band {
+  margin: 0;
+  justify-self: end;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--ink-faint);
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--ink-dim);
+}
+.crew-list .crew-band[data-band="no-run"],
+.crew-list .crew-band[data-band="no-baseline"] { border-style: dashed; }
+.crew-list .crew-band[data-band="near"] { color: var(--ice); border-color: rgb(169 216 255 / 0.5); }
+.crew-list .crew-band[data-band="slower"] { color: var(--signal); border-color: var(--signal); }
+.crew-list .crew-band[data-band="much-slower"] { color: #1a0500; background: var(--signal); border-color: var(--signal); }
+
+.crew-list .crew-run,
+.crew-list .crew-base { grid-column: 1 / -1; margin: 0; }
+.crew-list .crew-run { color: var(--ink-dim); font-size: 0.9375rem; }
+.crew-list .crew-base { color: var(--ink-faint); font-size: 0.8125rem; }
+
+.crew-list .crew-change {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--ink);
+}
+.crew-list .crew-row[data-band="slower"] .crew-change,
+.crew-list .crew-row[data-band="much-slower"] .crew-change { color: var(--signal); }
+
+.crew-list .crew-when { display: block; color: var(--ink-faint); font-size: 0.8125rem; }
+
+.crew-list .crew-stale {
+  display: inline-block;
+  padding: 0 0.5rem;
+  border: 1px dashed var(--ink-dim);
+  border-radius: 999px;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.crew-list .crew-test {
+  grid-column: 1 / -1;
+  justify-self: start;
+  width: auto;
+  min-height: 2.75rem;
+  margin-top: 0.25rem;
+  padding: 0 1.25rem;
+  font-size: 0.9375rem;
+}
+
+.crew-page .crew-error {
+  color: #1a0500;
+  background: var(--signal);
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+}
+
+/* Laptop: one line per person, the button on the right. */
+@media (min-width: 640px) {
+  .crew-list .crew-row {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    padding-left: 1rem;
+  }
+  .crew-list .crew-name { grid-column: 1; grid-row: 1; }
+  .crew-list .crew-band { grid-column: 2; grid-row: 1; }
+  .crew-list .crew-run { grid-column: 1 / 3; grid-row: 2; }
+  .crew-list .crew-base { grid-column: 1 / 3; grid-row: 3; }
+  .crew-list .crew-test { grid-column: 3; grid-row: 1 / span 3; align-self: center; margin-top: 0; }
+}
