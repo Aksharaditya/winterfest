@@ -32,6 +32,7 @@ const SNOW_PHASES = new Set(["start", "result", "chill"]);
 const RADIUS = 86;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 const RIPPLE_SIZE = 64;
+const RESULT_ROWS_AFTER = 520; // ms: the rows wait for most of the headline count
 const RIPPLE_POOL = 6;
 const EASE_OUT = "cubic-bezier(0.16, 1, 0.3, 1)";
 
@@ -387,13 +388,17 @@ export function initUmblesMotion() {
       if (child.id === "u-rows") items.push(...child.children);
       else items.push(child);
     }
-    riseIn(items, { step: 55, start: next === "result" ? 250 : 0 });
+    // Result: the headline number counts first, then the rows follow one by
+    // one. Every row's text is already final in the page; only its fade moves.
+    const start = next === "result" ? RESULT_ROWS_AFTER : 0;
+    const step = next === "result" ? 80 : 55;
+    riseIn(items, { step, start });
     // The "vs baseline" figures in the result rows scramble in as their row
     // arrives, like an instrument read-out settling.
     if (next === "result") {
       items.forEach((item, index) => {
         const change = item.querySelector && item.querySelector(".u-row-change");
-        if (change) scrambleIn(change, { delay: 250 + Math.min(index, 6) * 55 + 120 });
+        if (change) scrambleIn(change, { delay: start + Math.min(index, 6) * step + 120 });
       });
     }
   }
