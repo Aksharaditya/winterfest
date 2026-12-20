@@ -73,17 +73,27 @@ function growBars(rows) {
   }
 }
 
-// A photo settles into its frame as it scrolls into view: it fades in from a
-// 4% zoom. Once only, no parallax. The frame (.photo) clips the zoom.
+// A photo arrives slowly as it scrolls into view: the frame rises a little and
+// fades in, and the picture settles from a 4% zoom inside it. It waits until
+// the image has loaded, so nothing pops in half-drawn. Once only, no parallax.
+// The frame (.photo) clips the zoom.
 function revealPhoto(photo) {
   const img = photo.querySelector("img");
   if (!img) return;
   whenSeen(photo, () => {
-    play(img, [
-      { opacity: 0, transform: "scale(1.04)" },
-      { opacity: 1, transform: "none" },
-    ], { duration: 700 });
-  }, 0.25);
+    const go = () => {
+      play(photo, [
+        { opacity: 0, transform: "translateY(20px)" },
+        { opacity: 1, transform: "none" },
+      ], { duration: 900 });
+      play(img, [{ transform: "scale(1.04)" }, { transform: "none" }], { duration: 1100 });
+    };
+    if (img.complete && img.naturalWidth) go();
+    else {
+      img.addEventListener("load", go, { once: true });
+      img.addEventListener("error", () => {}, { once: true }); // a broken image just stays as it is
+    }
+  }, 0.2);
 }
 
 export function initRecordMotion() {
