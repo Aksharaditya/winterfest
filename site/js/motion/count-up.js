@@ -81,8 +81,11 @@ export function initCountUp(el, options = {}) {
     return text.trim();
   }
 
+  let safety = 0;
+
   function settle(value) {
     window.cancelAnimationFrame(raf);
+    window.clearTimeout(safety);
     raf = 0;
     if (ticker) ticker.remove();
     ticker = null;
@@ -116,6 +119,10 @@ export function initCountUp(el, options = {}) {
       else settle(to);
     };
     raf = window.requestAnimationFrame(step);
+    // If the browser hands out few or no frames (a page loading in the
+    // background, a power-saving mode), still land on the real number on time.
+    window.clearTimeout(safety);
+    safety = window.setTimeout(() => settle(to), duration + 150);
   }
 
   function onChange() {

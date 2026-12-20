@@ -119,7 +119,48 @@ export function initUmblesMotion() {
       bottom = Math.max(bottom, box.bottom);
     }
     if (left === Infinity) return el.getBoundingClientRect();
-    return { left, top, width: right - left, height: bottom - top };
+    // Undo a running zoom on the digits (the countdown's), keeping the centre.
+    let scale = 1;
+    const transform = getComputedStyle(el).transform;
+    if (transform && transform !== "none" && typeof DOMMatrixReadOnly === "function") {
+      const m = new DOMMatrixReadOnly(transform);
+      scale = Math.hypot(m.a, m.b) || 1;
+    }
+    const width = (right - left) / scale;
+    const height = (bottom - top) / scale;
+    const cx = (left + right) / 2;
+    const cy = (top + bottom) / 2;
+    return { left: cx - width / 2, top: cy - height / 2, width, height };
+  }
+
+  // Ring size for a big number: at least `preferred`, big enough that the arc
+  // clears the digits, and small enough that the outer ticks clear the nearest
+  // text above and below on the same screen. Text clearance wins if both
+  // can't hold.
+  function fitAround(el, preferred) {
+    const box = textBox(el);
+    if (!box || !box.width) return null;
+    const arcInner = (RADIUS - 3) / 100; // arc's inner edge, as a share of half the ring
+    const outer = 0.97; // tick tips, as a share of half the ring
+    const needed = Math.ceil((2 * (Math.hypot(box.width, box.height) / 2 + 8)) / arcInner);
+    const cy = box.top + box.height / 2;
+    let room = Infinity;
+    const screen = el.closest("section") || el.parentElement;
+    for (const other of screen ? screen.children : []) {
+      if (other === el || other.hidden) continue;
+      const r = other.getBoundingClientRect();
+      if (!r.height) continue;
+      if (r.bottom <= box.top) room = Math.min(room, cy - r.bottom);
+      else if (r.top >= box.top + box.height) room = Math.min(room, r.top - cy);
+    }
+    const widest = document.documentElement.clientWidth - 16;
+    const most = Math.min(widest, room === Infinity ? Infinity : Math.floor((2 * (room - 6)) / outer));
+    return { box, size: Math.max(120, Math.min(Math.max(preferred, needed), most)) };
+  }
+
+  function placeAroundNumber(el, preferred) {
+    const fit = fitAround(el, preferred);
+    return fit ? placeAround(fit.box, fit.size) : false;
   }
 
   function placeAround(box, size) {
@@ -147,12 +188,11 @@ export function initUmblesMotion() {
 
   function position() {
     if (phase === "start") return placeBackdrop();
-    if (phase === "countdown") return placeAround(textBox($("u-countdown-number")), 200);
-    if (phase === "sway") return placeAround(textBox($("u-sway-time")), 200);
+    if (phase === "countdown") return placeAroundNumber($("u-countdown-number"), 200);
+    if (phase === "sway") return placeAroundNumber($("u-sway-time"), 200);
     if (phase === "chill") {
       // The big one: the screen a visitor watches for two minutes.
-      const size = Math.round(Math.min(document.documentElement.clientWidth * 0.72, 280));
-      return placeAround(textBox($("u-chill-time")), size);
+      return placeAroundNumber($("u-chill-time"), Math.round(Math.min(document.documentElement.clientWidth * 0.72, 280)));
     }
     if (phase === "tap") {
       const pad = $("u-tap-pad");
