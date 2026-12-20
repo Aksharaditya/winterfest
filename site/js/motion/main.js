@@ -12,6 +12,7 @@ import { initFrostOverlay, initStartFrost } from "./frost-overlay.js";
 import { initTestCrystal, initLoadingCrystal } from "./frost-crystal.js";
 import { initOrderMotion } from "./frost-order.js";
 import { settleTab, initFrostClock, initEngineBreath } from "./frost-pages.js";
+import { initStoryMotion } from "./story-motion.js";
 
 if (recording) document.documentElement.classList.add("motion-recording");
 
@@ -19,7 +20,7 @@ if (recording) document.documentElement.classList.add("motion-recording");
 if (!document.querySelector('link[href*="frostfx.css"]')) {
   const link = document.createElement("link");
   link.rel = "stylesheet";
-  link.href = new URL("../../css/frostfx.css?v=2", import.meta.url).href;
+  link.href = new URL("../../css/frostfx.css?v=3", import.meta.url).href;
   document.head.append(link);
 }
 
@@ -57,6 +58,8 @@ if (isTestPage) {
 settleTab();
 initFrostClock();
 initEngineBreath();
+// The website's story (index.html).
+initStoryMotion();
 
 // Snow only behind the test and the record; the tool pages stay still.
 if (isTestPage || isRecordPage) initSnow();
