@@ -96,3 +96,18 @@ Dated entries of what the AI tools wrote and what Akshar wrote or decided. Times
 - **AI (Claude Code) wrote:** the font set-up in `site/css/test.css` (Fira Sans for text, Fira Sans Compressed for headlines and big numbers, Fira Mono for small figures), so the site looks the same on every phone.
 - **Change to the result:** the headline is now the weaker of the two hand scores, not their average. In a check, a large gain in tap speed hid a 27% drop in pointing and the page said "close to baseline". Tests were added for this (9 JavaScript tests now).
 - **Tested:** start, tap, result and chill screens and the record page at 375 px with screenshots; all four font files load; no console errors.
+
+### 19:48 A blind judge and a Lag Phase comparison, and what changed
+- **Akshar decided:** to keep borrowing Lag Phase's practices ("see how we made Lag Phase, keep taking the info from that"). On Lag Phase he had agents score the entry blind; the same was done here.
+- **Research agents (AI):** one scored the entry as a strict judge (30 out of 50 as it stood, with no video and an unfinished description) and listed bugs; one compared the project with Lag Phase and listed what was missing or overclaimed.
+- **AI (Claude Code) changed, from those two reports:**
+  - The first go is now a practice run and the next one sets the baseline, because people get quicker with one repetition and a cold retest could otherwise look "better".
+  - The cold-hand challenge now says hand and forearm in cold water for 3 minutes (closer to the study the site cites), and to dry the hand first.
+  - "Replace my baseline" is last, quiet, and needs two taps, so a cold run cannot overwrite the warm baseline by accident.
+  - A slower result shows three quoted lines of official guidance. The start screen says when to use the test.
+  - The tap part has a skip and a time limit; a double tap cannot start two runs; laptops no longer show the stand-still screen; sound is unlocked on a real tap so iPhones can beep; a weak signal falls back to the saved copy after 4 seconds; pinch zoom is allowed again.
+  - The Chicago comparison now uses whole calendar years only (2015 to 2025): 653 against 58. The earlier 708 against 83 mixed a part year on one side with a full year on the other.
+  - Wording: "winter weather (storms, cold and avalanches)" instead of "winter storms"; the page says how many deaths have an individual record; 2026 is marked as a part year.
+  - State links: `record.html#illinois` opens a state directly.
+- **Quote check:** a script re-fetched the quoted pages. 12 quotes match word for word (National Weather Service, National Park Service, NCOAE). The CDC, Ready.gov and NHTSA pages refuse scripts, so their quotes were read by a research agent only. `site/data/guidance.json` records which is which.
+- **Tested:** 13 Python tests and 9 JavaScript tests pass. Clicked through at 375 px: practice run, baseline run, save, a slower retest with the guidance shown, and the two-tap replace. No console errors apart from the test browser refusing to vibrate.
