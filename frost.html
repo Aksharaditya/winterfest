@@ -7,7 +7,7 @@
   <meta name="description" content="Wind chill from the US National Weather Service formula, and the frostbite time the NWS Wind Chill Chart gives for it. Works offline with typed numbers.">
   <meta name="theme-color" content="#0b0e24">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%230b0e24'/%3E%3Cpath d='M12 4v16M5 8l14 8M19 8 5 16' fill='none' stroke='%23aab6e8' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
-  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -21,11 +21,11 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="fonts/GeistSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="css/test.css?v=24">
-  <link rel="stylesheet" href="css/pages.css?v=22">
-  <link rel="stylesheet" href="css/frost.css?v=22">
+  <link rel="stylesheet" href="css/test.css?v=25">
+  <link rel="stylesheet" href="css/pages.css?v=25">
+  <link rel="stylesheet" href="css/frost.css?v=25">
 </head>
-<body class="is-app">
+<body class="is-app" ontouchstart="">
   <header class="topbar">
     <a class="mark" href="app.html">
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17M12 6l-2.5-2.5M12 6l2.5-2.5M12 18l-2.5 2.5M12 18l2.5 2.5"/></svg>
@@ -38,15 +38,15 @@
   <main class="page frost">
     <p class="eyebrow">Wind chill and frostbite</p>
     <h1>Frostbite clock</h1>
-    <p class="lead">How cold the wind makes it feel, and how fast exposed skin can freeze, by the US National Weather Service formula and chart.</p>
+    <p class="lead">How cold the wind feels, and how fast bare skin can freeze. National Weather Service formula and chart</p>
 
     <div class="f-tool">
       <form id="f-form" class="f-inputs" novalidate>
         <button type="button" id="f-locate">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
           <span id="f-locate-text">Use the weather where I am</span>
         </button>
-        <p class="muted" id="f-status" role="status" aria-live="polite">Asks for your location when you tap. It is rounded to about 1 km, sent to Open-Meteo for the current weather, and not saved.</p>
+        <p class="muted" id="f-status" role="status" aria-live="polite">Location only when you tap: rounded to about 1 km, sent to Open-Meteo, not saved</p>
 
         <p class="f-or" aria-hidden="true">or type them in</p>
 
@@ -88,7 +88,7 @@
 
     <section class="f-todo" aria-labelledby="f-todo-title">
       <h2 id="f-todo-title">What to do</h2>
-      <p class="muted">The National Weather Service's words, quoted exactly.</p>
+      <p class="muted">Quoted exactly from the National Weather Service</p>
       <div id="f-guidance">
         <p class="muted" id="f-guidance-fallback">The guidance did not load. Read it on the National Weather Service page <a href="https://www.weather.gov/safety/cold-during" rel="noopener">During Extremely Cold Weather</a>.</p>
       </div>
@@ -101,6 +101,8 @@
 
     <section class="f-fine fine" aria-labelledby="f-fine-title">
       <h2 id="f-fine-title">What this page cannot tell you</h2>
+      <details class="f-limits">
+        <summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v16"/><path d="M20 19a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-4a5 5 0 0 0-4 2 5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>Limits, sources and how it was checked</summary>
       <ul>
         <li><strong>It is general guidance, not medical advice.</strong> It cannot see your skin, your clothes or how long you have been out. This page cannot contact anyone. In the US, call 911 in an emergency.</li>
         <li><strong>The number is the NWS wind chill formula.</strong> <span data-quote="formula"></span> <span data-quote="range"></span> Outside the range it is defined for, this page shows no number. <span data-quote="sun"></span></li>
@@ -109,6 +111,7 @@
         <li><strong>The weather is a model, not a thermometer where you stand.</strong> Weather by <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a> (CC BY 4.0): current conditions for your location rounded to about 1 km. Its wind is for 10 m (33 feet) above the ground, the standard height the NWS formula is built on. Your location is sent only when you tap the button, and nothing is saved. Typed numbers never leave your phone.</li>
         <li>Every quote, link and how it was checked: <a href="data/frost.json">data/frost.json</a>.</li>
       </ul>
+      </details>
     </section>
 
     <a class="onward" href="app.html">Take the Umbles Test <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>

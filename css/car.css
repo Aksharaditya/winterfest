@@ -221,3 +221,8 @@ body.car-flash::after {
 /* A way past the checklist for someone who needs the timer now. */
 .car-jump { margin: 1rem 0 0; }
 #engine { scroll-margin-top: 4.5rem; }
+
+/* App pass: the timer notes as icon lines, not a paragraph. */
+.car-cues { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 0.625rem; }
+.car-cues li { display: flex; align-items: flex-start; gap: 0.625rem; color: var(--ink-dim); font-size: 0.875rem; line-height: 1.4; }
+.car-cues .icon { width: 1.125rem; height: 1.125rem; margin-top: 0.0625rem; color: var(--ice); }

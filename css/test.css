@@ -872,3 +872,11 @@ body.is-app .tabbar { border-top-color: var(--hair); }
 
 /* ---------- Hairlines everywhere in the app ---------- */
 body.is-app .topbar, body.is-app footer, body.is-app .onward { border-color: var(--hair); }
+
+/* ---------- iPhone feel ---------- */
+/* A pressed state on everything tappable (iPhones need the empty ontouchstart
+   on <body> for :active to show), and no long-press menu on the bars. */
+button:active, .tabbar a:active, #u-tools a:active, a.onward:active { opacity: 0.6; }
+.topbar, .tabbar { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.tabbar { padding: 0.25rem 0.5rem calc(0.25rem + env(safe-area-inset-bottom, 0px)); }
+.tabbar a { min-height: 2.75rem; }
