@@ -194,3 +194,8 @@ Dated entries of what the AI tools wrote and what Akshar wrote or decided. Times
 - **AI (agents) fetched and researched:** the Lucide icon set (ISC) with its licence; eight frost effect patterns written from scratch; and what iPhones need from a web app.
 - **AI (Claude Code, main chat) did:** merged all of it with the Geist Serif and glass styles; added pressed states, bars that do not open the long-press menu, and manifest fields; redrew the tour page's phone frame in CSS (camera pill, status bar with a live clock, side buttons, home indicator) with room for the status bar inside the app, and added the three tool pages to the tour. The frame is drawn in CSS and uses no phone maker's artwork; the video must not say it was shot on an iPhone.
 - **Tested:** 25 Python tests pass. Seen in a browser: the new start screen and tap screen at 375 px, and the tour's phone frame showing the start screen and the frostbite page at 1440 px. Better ui reports checking its pages at 375 px. Nothing on a real iPhone.
+
+### 01:00 Frost effects
+- **Akshar decided:** real frost animation; the old countdown dial "does not look like frostbite".
+- **AI (the Animations chat) wrote:** frost that creeps in from the edges of the result screen in proportion to how far the hands score fell; an ice crystal that grows on the countdown and the cold-hand timer; a line drawn between the numbers as they are tapped in the 1-to-9 part; one press-and-release feel for every button.
+- **AI (Claude Code, main chat) did:** merged it and ran a test at 375 px: the crystal grows behind the countdown, the trail draws from 1 to 5, and a -73% result shows frost at the edges. The tick marks around the countdown are still there and are being replaced.
