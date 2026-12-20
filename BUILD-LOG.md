@@ -126,3 +126,7 @@ Dated entries of what the AI tools wrote and what Akshar wrote or decided. Times
 - **AI (Claude Code) wrote:** a tile map on the record page: one tappable square per state, brighter where NOAA records more deaths, with the list kept as a second way in. The map-as-the-main-thing idea is from Akshar's reference notes. No outside map shapes are used; the square positions are a layout choice.
 - **Error caught while testing it:** the page said NOAA filed an individual record "for 348 of the 346 deaths" in Texas. NOAA's individual death records and its event totals are two files that do not always agree, in either direction. The page and the method page now say that plainly, and a test checks the old wording cannot come back.
 - **Tested:** 17 Python tests pass. Tapping Texas on the map at 375 px selects it, updates the address to `#texas`, and shows the count and the comparison.
+
+### 19:58 Small polish
+- **AI (Claude Code) wrote:** a web app manifest and icon so the test can be added to a phone's home screen; font preloading; spacing that respects a phone's notch; the result line is announced to screen readers.
+- **Tested:** start screen at 375 px, manifest and icon load, no layout change. Adding to a home screen is untested on a real phone.
