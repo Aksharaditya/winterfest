@@ -96,8 +96,9 @@ export function initFrostClock() {
     // Room to the right of the number and its unit?
     const unit = $("f-chill-unit");
     const used = (unit ? unit.offsetLeft + unit.offsetWidth : chill.offsetLeft + chill.offsetWidth) + 16;
-    const size = Math.min(104, chill.offsetHeight);
-    const fits = hero.clientWidth - used >= size;
+    // As big as the room beside the number allows, from 56 px up to 104 px.
+    const size = Math.floor(Math.min(104, chill.offsetHeight, hero.clientWidth - used));
+    const fits = size >= 56;
     dial.classList.toggle("is-on", on && fits);
     dial.style.width = size + "px";
     dial.style.height = size + "px";
