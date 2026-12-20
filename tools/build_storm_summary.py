@@ -24,6 +24,8 @@ ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / "cache" / "ncei"
 OUT = ROOT / "site" / "data" / "storm_summary.json"
 OUT_STATES = ROOT / "site" / "data" / "states"
+OFFICIAL = ROOT / "data" / "official" / "texas_dshs_2021.json"
+OUT_GAP = ROOT / "site" / "data" / "gap_texas_2021.json"
 OUT_INDEX = ROOT / "site" / "data" / "states.json"
 MONTHS = {m: i + 1 for i, m in enumerate(
     "JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split())}
@@ -135,6 +137,40 @@ def fatal_events(files):
                 "direct": row.get("FATALITY_TYPE") == "D",
             })
     return sorted(events.values(), key=lambda e: (e["date"], e["id"]))
+
+
+def texas_gap(fatal, official):
+    """Hold NOAA's Texas 2021 winter deaths against the state's own count.
+
+    NOAA files deaths by forecast zone ("Inland Harris"), the state by county
+    ("Harris"). A zone is matched to a county when the county name appears in
+    the zone name as whole words, so county figures are a close match, not exact.
+    """
+    events = [e for e in fatal if e["state"] == "Texas" and e["date"].startswith("2021")]
+    noaa_total = sum(e["deaths_direct"] + e["deaths_indirect"] for e in events)
+    counties = []
+    matched = 0
+    for county, state_count in official["by_county"].items():
+        pattern = re.compile(r"\b" + re.escape(county.lower()) + r"\b")
+        noaa = sum(e["deaths_direct"] + e["deaths_indirect"]
+                   for e in events if pattern.search(e["area"].lower()))
+        matched += noaa
+        counties.append({"county": county, "state_report": state_count, "noaa": noaa})
+    counties.sort(key=lambda row: (-row["state_report"], row["county"]))
+    return {
+        "state": "Texas",
+        "year": 2021,
+        "state_report": {"total": official["total"], "by_cause": official["by_cause"],
+                         "source": official["source"]},
+        "noaa": {"total": noaa_total, "fatal_events": len(events),
+                 "matched_to_a_listed_county": matched},
+        "difference": official["total"] - noaa_total,
+        "counties": counties,
+        "note": "The two records were made in different ways. The state checked death "
+                "certificates for months after the storm. NOAA's record is compiled by "
+                "local forecast offices from reports they receive. County figures are "
+                "matched by name from NOAA forecast zones and are approximate.",
+    }
 
 
 def slug(name):
@@ -270,6 +306,10 @@ def main():
         (OUT_STATES / (row["slug"] + ".json")).write_text(json.dumps({
             "state": row["state"], "count": len(events), "events": events,
         }, separators=(",", ":")) + "\n", encoding="utf-8")
+    official = json.loads(OFFICIAL.read_text(encoding="utf-8"))
+    gap = texas_gap(fatal, official)
+    OUT_GAP.write_text(json.dumps(gap, indent=1) + "\n", encoding="utf-8")
+    print("wrote", OUT_GAP.relative_to(ROOT), gap["noaa"], "state", gap["state_report"]["total"])
     print("wrote", OUT_INDEX.relative_to(ROOT), "and", len(index), "state files,",
           len(fatal), "fatal events")
 
