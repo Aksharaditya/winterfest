@@ -68,7 +68,15 @@
   visibility: visible;
 }
 
-.motion-ring > * {
+/* The outer box clips its contents, so a spin or zoom inside can never make
+   the page wider. Entrances animate .motion-ring__body only. */
+.motion-ring {
+  overflow: hidden;
+  contain: paint;
+}
+
+.motion-ring__body,
+.motion-ring__body > * {
   position: absolute;
   inset: 0;
   width: 100%;
