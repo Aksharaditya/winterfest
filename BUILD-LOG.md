@@ -203,3 +203,9 @@ Dated entries of what the AI tools wrote and what Akshar wrote or decided. Times
 ### 01:03 A second palette from Akshar
 - **Akshar decided:** a new colour scheme from a reference image he sent: blue 1683B0, light blue 91C9DF, pale DCE9EF, copper C57E4D, taupe 726D63. It replaces the orchid and periwinkle palette he sent earlier.
 - **AI (Claude Code) did:** swapped every colour in every stylesheet, page and motion script. Cold blues carry the pages; copper is the one warm colour, used for the accent and for "worse than baseline or missing from the record". Seen at 375 px on the app start and frostbite pages and at 1280 px on the website title and Texas screens.
+
+### 01:12 Restraint, and a logo
+- **Akshar decided:** "few modern looks, sleek, like an Apple application", no mixed colours or glimmer; and a new logo, picking option 5 of six the AI drew: the word "Umbles." with an iced U and a copper full stop.
+- **AI (Claude Code) did:** removed the gradient headline and button and the coloured background patches; put the wordmark on every page (on a narrow website header it shortens to "U."); redrew the favicon and the home-screen icons with `tools/make_icons.py`.
+- **AI (the Animations chat) did:** a thin ring of ice in place of the tick-mark dial, and quiet frost at the edges of the website title.
+- **Tested:** the wordmark at 375 px on the app and the website and at 1280 px; the 192 px icon looked at directly. 25 Python tests pass.
