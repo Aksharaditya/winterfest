@@ -11,6 +11,8 @@ Libraries, data sources, fonts and icons used, with licences. Updated as things 
 | Open-Meteo weather API | Optional: the current temperature where the visitor is, shown beside their test result | Data under CC BY 4.0; free for non-commercial use | https://open-meteo.com/ |
 | `qrcode` Python library (build time only) | Made the QR code image that opens the site on a phone | BSD | https://github.com/lincolnloop/python-qrcode |
 | us-atlas 3.0.1, `states-albers-10m.json` (build time only) | The state outlines in the map on the record page | ISC, copyright Michael Bostock; made from US Census Bureau cartographic boundary files, public domain | https://github.com/topojson/us-atlas |
+| Lucide icons 1.94.0 (`site/img/icons/`) | Icons across the app and website, pasted inline | ISC (some icons MIT, from Feather); licence in `site/img/icons/LICENSE.txt` | https://github.com/lucide-icons/lucide |
+| Tabler Icons 3.60.0 (`site/img/icons/github.svg` only) | The GitHub mark | MIT; licence in `site/img/icons/LICENSE-tabler.txt` | https://github.com/tabler/tabler-icons |
 | Pillow Python library (build time only) | Drew the PNG home-screen icons | MIT-CMU | https://github.com/python-pillow/Pillow |
 | Motion layer (`site/js/motion/`, `site/css/motion.css`) | Countdown ring, ripples, snow | Written for this project, no outside library | |
 | Geist Serif and Geist Mono (Vercel, with basement.studio) | All text on the site | SIL Open Font Licence 1.1; licence text in `site/fonts/Geist-OFL.txt`; original files | https://github.com/vercel/geist-font |
