@@ -217,3 +217,7 @@ body.car-flash::after {
   .car button { transition: none; }
   .car button:active { transform: none; }
 }
+
+/* A way past the checklist for someone who needs the timer now. */
+.car-jump { margin: 1rem 0 0; }
+#engine { scroll-margin-top: 4.5rem; }
