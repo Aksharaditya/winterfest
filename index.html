@@ -90,9 +90,18 @@
       <div id="u-rows"></div>
       <button id="u-save-baseline" type="button">Save as my warm baseline</button>
       <p class="muted" id="u-save-note"></p>
+      <button id="u-chill-start" type="button" hidden>Cold-hand challenge: chill one hand for 2 minutes, then retest</button>
       <button id="u-again" class="quiet" type="button">Test again</button>
       <p><a href="record.html">See how the cold has killed where you live</a></p>
       <p class="muted">The "slower" and "much slower" labels use this project's own cut-offs (10% and 25% below baseline). They are not medical thresholds. Tiredness, gloves, a cracked screen or a different hand also change the score.</p>
+    </section>
+
+    <section id="u-chill" class="center" hidden>
+      <h2>Chill the hand you tap with</h2>
+      <p>Hold something cold in it: a cold can, a bag of frozen peas wrapped in a cloth, or cold running water.</p>
+      <p class="big" id="u-chill-time">2:00</p>
+      <p class="muted">Stop if it hurts or your skin goes numb or white. Do not use dry ice or bare ice on skin. The test starts when the timer ends.</p>
+      <button class="quiet" type="button" data-skip>My hand is cold, test now</button>
     </section>
 
     <footer class="muted">
@@ -100,6 +109,6 @@
       <p><a href="method.html">How it works and what it cannot tell you</a> · <a href="record.html">The record</a></p>
     </footer>
   </main>
-  <script src="js/umbles.js?v=3" type="module"></script>
+  <script src="js/umbles.js?v=4" type="module"></script>
 </body>
 </html>
