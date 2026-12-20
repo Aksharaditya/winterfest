@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="css/test.css?v=9">
   <link rel="stylesheet" href="css/motion.css?v=7">
   <link rel="stylesheet" href="css/crew.css?v=1">
+  <link rel="stylesheet" href="css/story.css?v=1" media="(min-width: 900px)">
 </head>
 <body>
   <header class="topbar">
@@ -38,6 +39,8 @@
       <a href="method.html">How it works</a>
     </nav>
   </header>
+  <!-- The laptop story: built by js/story.js on wide screens only. Phones never load it. -->
+  <div id="story" hidden></div>
   <main>
     <div id="u-ring" aria-hidden="true"></div>
     <p id="u-error" role="alert" hidden></p>
@@ -141,5 +144,6 @@
   <script src="js/umbles-crew.js?v=1" type="module"></script>
   <script src="js/umbles-extras.js?v=7" type="module"></script>
   <script src="js/motion/main.js?v=7" type="module"></script>
+  <script src="js/story.js?v=1" type="module"></script>
 </body>
 </html>
