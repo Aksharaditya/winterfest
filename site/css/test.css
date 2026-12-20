@@ -1047,3 +1047,149 @@ body.is-app #u-tools a:active,
 @media (prefers-reduced-motion: reduce) {
   body.is-app button:active, body.is-app #u-tools a:active, .tabbar a:active, .topnav a.nav-app:active { transform: none; }
 }
+
+/* ---------- Editorial start (Better ui, 21 Dec 2026) ----------
+   From Akshar's Red Ledger story page: the headline sits low on the photo
+   over a calm fade, three type sizes, no boxes around text. The four parts
+   read as an index with their seconds as the number; the other tools are
+   hairline rows. Only the button is filled. */
+body.is-app .u-hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 1rem;
+  min-height: calc(100svh - var(--bar) - env(safe-area-inset-top, 0px) - 1.25rem - 10rem);
+}
+body.is-app .u-hero h1 {
+  margin: 0;
+  font-size: clamp(3.5rem, 1.2rem + 11vw, 5.75rem);
+  line-height: 0.9;
+}
+body.is-app .u-hero .lead { margin-top: 0.25rem; max-width: 24rem; }
+body.is-app .u-hero #u-baseline-note { margin-top: -0.25rem; }
+body.is-app .u-hero #u-begin { margin-top: 0.5rem; }
+body.is-app #u-baseline-note:empty { display: none; }
+
+/* The photo shows clearly up top and fades to the ground where the type sits. */
+body.is-app .u-backdrop img {
+  opacity: 0.46;
+  -webkit-mask-image: linear-gradient(180deg, rgb(0 0 0 / 0.75) 0%, #000 20%, rgb(0 0 0 / 0.5) 46%, transparent 74%);
+  mask-image: linear-gradient(180deg, rgb(0 0 0 / 0.75) 0%, #000 20%, rgb(0 0 0 / 0.5) 46%, transparent 74%);
+}
+
+/* The four parts: an index, not tiles. Seconds large in the serif, name under. */
+body.is-app .u-parts {
+  margin-top: 2rem;
+  gap: 0;
+  border-top: 1px solid var(--hair);
+}
+body.is-app .u-parts li {
+  gap: 0.25rem;
+  padding: 1rem 0.75rem 0.25rem;
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+  border: 0;
+  border-left: 1px solid var(--hair);
+  border-radius: 0;
+  color: var(--ink-dim);
+  font-size: 0.8125rem;
+}
+body.is-app .u-parts li:first-child { border-left: 0; padding-left: 0; }
+body.is-app .u-part-time {
+  order: -1;
+  font-family: var(--display);
+  font-size: 1.75rem;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* "When to test": a hairline row that opens, no panel. */
+body.is-app .u-more {
+  margin-top: 1.5rem;
+  padding: 0;
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+  border: 0;
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+  border-radius: 0;
+}
+
+/* The other tools: a list of hairline rows with a chevron. */
+body.is-app #u-tools {
+  display: block;
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--hair);
+}
+body.is-app #u-tools a {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  min-height: 3.5rem;
+  padding: 0;
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+  border: 0;
+  border-bottom: 1px solid var(--hair);
+  border-radius: 0;
+  font-size: 1.0625rem;
+}
+body.is-app #u-tools a::after {
+  content: "";
+  width: 1rem;
+  height: 1rem;
+  margin-left: auto;
+  background-color: var(--ink-faint);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+/* Full-width rows dim when pressed instead of shrinking. */
+body.is-app #u-tools a:active { transform: none; opacity: 0.6; }
+@media (hover: hover) {
+  body.is-app #u-tools a:hover { color: var(--ice); border-color: var(--hair); }
+  body.is-app #u-tools a:hover::after { background-color: var(--ice); }
+}
+body.is-app #u-tools a:focus-visible { outline: 2px solid var(--ice); outline-offset: 2px; border-radius: 0.25rem; }
+
+/* ---------- Editorial result (Better ui, 21 Dec 2026) ----------
+   Same page as the start: one big number, its unit in small mono, the verdict
+   as one serif sentence, then rows whose change is the second number. */
+body.is-app #u-headline-note {
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  letter-spacing: -0.02em;
+  color: var(--ink-dim);
+}
+body.is-app #u-verdict {
+  font-size: 1.375rem;
+  line-height: 1.3;
+  letter-spacing: -0.05em;
+  color: var(--ink);
+  max-width: 28rem;
+  text-wrap: pretty;
+}
+body.is-app #u-rows { margin-top: 0.5rem; }
+body.is-app .u-row { padding: 1rem 0; }
+body.is-app .u-row-label { font-size: 1.0625rem; color: var(--ink); }
+body.is-app .u-row-value {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: -0.02em;
+  color: var(--ink-faint);
+}
+body.is-app .u-row-change {
+  font-family: var(--display);
+  font-size: 1.5rem;
+  letter-spacing: -0.05em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+body.is-app .u-row-change[data-worse="true"] { color: var(--signal); }
