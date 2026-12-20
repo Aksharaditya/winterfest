@@ -267,3 +267,9 @@
 .crew-page .crew-empty { border-color: rgb(220 233 239 / 0.08); }
 .crew-page .crew-empty p { display: flex; align-items: flex-start; gap: 0.625rem; }
 .crew-page .crew-empty .icon { width: 1.25rem; height: 1.25rem; flex: none; color: var(--ice); margin-top: 0.125rem; }
+
+/* Restraint pass: the band label on the right carries the status, so the
+   rows lose their coloured side bar and keep one fine line between them. */
+.crew-list .crew-row,
+.crew-list .crew-row[data-band] { border-left: 0; padding-left: 0; border-bottom-color: var(--glass-line); }
+.crew-page .crew-row .crew-test { min-height: 2.75rem; padding: 0 1.125rem; font-size: 0.9375rem; }
