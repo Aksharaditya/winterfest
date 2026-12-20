@@ -64,15 +64,24 @@ function pulseTile(tile) {
   ], { duration: 380, easing: EASE_OUT });
 }
 
+// The bars grow from zero when they are in view: at once if they already are,
+// otherwise the first time they scroll into view.
 function growBars(rows) {
-  let index = 0;
-  for (const row of rows) {
-    const fill = row.querySelector(".bar-fill");
-    if (!fill) continue;
-    play(fill, [{ transform: "scaleX(0)" }, { transform: "none" }], { duration: 650, delay: index * 60 });
-    scrambleIn(row.querySelector(".bar-value"), { delay: index * 60 });
-    index += 1;
-  }
+  const grow = () => {
+    let index = 0;
+    for (const row of rows) {
+      const fill = row.querySelector(".bar-fill");
+      if (!fill || !fill.isConnected) continue;
+      play(fill, [{ transform: "scaleX(0)" }, { transform: "none" }], { duration: 600, delay: index * 60 });
+      scrambleIn(row.querySelector(".bar-value"), { delay: index * 60 });
+      index += 1;
+    }
+  };
+  const first = rows[0];
+  if (!first) return;
+  const box = first.getBoundingClientRect();
+  if (box.top < window.innerHeight && box.bottom > 0) grow();
+  else whenSeen(first, grow, 0.5);
 }
 
 // A photo arrives slowly as it scrolls into view: the frame rises a little and
@@ -125,6 +134,9 @@ export function initRecordMotion() {
     const grid = $("tiles");
     if (grid && grid.querySelector(".tile")) once(grid, waveTiles);
     once($("state-map"), sweepMap);
+    // Bars already drawn before this script ran grow too, once, when seen.
+    const places = $("places");
+    if (places && places.querySelector(".bar-row")) once(places, (el) => growBars([...el.querySelectorAll(".bar-row")]));
     for (const figure of document.querySelectorAll(".gap-figure .big")) {
       once(figure, (el) => whenSeen(el, () => initCountUp(el, { fromZero: true }), 0.6));
     }
