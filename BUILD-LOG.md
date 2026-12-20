@@ -60,3 +60,7 @@ Dated entries of what the AI tools wrote and what Akshar wrote or decided. Times
 ### 19:15 Method page and checked science
 - **AI (Claude Code) wrote:** `site/method.html` (what the test measures, the studies behind it, its limits, data sources, privacy, how it was made) and one line from the record under the test result.
 - **Source check:** a research agent checked each science claim in Akshar's idea notes against the published abstracts, and the AI re-checked the four study quotes against Europe PMC by script. Three claims were reworded: the 15 °C figure is "local skin temperature" as a minimum, not a sharp threshold; no study of screen tapping in the cold was found, so the site cites a pegboard study instead; the evidence on sway is mixed, so sway is shown as an extra reading only. The CDC, NCOAE and NPS quotes were read by the agent only.
+
+### 19:14 Cold-hand challenge
+- **AI (Claude Code) wrote:** a two-minute "chill one hand, then retest" timer that starts the test again when it ends, so a visitor or a judge can see the drop for themselves. It comes from the demo in Akshar's idea notes (hold something cold for two minutes, retest). The screen carries a safety line.
+- **Tested:** in a browser at phone width: result, save baseline, challenge button appears, chill screen counts down, skip goes straight into the retest. No console errors. Not yet tried with a really cold hand.
