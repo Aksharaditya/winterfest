@@ -11,8 +11,10 @@ import build_storm_summary as build  # noqa: E402
 import fetch_storm_events as fetch  # noqa: E402
 
 DETAILS = ["EVENT_ID", "STATE", "YEAR", "EVENT_TYPE", "DEATHS_DIRECT",
-           "DEATHS_INDIRECT", "EVENT_NARRATIVE"]
-FATALITIES = ["EVENT_ID", "FATALITY_AGE", "FATALITY_SEX", "FATALITY_LOCATION"]
+           "DEATHS_INDIRECT", "EVENT_NARRATIVE", "EPISODE_NARRATIVE",
+           "BEGIN_DATE_TIME", "CZ_NAME"]
+FATALITIES = ["EVENT_ID", "FATALITY_AGE", "FATALITY_SEX", "FATALITY_LOCATION",
+              "FATALITY_TYPE"]
 
 
 def write_gz(path, header, records):
@@ -27,18 +29,18 @@ class StormSummaryTest(unittest.TestCase):
         self.folder = Path(tempfile.mkdtemp())
         # An older issue of 2021 that must be ignored in favour of the newer one.
         write_gz(self.folder / "StormEvents_details-ftp_v1.0_d2021_c20220101.csv.gz",
-                 DETAILS, [["1", "TEXAS", "2021", "Winter Storm", "9", "9", "old"]])
+                 DETAILS, [["1", "TEXAS", "2021", "Winter Storm", "9", "9", "old", "", "15-FEB-21 06:00:00", "HARRIS"]])
         write_gz(self.folder / "StormEvents_details-ftp_v1.0_d2021_c20260101.csv.gz",
                  DETAILS, [
-                     ["1", "TEXAS", "2021", "Winter Storm", "2", "1", "ice on roads"],
-                     ["2", "TEXAS", "2021", "Tornado", "5", "0", "not winter"],
-                     ["3", "NEW YORK", "2021", "Blizzard", "0", "0", ""],
+                     ["1", "TEXAS", "2021", "Winter Storm", "2", "1", "", "ice on  roads", "15-FEB-21 06:00:00", "HARRIS"],
+                     ["2", "TEXAS", "2021", "Tornado", "5", "0", "not winter", "", "15-FEB-21 06:00:00", "HARRIS"],
+                     ["3", "NEW YORK", "2021", "Blizzard", "0", "0", "snow", "", "01-JAN-21 06:00:00", "ERIE"],
                  ])
         write_gz(self.folder / "StormEvents_fatalities-ftp_v1.0_d2021_c20260101.csv.gz",
                  FATALITIES, [
-                     ["1", "70", "M", "Vehicle/Towed Trailer"],
-                     ["1", "", "F", "Permanent Home"],
-                     ["2", "30", "M", "Outside/Open Areas"],
+                     ["1", "70", "M", "Vehicle/Towed Trailer", "D"],
+                     ["1", "", "F", "Permanent Home", "I"],
+                     ["2", "30", "M", "Outside/Open Areas", "D"],
                  ])
 
     def test_counts_winter_rows_from_newest_file_only(self):
@@ -52,6 +54,19 @@ class StormSummaryTest(unittest.TestCase):
         self.assertEqual(summary["place_of_death"],
                          {"Vehicle/Towed Trailer": 1, "Permanent Home": 1})
         self.assertEqual(summary["age_band"], {"60-79": 1, "Unknown": 1})
+
+    def test_fatal_events_keep_noaa_words_and_people(self):
+        events = build.fatal_events(build.newest_per_year(self.folder))
+        self.assertEqual(len(events), 1)
+        event = events[0]
+        self.assertEqual(event["date"], "2021-02-15")
+        self.assertEqual(event["state"], "Texas")
+        self.assertEqual(event["account"], "ice on roads")
+        self.assertEqual(event["account_scope"], "episode")
+        self.assertEqual([p["place"] for p in event["people"]],
+                         ["Vehicle/Towed Trailer", "Permanent Home"])
+        self.assertEqual(event["people"][0]["age"], 70)
+        self.assertIsNone(event["people"][1]["age"])
 
     def test_fetch_picks_newest_stamp_per_year(self):
         listing = (

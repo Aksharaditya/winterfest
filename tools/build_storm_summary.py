@@ -23,6 +23,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / "cache" / "ncei"
 OUT = ROOT / "site" / "data" / "storm_summary.json"
+OUT_FATAL = ROOT / "site" / "data" / "fatal_events.json"
+MONTHS = {m: i + 1 for i, m in enumerate(
+    "JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split())}
 
 WINTER_TYPES = [
     "Winter Storm", "Winter Weather", "Heavy Snow", "Extreme Cold/Wind Chill",
@@ -75,6 +78,62 @@ def age_band(text):
     if age < 80:
         return "60-79"
     return "80+"
+
+
+def iso_date(text):
+    """'25-FEB-22 14:30:00' plus the row's own year is safer than the 2-digit year."""
+    match = re.match(r"(\d{2})-([A-Z]{3})-\d{2}", text or "")
+    if not match or match.group(2) not in MONTHS:
+        return None
+    return "%02d-%s" % (MONTHS[match.group(2)], match.group(1))
+
+
+def fatal_events(files):
+    """One record per winter event with at least one death, with NOAA's own words.
+
+    'account' is the event narrative. Where NOAA wrote none, the wider episode
+    narrative is used and account_scope says "episode", so the site can say so.
+    """
+    winter = set(WINTER_TYPES)
+    events = {}
+    for path in files["details"]:
+        for row in rows(path):
+            if row["EVENT_TYPE"] not in winter:
+                continue
+            direct, indirect = to_int(row["DEATHS_DIRECT"]), to_int(row["DEATHS_INDIRECT"])
+            if direct + indirect == 0:
+                continue
+            account = " ".join((row.get("EVENT_NARRATIVE") or "").split())
+            scope = "event"
+            if not account:
+                account = " ".join((row.get("EPISODE_NARRATIVE") or "").split())
+                scope = "episode" if account else "none"
+            month_day = iso_date(row["BEGIN_DATE_TIME"])
+            events[row["EVENT_ID"]] = {
+                "id": row["EVENT_ID"],
+                "date": "%s-%s" % (row["YEAR"], month_day) if month_day else row["YEAR"],
+                "state": row["STATE"].title(),
+                "area": row["CZ_NAME"].title(),
+                "type": row["EVENT_TYPE"],
+                "deaths_direct": direct,
+                "deaths_indirect": indirect,
+                "people": [],
+                "account": account,
+                "account_scope": scope,
+            }
+    for path in files["fatalities"]:
+        for row in rows(path):
+            event = events.get(row["EVENT_ID"])
+            if event is None:
+                continue
+            age = (row["FATALITY_AGE"] or "").strip()
+            event["people"].append({
+                "place": (row["FATALITY_LOCATION"] or "").strip() or "Unknown",
+                "age": to_int(age) if age else None,
+                "sex": (row["FATALITY_SEX"] or "").strip() or None,
+                "direct": row.get("FATALITY_TYPE") == "D",
+            })
+    return sorted(events.values(), key=lambda e: (e["date"], e["id"]))
 
 
 def summarise(files):
@@ -175,6 +234,13 @@ def main():
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8")
     print("wrote", OUT.relative_to(ROOT), summary["totals"])
+    fatal = fatal_events(files)
+    OUT_FATAL.write_text(json.dumps({
+        "source": summary["source"],
+        "count": len(fatal),
+        "events": fatal,
+    }, separators=(",", ":")) + "\n", encoding="utf-8")
+    print("wrote", OUT_FATAL.relative_to(ROOT), len(fatal), "fatal events")
 
 
 if __name__ == "__main__":
