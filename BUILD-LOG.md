@@ -81,3 +81,8 @@ Dated entries of what the AI tools wrote and what Akshar wrote or decided. Times
 ### 19:23 Offline support, checked on the live link
 - **AI (Claude Code) wrote:** `site/sw.js`, a network-first service worker: online visitors always get the fresh site, and after one visit the test opens from the saved copy when there is no signal.
 - **Tested on the live link:** the page loads with only the start screen showing and no console errors; the service worker is active and has saved 18 files, including the test page and its scripts. Not tested: opening it with the network actually switched off.
+
+### 19:27 The test page gets its look
+- **Akshar decided:** the direction, in his notes on four reference designs: clean, one main thing per screen, a blurred top bar, small fine icons, light snow, a circle motif, phone first. From his phone he approved the Main chat covering this page while the Better ui chat works on the record and method pages.
+- **AI (Claude Code, Main chat) wrote:** `site/css/test.css` and the new markup of `site/index.html`: frosted top bar, a large headline, one big start button above the fold, numbered steps, full-height tap pad and pointing stage, a result screen with one big number, and room around timers for the motion ring. System fonts only; no font or icon files were added (the two small icons are drawn inline).
+- **Tested:** every screen at 375 px wide and the start screen at 1280 px, by clicking through with screenshots. No sideways scroll, no console errors, nothing to scroll during the timed parts.
