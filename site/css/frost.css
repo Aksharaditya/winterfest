@@ -213,3 +213,18 @@ main.page .f-fine li { margin: 0.625rem 0; }
   .f-tool { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: start; }
   .f-result { position: sticky; top: calc(var(--bar) + 1.5rem); }
 }
+
+/* App pass: the limits list sits behind one line. */
+.f-limits summary {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+  list-style: none;
+  color: var(--ink-dim);
+  font-size: 0.9375rem;
+}
+.f-limits summary::-webkit-details-marker { display: none; }
+.f-limits summary .icon { color: var(--ice); }
+.f-limits[open] summary { color: var(--ink); }
