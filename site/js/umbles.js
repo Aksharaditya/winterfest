@@ -3,7 +3,7 @@
 //
 // Other scripts can listen on document for:
 //   "umbles:phase"  detail { phase, seconds, durationMs, startedAt }
-//                   phase = start|countdown|tap|point|sway|result
+//                   phase = start|countdown|tap|point|sway|result|chill
 //                   startedAt is performance.now() time. In the tap phase the
 //                   clock only starts on the first tap: see "umbles:clock".
 //   "umbles:clock"  detail { phase, durationMs, startedAt }  the timed window began
@@ -25,9 +25,10 @@ const FINGER_ALLOWANCE = 8; // px of forgiveness around a target for a fingertip
 const STORE_KEY = "umbles.baseline.v1";
 
 const $ = (id) => document.getElementById(id);
-const screens = ["u-start", "u-countdown", "u-tap", "u-point", "u-sway", "u-result"];
+const CHILL_SECONDS = 120;
+const screens = ["u-start", "u-countdown", "u-tap", "u-point", "u-sway", "u-result", "u-chill"];
 let run = null;
-let motionAllowed = false;
+let motionAllowed = null; // null until the visitor has been asked once
 let skipCurrent = null; // set by the phase that is running
 
 function emit(name, detail) {
@@ -353,13 +354,38 @@ function showResult(result) {
   }
 
   $("u-save-note").textContent = "";
+  $("u-chill-start").hidden = !baseline;
   show("u-result", "result");
   emit("umbles:result", { run: result, baseline, change });
   showRecordLine();
 }
 
+// The cold-hand challenge: a two-minute timer while the visitor chills one
+// hand, then the test starts again. It lets anyone see the effect for themselves.
+function chill() {
+  return new Promise((resolve) => {
+    let done = false;
+    function finish() {
+      if (done) return;
+      done = true;
+      skipCurrent = null;
+      resolve();
+    }
+    skipCurrent = finish;
+    show("u-chill", "chill", CHILL_SECONDS);
+    (async () => {
+      for (let left = CHILL_SECONDS; left > 0 && !done; left -= 1) {
+        const minutes = Math.floor(left / 60);
+        $("u-chill-time").textContent = minutes + ":" + String(left % 60).padStart(2, "0");
+        await wait(1000);
+      }
+      finish();
+    })();
+  });
+}
+
 async function start() {
-  motionAllowed = await askForMotion();
+  if (motionAllowed === null) motionAllowed = await askForMotion();
   show("u-countdown", "countdown", 3);
   await tick($("u-countdown-number"), 3);
 
@@ -402,9 +428,15 @@ $("u-again").addEventListener("click", () => {
 });
 $("u-save-baseline").addEventListener("click", () => {
   if (!run) return;
-  $("u-save-note").textContent = saveBaseline(run)
+  const saved = saveBaseline(run);
+  $("u-save-note").textContent = saved
     ? "Saved on this phone only. Nothing is sent anywhere."
     : "Could not save. Your browser is blocking storage (private mode does this).";
+  if (saved) $("u-chill-start").hidden = false;
+});
+$("u-chill-start").addEventListener("click", async () => {
+  await chill();
+  start();
 });
 $("u-clear").addEventListener("click", () => {
   clearBaseline();
