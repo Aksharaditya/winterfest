@@ -1,0 +1,164 @@
+/*
+  pages.css: the record page and the method page, in the same look as the
+  test page. Loaded after test.css, which sets the palette, top bar,
+  buttons and type. A stopgap by the Main chat so the three pages match;
+  the Better ui chat's design for these two pages replaces it when ready.
+*/
+
+main.page {
+  max-width: 44rem;
+  display: block;
+  padding-bottom: 4rem;
+}
+
+main.page > * + *,
+#app > * + *,
+main.page section > * + * { margin-top: 1rem; }
+
+main.page h1 {
+  font-size: clamp(2.25rem, 1.2rem + 5.5vw, 3.5rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-weight: 750;
+}
+
+main.page h2 {
+  margin-top: 3rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+
+main.page h3 { font-size: 1rem; font-weight: 650; }
+main.page section { display: block; }
+main.page ul { padding-left: 1.25rem; }
+main.page li { margin: 0.5rem 0; }
+
+.lead { font-size: 1.125rem; line-height: 1.45; }
+
+/* ---------- Pickers ---------- */
+
+label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  margin-bottom: 0.5rem;
+}
+
+select {
+  font: inherit;
+  color: var(--ink);
+  background: var(--bg-raised);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 0 1.25rem;
+  width: 100%;
+  min-height: 3.5rem;
+}
+
+/* ---------- The count ---------- */
+
+#scope-name { border-top: 0; padding-top: 0; margin-top: 2rem; }
+#deaths { color: var(--signal); margin-top: 0.5rem; }
+
+/* ---------- Bars ---------- */
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 1rem;
+  row-gap: 0.375rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--rule);
+  margin-top: 0 !important;
+}
+.bar-label { font-weight: 550; }
+.bar-value { font-family: var(--mono); font-size: 0.8125rem; color: var(--ink-dim); text-align: right; }
+.bar-track {
+  grid-column: 1 / -1;
+  display: block;
+  height: 6px;
+  background: var(--bg-raised);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.bar-fill { display: block; height: 100%; background: var(--ice); border-radius: 3px; }
+
+/* ---------- Quotes ---------- */
+
+blockquote {
+  margin: 1rem 0 0;
+  padding: 1rem 1.125rem;
+  background: var(--bg-raised);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--ice);
+  border-radius: 0.75rem;
+}
+blockquote p + p { margin-top: 0.5rem; }
+blockquote p:first-child { font-size: 1.0625rem; line-height: 1.45; }
+
+/* ---------- The two-record comparisons ---------- */
+
+#gap, #gap-cook { margin-top: 3rem; }
+
+.gap-figures {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+.gap-figure {
+  padding: 1rem;
+  background: var(--bg-raised);
+  border: 1px solid var(--rule);
+  border-radius: 1rem;
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+  margin-top: 0 !important;
+}
+.gap-figure .big { font-size: clamp(2.75rem, 1rem + 9vw, 4.5rem); display: block; }
+.gap-figure:first-child .big { color: var(--signal); }
+#gap .gap-figure:first-child .big { color: var(--ink); }
+#gap .gap-figure:last-child .big { color: var(--signal); }
+.gap-figure .muted { font-size: 0.8125rem; line-height: 1.4; }
+
+table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+th, td { text-align: left; padding: 0.625rem 0.25rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th {
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  font-weight: 600;
+}
+.gap-table th:not(:first-child), .gap-table td:not(:first-child) {
+  text-align: right;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Accounts ---------- */
+
+.account {
+  padding: 1.125rem 0;
+  border-bottom: 1px solid var(--rule);
+  margin-top: 0 !important;
+}
+.account > * + * { margin-top: 0.5rem; }
+.account .meta { color: var(--ice); font-size: 0.8125rem; font-family: var(--mono); }
+.account .people { list-style: none; padding: 0; color: var(--ink-dim); font-size: 0.875rem; }
+.account .people li { margin: 0.125rem 0; }
+.account-text { overflow-wrap: anywhere; }
+
+#more { margin-top: 1.5rem; }
+
+/* ---------- Method page ---------- */
+
+.method strong { font-weight: 650; }
+.method sub { font-size: 0.7em; }
+
+@media (max-width: 420px) {
+  .gap-figures { grid-template-columns: 1fr; }
+}
