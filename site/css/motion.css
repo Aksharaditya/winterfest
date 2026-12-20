@@ -215,6 +215,26 @@
   pointer-events: none;
 }
 
+/* Record page: bars grow from their left end. */
+#places .bar-fill {
+  transform-origin: left center;
+}
+
+/* Moving between pages: a short crossfade while the top bar stays put
+   (View Transitions; browsers without it just change page as before). */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  .topbar {
+    view-transition-name: topbar;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 260ms;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html:not(.motion-recording) .motion-snow,
   html:not(.motion-recording) .motion-ripple,
