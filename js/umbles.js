@@ -23,12 +23,27 @@ const SWAY_SETTLE_MS = 4000; // time to get the phone to the chest before sway c
 const POINT_LIMIT_MS = 45000;
 const POINT_GRACE_MS = 500;
 const FINGER_ALLOWANCE = 8; // px of forgiveness around a target for a fingertip
-const STORE_KEY = "umbles.baseline.v1";
+const STORE_BASE = "umbles.baseline.v1";
+const PERSON_KEY = "umbles.person.v1"; // who is testing on this phone ("" = the owner)
+
+// Crew check: each person on the phone has their own baseline. The owner keeps
+// the plain keys; anyone else gets the same key with ":<id>" on the end.
+function person() {
+  try {
+    return localStorage.getItem(PERSON_KEY) || "";
+  } catch (error) {
+    return "";
+  }
+}
+function keyFor(base) {
+  const id = person();
+  return id ? base + ":" + id : base;
+}
 
 const $ = (id) => document.getElementById(id);
 const CHILL_SECONDS = 180;
 const TAP_WAIT_MS = 120000; // give up on the tap part if nobody taps
-const PRACTICE_KEY = "umbles.practice.v1";
+const PRACTICE_BASE = "umbles.practice.v1";
 const screens = ["u-start", "u-countdown", "u-tap", "u-point", "u-sway", "u-result", "u-chill"];
 let run = null;
 let motionAllowed = null; // null until the visitor has been asked once
@@ -50,7 +65,7 @@ function show(id, phase, seconds) {
 
 function loadBaseline() {
   try {
-    const saved = JSON.parse(localStorage.getItem(STORE_KEY));
+    const saved = JSON.parse(localStorage.getItem(keyFor(STORE_BASE)));
     return saved && saved.tap ? saved : null;
   } catch (error) {
     return null;
@@ -59,7 +74,7 @@ function loadBaseline() {
 
 function saveBaseline(result) {
   try {
-    localStorage.setItem(STORE_KEY, JSON.stringify({ ...result, at: new Date().toISOString() }));
+    localStorage.setItem(keyFor(STORE_BASE), JSON.stringify({ ...result, at: new Date().toISOString() }));
     return true;
   } catch (error) {
     return false;
@@ -68,7 +83,7 @@ function saveBaseline(result) {
 
 function hasPractised() {
   try {
-    return localStorage.getItem(PRACTICE_KEY) === "1";
+    return localStorage.getItem(keyFor(PRACTICE_BASE)) === "1";
   } catch (error) {
     return true; // storage blocked: do not nag for a practice run every time
   }
@@ -76,7 +91,7 @@ function hasPractised() {
 
 function markPractised() {
   try {
-    localStorage.setItem(PRACTICE_KEY, "1");
+    localStorage.setItem(keyFor(PRACTICE_BASE), "1");
   } catch (error) {
     // private mode: nothing to remember
   }
@@ -84,7 +99,7 @@ function markPractised() {
 
 function clearBaseline() {
   try {
-    localStorage.removeItem(STORE_KEY);
+    localStorage.removeItem(keyFor(STORE_BASE));
   } catch (error) {
     // nothing to clear
   }
@@ -622,11 +637,18 @@ $("u-chill-start").addEventListener("click", async () => {
 $("u-clear").addEventListener("click", () => {
   clearBaseline();
   try {
-    localStorage.removeItem(PRACTICE_KEY);
+    localStorage.removeItem(keyFor(PRACTICE_BASE));
   } catch (error) {
     // nothing to clear
   }
   describeStart();
+});
+
+// Another script (the crew picker) changed who is testing: redraw the start screen.
+document.addEventListener("umbles:person", () => {
+  if (running) return;
+  describeStart();
+  show("u-start", "start");
 });
 
 describeStart();

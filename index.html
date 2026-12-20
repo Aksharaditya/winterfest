@@ -8,6 +8,10 @@
   <meta name="theme-color" content="#05080d">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%2305080d'/%3E%3Cpath d='M12 4v16M5 8l14 8M19 8 5 16' fill='none' stroke='%23a9d8ff' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Umbles">
   <link rel="canonical" href="https://aksharaditya.github.io/winterfest/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Umbles Test: has the cold got to your hands?">
@@ -19,7 +23,7 @@
   <link rel="preload" href="fonts/FiraSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="css/test.css?v=7">
-  <link rel="stylesheet" href="css/motion.css?v=5">
+  <link rel="stylesheet" href="css/motion.css?v=6">
 </head>
 <body>
   <header class="topbar">
@@ -41,6 +45,7 @@
       <h1>Has the cold got to your hands?</h1>
       <p class="lead">A 60-second check of how far the cold has slowed your hands, measured against your own warm baseline.</p>
       <p class="muted">Set your baseline at home while you are warm. Then check yourself, or someone with you, before you shovel, drive or work outside in the cold. A crew on a winter shift can check each other the same way.</p>
+      <div id="u-crew"></div>
       <button id="u-begin" type="button">Start the test</button>
       <p class="muted" id="u-baseline-note"></p>
       <ol class="steps">
@@ -53,6 +58,7 @@
         <img src="img/qr-live.svg" alt="QR code that opens this test on a phone" width="132" height="132">
         <p>This test is built for a phone. Scan the code to open it on yours. It also works here with a mouse, without the standing part.</p>
       </aside>
+      <nav id="u-tools" aria-label="More tools"></nav>
       <a class="onward" href="record.html">Why this exists: 31 years of US winter deaths, state by state
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <p class="fine">This is a screen for cold-slowed hands. It also reads how steadily you stand, but that is not part of the headline score. It is not a diagnosis and does not measure body temperature. Signs of hypothermia, as listed by <a href="https://www.ready.gov/winter-weather">Ready.gov</a>: &ldquo;Shivering, exhaustion, confusion, fumbling hands, memory loss, slurred speech or drowsiness.&rdquo; If you see them, get medical help. In the US, call 911.</p>
@@ -117,8 +123,8 @@
       <p><a href="method.html">How it works and what it cannot tell you</a> · <a href="record.html">The record</a></p>
     </footer>
   </main>
-  <script src="js/umbles.js?v=8" type="module"></script>
-  <script src="js/umbles-extras.js?v=5" type="module"></script>
-  <script src="js/motion/main.js?v=5" type="module"></script>
+  <script src="js/umbles.js?v=9" type="module"></script>
+  <script src="js/umbles-extras.js?v=6" type="module"></script>
+  <script src="js/motion/main.js?v=6" type="module"></script>
 </body>
 </html>

@@ -5,7 +5,16 @@
 
 import { fromBaseline } from "./umbles-history.js";
 
-const HISTORY_KEY = "umbles.history.v1";
+const HISTORY_BASE = "umbles.history.v1";
+// Each person on the phone keeps their own history (see person() in umbles.js).
+function historyKey() {
+  try {
+    const id = localStorage.getItem("umbles.person.v1") || "";
+    return id ? HISTORY_BASE + ":" + id : HISTORY_BASE;
+  } catch (error) {
+    return HISTORY_BASE;
+  }
+}
 const HISTORY_MAX = 20;
 const $ = (id) => document.getElementById(id);
 
@@ -82,7 +91,7 @@ function setUpWeather() {
 
 function loadHistory() {
   try {
-    const saved = JSON.parse(localStorage.getItem(HISTORY_KEY));
+    const saved = JSON.parse(localStorage.getItem(historyKey()));
     return Array.isArray(saved) ? saved : [];
   } catch (error) {
     return [];
@@ -91,7 +100,7 @@ function loadHistory() {
 
 function saveHistory(history) {
   try {
-    localStorage.setItem(HISTORY_KEY, JSON.stringify(history.slice(-HISTORY_MAX)));
+    localStorage.setItem(historyKey(), JSON.stringify(history.slice(-HISTORY_MAX)));
   } catch (error) {
     // private mode: the list just will not persist
   }
@@ -236,7 +245,7 @@ document.addEventListener("umbles:cue", cue);
 
 $("u-clear").addEventListener("click", () => {
   try {
-    localStorage.removeItem(HISTORY_KEY);
+    localStorage.removeItem(historyKey());
   } catch (error) {
     // nothing to clear
   }
