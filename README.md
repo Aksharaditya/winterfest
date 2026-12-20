@@ -62,7 +62,7 @@ python3 -m unittest discover tests
 ```
 
 ```bash
-node --test tests/
+node --test tests/umbles-score.test.mjs
 ```
 
 ## Repo map
