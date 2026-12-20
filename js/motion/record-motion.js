@@ -11,6 +11,7 @@
 import { motionAllowed } from "./env.js";
 import { play, riseIn, whenSeen, EASE_OUT } from "./reveal.js";
 import { initCountUp } from "./count-up.js";
+import { scrambleIn } from "./scramble.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -69,8 +70,42 @@ function growBars(rows) {
     const fill = row.querySelector(".bar-fill");
     if (!fill) continue;
     play(fill, [{ transform: "scaleX(0)" }, { transform: "none" }], { duration: 650, delay: index * 60 });
+    scrambleIn(row.querySelector(".bar-value"), { delay: index * 60 });
     index += 1;
   }
+}
+
+// A photo arrives slowly as it scrolls into view: the frame rises a little and
+// fades in, and the picture settles from a 4% zoom inside it. It waits until
+// the image has loaded, so nothing pops in half-drawn. Once only, no parallax.
+// The frame (.photo) clips the zoom.
+function revealPhoto(photo) {
+  const img = photo.querySelector("img");
+  if (!img) return;
+  const hero = photo.classList.contains("photo-hero");
+  whenSeen(photo, () => {
+    const go = () => {
+      if (hero) {
+        // The hero (masked, full-bleed, first screen): only the picture moves.
+        // It comes up out of a slow 8% zoom, like eyes adjusting to the cold.
+        play(img, [
+          { opacity: 0, transform: "scale(1.08)" },
+          { opacity: 1, transform: "none" },
+        ], { duration: 1600 });
+        return;
+      }
+      play(photo, [
+        { opacity: 0, transform: "translateY(20px)" },
+        { opacity: 1, transform: "none" },
+      ], { duration: 900 });
+      play(img, [{ transform: "scale(1.04)" }, { transform: "none" }], { duration: 1100 });
+    };
+    if (img.complete && img.naturalWidth) go();
+    else {
+      img.addEventListener("load", go, { once: true });
+      img.addEventListener("error", () => {}, { once: true }); // a broken image just stays as it is
+    }
+  }, 0.2);
 }
 
 export function initRecordMotion() {
@@ -84,8 +119,9 @@ export function initRecordMotion() {
     fn(el);
   };
 
-  // New pieces of the page: the squares, the map, the big figures.
+  // New pieces of the page: the squares, the map, the big figures, photos.
   const scan = () => {
+    for (const photo of document.querySelectorAll(".photo")) once(photo, revealPhoto);
     const grid = $("tiles");
     if (grid && grid.querySelector(".tile")) once(grid, waveTiles);
     once($("state-map"), sweepMap);
@@ -109,6 +145,8 @@ export function initRecordMotion() {
       }
     }
   }).observe(app, { childList: true, subtree: true });
+  // Photos may sit anywhere on the page, outside #app.
+  new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });
 
   // The picked state.
   new MutationObserver((records) => {
