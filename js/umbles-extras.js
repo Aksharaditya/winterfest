@@ -219,3 +219,11 @@ $("u-clear").addEventListener("click", () => {
 });
 
 setUpWeather();
+
+// After one visit the test opens with no signal (see sw.js). Local preview
+// servers are skipped so development never fights a cache.
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  navigator.serviceWorker.register("sw.js").catch(() => {
+    // no offline copy on this browser: the page still works online
+  });
+}
