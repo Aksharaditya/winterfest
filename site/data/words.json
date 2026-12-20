@@ -1,0 +1,81 @@
+{
+ "note": "Counts of NOAA's own event accounts that mention each word, among fatal winter events that have an account of the event itself. A mention is not a cause of death, and an account can mention several words.",
+ "accounts_searched": 2057,
+ "words": [
+  {
+   "word": "avalanche",
+   "accounts": 257,
+   "deaths_in_those_events": 321
+  },
+  {
+   "word": "hypothermia",
+   "accounts": 228,
+   "deaths_in_those_events": 290
+  },
+  {
+   "word": "lost control of a vehicle",
+   "accounts": 211,
+   "deaths_in_those_events": 262
+  },
+  {
+   "word": "exposure",
+   "accounts": 119,
+   "deaths_in_those_events": 145
+  },
+  {
+   "word": "power outage",
+   "accounts": 75,
+   "deaths_in_those_events": 156
+  },
+  {
+   "word": "stranded or stuck",
+   "accounts": 50,
+   "deaths_in_those_events": 61
+  },
+  {
+   "word": "homeless",
+   "accounts": 49,
+   "deaths_in_those_events": 66
+  },
+  {
+   "word": "shoveling snow",
+   "accounts": 43,
+   "deaths_in_those_events": 69
+  },
+  {
+   "word": "elderly",
+   "accounts": 39,
+   "deaths_in_those_events": 50
+  },
+  {
+   "word": "found outside or in the snow",
+   "accounts": 37,
+   "deaths_in_those_events": 43
+  },
+  {
+   "word": "heart attack",
+   "accounts": 31,
+   "deaths_in_those_events": 45
+  },
+  {
+   "word": "carbon monoxide",
+   "accounts": 19,
+   "deaths_in_those_events": 29
+  },
+  {
+   "word": "generator",
+   "accounts": 14,
+   "deaths_in_those_events": 40
+  },
+  {
+   "word": "alcohol",
+   "accounts": 10,
+   "deaths_in_those_events": 10
+  },
+  {
+   "word": "fell through ice",
+   "accounts": 5,
+   "deaths_in_those_events": 10
+  }
+ ]
+}

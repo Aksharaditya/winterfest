@@ -1,0 +1,52 @@
+{
+ "source": {
+  "name": "Cook County Medical Examiner Case Archive",
+  "url": "https://datacatalog.cookcountyil.gov/d/cjeq-bs86",
+  "licence": "Public Domain (as stated on the dataset)",
+  "fetched": "2026-12-20",
+  "note": "Counts of cases the Medical Examiner flagged as cold related. Counts only: no case rows are stored."
+ },
+ "all_cases_in_archive": 100562,
+ "cold_related_total": 708,
+ "first_cold_related_death": "2014-10-31",
+ "last_cold_related_death": "2026-12-07",
+ "by_year": {
+  "2014": 14,
+  "2015": 23,
+  "2016": 31,
+  "2017": 33,
+  "2018": 57,
+  "2019": 76,
+  "2020": 83,
+  "2021": 83,
+  "2022": 112,
+  "2023": 55,
+  "2024": 56,
+  "2025": 44,
+  "2026": 41
+ },
+ "by_month": {
+  "1": 202,
+  "2": 126,
+  "3": 72,
+  "4": 26,
+  "5": 9,
+  "6": 2,
+  "9": 2,
+  "10": 26,
+  "11": 86,
+  "12": 157
+ },
+ "by_sex": {
+  "Female": 152,
+  "Male": 556
+ },
+ "by_age_band": {
+  "0-17": 2,
+  "18-39": 109,
+  "40-59": 280,
+  "60-79": 242,
+  "80+": 72,
+  "Unknown": 3
+ }
+}
