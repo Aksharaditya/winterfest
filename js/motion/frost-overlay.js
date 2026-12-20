@@ -15,7 +15,6 @@ import { motionAllowed, makeRandom } from "./env.js";
 
 const FULL_AT = 25; // percent slower that gives full frost
 const DPR_CAP = 1.5;
-const GROW_MS = 7000; // how long frost takes to form where it grows
 
 let canvas = null;
 let hideTimer = 0;
@@ -28,10 +27,8 @@ function readColour(name, fallback) {
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 }
 
-// The frost is built as a list of short strokes, each with the time it
-// forms (its distance from where its fern started). The result screen draws
-// them all at once; the start screen draws them in order, so the frost grows.
-const STEP = 6; // longest stroke, in px: long stems are cut up so growth is smooth
+// The frost is built as a list of short strokes and drawn all at once.
+const STEP = 6; // longest stroke, in px
 
 function colour(rgb, alpha) {
   return `rgb(${rgb[0]} ${rgb[1]} ${rgb[2]} / ${alpha.toFixed(3)})`;
@@ -78,13 +75,12 @@ function star(out, x, y, r, alpha, rgb, t) {
   }
 }
 
-// All the strokes for a screen of w by h px. `level` 0..1 is how frozen;
-// `scale` makes the band deeper (the start screen, where it sits behind text).
-function buildFrost(w, h, level, scale = 1, stars = true, strength = 1) {
+// All the strokes for a screen of w by h px. `level` 0..1 is how frozen.
+function buildFrost(w, h, level) {
   const ice = readColour("--ice", [145, 201, 223]);
   const ink = readColour("--ink", [238, 245, 248]);
   const random = makeRandom(31);
-  const reach = Math.min(Math.min(w, h) * (0.07 + 0.15 * level), 120) * scale; // how far in the frost gets
+  const reach = Math.min(Math.min(w, h) * (0.07 + 0.15 * level), 120); // how far in the frost gets
   const fade = (x, y) => Math.max(0, 1 - Math.min(x, y, w - x, h - y) / reach);
   const out = [];
 
@@ -103,18 +99,18 @@ function buildFrost(w, h, level, scale = 1, stars = true, strength = 1) {
       const length = reach * (0.35 + random() * 0.45);
       const angle = edge.inward + (random() - 0.5) * 0.9;
       const rgb = random() < 0.3 ? ink : ice;
-      fern(out, random, fade, x, y, angle, length, 2, Math.min(0.9, (0.2 + 0.25 * level) * strength), rgb, random() * reach * 0.3);
+      fern(out, random, fade, x, y, angle, length, 2, 0.2 + 0.25 * level, rgb, random() * reach * 0.3);
     }
   }
   // The corners freeze first and furthest.
   const corners = [[0, 0, Math.PI / 4], [w, 0, (3 * Math.PI) / 4], [0, h, -Math.PI / 4], [w, h, (-3 * Math.PI) / 4]];
   for (const [x, y, angle] of corners) {
     for (let k = -1; k <= 1; k += 1) {
-      fern(out, random, fade, x, y, angle + k * 0.45, reach * (1.1 + random() * 0.3), 3, Math.min(0.95, (0.24 + 0.3 * level) * strength), strength > 1 ? ink : ice, 0);
+      fern(out, random, fade, x, y, angle + k * 0.45, reach * (1.1 + random() * 0.3), 3, 0.24 + 0.3 * level, ice, 0);
     }
   }
   // A few loose crystals in the band.
-  const count = stars ? Math.round(4 + 12 * level) : 0;
+  const count = Math.round(4 + 12 * level);
   for (let i = 0; i < count; i += 1) {
     const edge = edges[Math.floor(random() * 4)];
     const [ex, ey] = edge.at(random() * edge.len);
@@ -228,117 +224,45 @@ export function initFrostOverlay() {
   });
 }
 
-// Grow frost into `layer` (a canvas) of w by h px: strokes are drawn in the
-// order they form, over `ms`, then nothing more is drawn. Returns a stop
-// function. Without `animate`, or under reduced motion, it is drawn at once.
-export function growFrost(layer, w, h, { level = 1, scale = 1, haze = 0.2, animate = true, ms = GROW_MS, stars = false, strength = 1 } = {}) {
-  const frost = buildFrost(w, h, level, scale, stars, strength);
-  const ctx = prepare(layer, frost, w, h, haze);
-  const strokes = frost.strokes;
-  const total = strokes.length ? strokes[strokes.length - 1].t : 0;
-  let drawn = 0;
-  let raf = 0;
-  let safety = 0;
-  const stop = () => {
-    window.cancelAnimationFrame(raf);
-    window.clearTimeout(safety);
-  };
-  const finish = () => {
-    stop();
-    drawStrokes(ctx, strokes, drawn, strokes.length);
-    drawn = strokes.length;
-  };
-  if (!animate || !motionAllowed()) {
-    finish();
-    return stop;
-  }
-  const began = performance.now();
-  const frame = (now) => {
-    const p = Math.min(1, (now - began) / ms);
-    const reached = total * (1 - Math.pow(1 - p, 1.8)); // fast at first, then slow
-    let next = drawn;
-    while (next < strokes.length && strokes[next].t <= reached) next += 1;
-    drawStrokes(ctx, strokes, drawn, next);
-    drawn = next;
-    if (p < 1) raf = window.requestAnimationFrame(frame);
-    else finish();
-  };
-  raf = window.requestAnimationFrame(frame);
-  safety = window.setTimeout(finish, ms + 400); // complete even with no frames
-  return stop;
+// ---------- A soft frosted edge (app start screen, website title) ----------
+// No lines: a pale haze at the corners and edges, like condensation on glass.
+// Plain CSS gradients (frostfx.css), so it costs nothing per frame. It fades
+// in once over about two seconds and then stays still.
+
+export function frostEdge(className) {
+  const edge = document.createElement("div");
+  edge.className = "motion-frost-edge " + className;
+  edge.setAttribute("aria-hidden", "true");
+  return edge;
 }
-
-// ---------- The start screen: frost forming on the glass ----------
-// Behind the content (the headline stays sharp), over the backdrop photo. It
-// grows slowly in from the edges, corners first and furthest, over about
-// seven seconds, then holds still: no drawing after that. Each frame draws
-// only the strokes that formed since the last one. Under reduced motion it is
-// drawn complete and fades in.
-
-const START_LEVEL = 0.85;
-const START_SCALE = 1.6;
-const START_STRENGTH = 1.6; // behind the text, so the lines can be clear
 
 export function initStartFrost() {
   const start = document.getElementById("u-start");
   if (!start) return;
-  let layer = null;
-  let stopGrowth = () => {};
+  const edge = frostEdge("motion-frost-edge--screen");
+  edge.hidden = start.hidden;
+  document.body.append(edge);
   let leaveTimer = 0;
-  let shown = false;
 
-  function stop() {
-    stopGrowth();
-  }
-
-  function grow(animate) {
-    if (!layer) {
-      layer = document.createElement("canvas");
-      layer.className = "motion-frost motion-frost--start";
-      layer.setAttribute("aria-hidden", "true");
-      document.body.append(layer);
-    }
-    stop();
+  const show = () => {
     window.clearTimeout(leaveTimer);
-    layer.hidden = false;
-    layer.classList.remove("is-leaving");
-    const [w, h] = screenSize();
-    stopGrowth = growFrost(layer, w, h, { level: START_LEVEL, scale: START_SCALE, haze: 0.14, animate, strength: START_STRENGTH });
-    if (!shown) {
-      layer.classList.remove("is-on", "is-still");
-      if (!motionAllowed()) layer.classList.add("is-still");
-      void layer.offsetWidth;
-      layer.classList.add("is-on");
-    }
-    shown = true;
-  }
-
-  function leave() {
-    if (!layer || !shown) return;
-    shown = false;
-    stop();
-    layer.classList.remove("is-on");
-    layer.classList.add("is-leaving");
+    edge.classList.remove("is-leaving");
+    edge.hidden = false;
+    edge.classList.add("is-on");
+  };
+  const leave = () => {
+    if (!edge.classList.contains("is-on")) return;
+    edge.classList.remove("is-on");
+    edge.classList.add("is-leaving");
     leaveTimer = window.setTimeout(() => {
-      layer.classList.remove("is-leaving");
-      layer.hidden = true;
+      edge.classList.remove("is-leaving");
+      edge.hidden = true;
     }, 320);
-  }
+  };
 
   document.addEventListener("umbles:phase", (event) => {
-    if ((event.detail || {}).phase === "start") {
-      if (!shown) grow(true);
-    } else {
-      leave();
-    }
+    if ((event.detail || {}).phase === "start") show();
+    else leave();
   });
-  // A new screen size: redraw it complete, without growing again.
-  let resizeTimer = 0;
-  window.addEventListener("resize", () => {
-    window.clearTimeout(resizeTimer);
-    resizeTimer = window.setTimeout(() => {
-      if (shown) grow(false);
-    }, 200);
-  });
-  if (!start.hidden) grow(true);
+  if (!start.hidden) show();
 }

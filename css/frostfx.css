@@ -19,23 +19,6 @@
   opacity: 1;
   animation: motion-frost-creep 2400ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
-/* The start screen's frost sits behind the content, over the backdrop photo.
-   It grows by drawing, so the layer itself only fades in. */
-.motion-frost--start {
-  z-index: -1;
-}
-.motion-frost--start.is-on {
-  animation: motion-frost-fade 1200ms ease-out both;
-}
-/* The website's title screen: inside the section, over the photo, behind
-   the text. */
-.motion-frost--story {
-  position: absolute;
-  z-index: -1;
-}
-.motion-frost--story.is-on {
-  animation: motion-frost-fade 1600ms ease-out both;
-}
 .motion-frost.is-on.is-still {
   animation: motion-frost-fade 400ms ease-out both;
 }
@@ -53,6 +36,36 @@
 @keyframes motion-frost-fade {
   from { opacity: 0; }
   to { opacity: 1; }
+}
+
+/* ---------- Soft frosted edge (app start screen, website title) ----------
+   A pale haze at the corners and edges, like condensation on glass. No
+   lines, no sparkle. Behind the text, over the photo. Fades in once. */
+.motion-frost-edge {
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(90% 55% at 0% 0%, color-mix(in srgb, var(--ink) 30%, transparent) 0%, transparent 62%),
+    radial-gradient(90% 55% at 100% 0%, color-mix(in srgb, var(--ice) 30%, transparent) 0%, transparent 62%),
+    radial-gradient(80% 45% at 0% 100%, color-mix(in srgb, var(--ice) 22%, transparent) 0%, transparent 60%),
+    radial-gradient(80% 45% at 100% 100%, color-mix(in srgb, var(--ink) 20%, transparent) 0%, transparent 60%),
+    linear-gradient(90deg, color-mix(in srgb, var(--ice) 14%, transparent) 0%, transparent 14%, transparent 86%, color-mix(in srgb, var(--ice) 14%, transparent) 100%);
+}
+.motion-frost-edge--screen {
+  position: fixed;
+}
+.motion-frost-edge--story {
+  position: absolute;
+}
+.motion-frost-edge.is-on {
+  opacity: 1;
+  animation: motion-frost-fade 2000ms ease-out both;
+}
+.motion-frost-edge.is-leaving {
+  opacity: 0;
+  transition: opacity 300ms ease-in;
 }
 
 /* ---------- Ice crystal (frost-crystal.js) ----------
@@ -207,12 +220,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html:not(.motion-recording) .motion-frost.is-on {
+  html:not(.motion-recording) .motion-frost.is-on,
+  html:not(.motion-recording) .motion-frost-edge.is-on {
     animation: motion-frost-fade 400ms ease-out both;
   }
 }
 
 @media print {
   .motion-frost,
+  .motion-frost-edge,
   .motion-chill-dial { display: none; }
 }
