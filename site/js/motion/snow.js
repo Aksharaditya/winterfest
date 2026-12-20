@@ -52,10 +52,15 @@ function makeSprite() {
   sprite.height = size;
   const g = sprite.getContext("2d");
   const half = size / 2;
+  // The flake takes the page's ink colour (--ink).
+  const raw = window.getComputedStyle(document.documentElement).getPropertyValue("--ink").trim();
+  const hex = /^#([0-9a-f]{6})$/i.exec(raw);
+  const n = hex ? parseInt(hex[1], 16) : 0xeef2f9;
+  const rgb = `${(n >> 16) & 255} ${(n >> 8) & 255} ${n & 255}`;
   const glow = g.createRadialGradient(half, half, 0, half, half, half);
-  glow.addColorStop(0, "rgba(255,255,255,1)");
-  glow.addColorStop(0.3, "rgba(255,255,255,0.85)");
-  glow.addColorStop(1, "rgba(255,255,255,0)");
+  glow.addColorStop(0, `rgb(${rgb} / 1)`);
+  glow.addColorStop(0.3, `rgb(${rgb} / 0.85)`);
+  glow.addColorStop(1, `rgb(${rgb} / 0)`);
   g.fillStyle = glow;
   g.fillRect(0, 0, size, size);
   return sprite;
