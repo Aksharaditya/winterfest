@@ -4,6 +4,28 @@
 // which tools/build_storm_summary.py builds from the NOAA Storm Events Database.
 
 const PAGE_SIZE = 10;
+
+// A tile map: one square per state, placed roughly where the state is.
+// [abbreviation, column, row, slug]. Positions are a layout choice, not data.
+const TILES = [
+  ["AK", 0, 0, "alaska"], ["ME", 10, 0, "maine"],
+  ["VT", 9, 1, "vermont"], ["NH", 10, 1, "new-hampshire"],
+  ["WA", 0, 2, "washington"], ["ID", 1, 2, "idaho"], ["MT", 2, 2, "montana"], ["ND", 3, 2, "north-dakota"],
+  ["MN", 4, 2, "minnesota"], ["WI", 5, 2, "wisconsin"], ["MI", 6, 2, "michigan"], ["NY", 8, 2, "new-york"],
+  ["MA", 9, 2, "massachusetts"], ["RI", 10, 2, "rhode-island"],
+  ["OR", 0, 3, "oregon"], ["NV", 1, 3, "nevada"], ["WY", 2, 3, "wyoming"], ["SD", 3, 3, "south-dakota"],
+  ["IA", 4, 3, "iowa"], ["IL", 5, 3, "illinois"], ["IN", 6, 3, "indiana"], ["OH", 7, 3, "ohio"],
+  ["PA", 8, 3, "pennsylvania"], ["NJ", 9, 3, "new-jersey"], ["CT", 10, 3, "connecticut"],
+  ["CA", 0, 4, "california"], ["UT", 1, 4, "utah"], ["CO", 2, 4, "colorado"], ["NE", 3, 4, "nebraska"],
+  ["MO", 4, 4, "missouri"], ["KY", 5, 4, "kentucky"], ["WV", 6, 4, "west-virginia"], ["VA", 7, 4, "virginia"],
+  ["MD", 8, 4, "maryland"], ["DE", 9, 4, "delaware"],
+  ["AZ", 1, 5, "arizona"], ["NM", 2, 5, "new-mexico"], ["KS", 3, 5, "kansas"], ["AR", 4, 5, "arkansas"],
+  ["TN", 5, 5, "tennessee"], ["NC", 6, 5, "north-carolina"], ["SC", 7, 5, "south-carolina"],
+  ["DC", 8, 5, "district-of-columbia"],
+  ["OK", 3, 6, "oklahoma"], ["LA", 4, 6, "louisiana"], ["MS", 5, 6, "mississippi"], ["AL", 6, 6, "alabama"],
+  ["GA", 7, 6, "georgia"],
+  ["HI", 0, 7, "hawaii"], ["TX", 3, 7, "texas"], ["FL", 8, 7, "florida"],
+];
 const $ = (id) => document.getElementById(id);
 
 const state = { index: null, guidance: null, gap: null, cook: null, words: null, current: null, events: [], place: "All", shown: 0 };
@@ -233,14 +255,61 @@ function topPlace(counts) {
   return named.length ? named[0][0] : null;
 }
 
-// NOAA does not file an individual record for every death, so the bars can
-// add up to fewer deaths than the total. Say how many.
+// NOAA keeps two things: a death total on each event, and a separate file of
+// individual death records with a place. They do not always add up to the
+// same number, in either direction. Say both.
 function placesNote(counts, deaths) {
   const note = $("places-note");
   if (!note) return;
   const listed = Object.values(counts).reduce((sum, n) => sum + n, 0);
-  note.textContent = "NOAA filed an individual record, with a place of death, for " +
-    number(listed) + " of the " + number(deaths) + " deaths. \u201cUnknown\u201d is NOAA\u2019s own label.";
+  note.textContent = "These bars count NOAA\u2019s individual death records: " + number(listed) +
+    " here. Its event totals add up to " + number(deaths) +
+    (listed === deaths ? "." : ". The two files do not always match.") +
+    " \u201cUnknown\u201d is NOAA\u2019s own label.";
+}
+
+// Draw the tile map above the picker. Shade follows recorded deaths; a state
+// with no deaths in the record is drawn empty and cannot be picked.
+function drawTiles() {
+  const picker = $("state-picker");
+  const grid = el("div", "tiles");
+  grid.id = "tiles";
+  grid.setAttribute("role", "group");
+  grid.setAttribute("aria-label", "Pick a state on the map");
+  const bySlug = new Map(state.index.states.map((row) => [row.slug, row]));
+  const most = Math.max(...state.index.states.map((row) => row.deaths));
+  for (const [abbr, column, line, slug] of TILES) {
+    const row = bySlug.get(slug);
+    const tile = el("button", "tile", abbr);
+    tile.type = "button";
+    tile.style.gridColumn = String(column + 1);
+    tile.style.gridRow = String(line + 1);
+    tile.dataset.slug = slug;
+    if (row) {
+      // Square-root scale, so small states still show against Texas and Illinois.
+      tile.style.setProperty("--heat", (0.12 + 0.88 * Math.sqrt(row.deaths / most)).toFixed(3));
+      tile.setAttribute("aria-label", row.state + ", " + number(row.deaths) + " recorded deaths");
+      tile.title = row.state + ": " + number(row.deaths);
+      tile.addEventListener("click", () => {
+        picker.value = picker.value === slug ? "" : slug;
+        picker.dispatchEvent(new Event("change"));
+      });
+    } else {
+      tile.disabled = true;
+      tile.setAttribute("aria-label", abbr + ", no winter deaths in NOAA's record");
+      tile.title = "No winter deaths in NOAA's record";
+    }
+    grid.append(tile);
+  }
+  const key = el("p", "muted tiles-key", "Each square is a state. Brighter means more deaths in NOAA's record. Tap one, or use the list.");
+  const label = document.querySelector('label[for="state-picker"]');
+  label.before(grid, key);
+}
+
+function markTile(slug) {
+  for (const tile of document.querySelectorAll(".tile")) {
+    tile.setAttribute("aria-pressed", String(tile.dataset.slug === slug && slug !== ""));
+  }
 }
 
 function showNational() {
@@ -319,6 +388,7 @@ function drawPlaceFilter(row) {
 }
 
 async function showState(slug) {
+  markTile(slug || "");
   if (!slug) {
     state.current = null;
     showNational();
@@ -373,6 +443,7 @@ async function start() {
   $("app").hidden = false;
   const picker = $("state-picker");
   for (const row of state.index.states) picker.append(new Option(row.state, row.slug));
+  drawTiles();
   picker.addEventListener("change", () => {
     showState(picker.value);
     // Keep the address in step, so a state can be linked to: record.html#texas
