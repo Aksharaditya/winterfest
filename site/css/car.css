@@ -238,3 +238,6 @@ body.car-flash::after {
 }
 .car-honest .icon { width: 1.375rem; height: 1.375rem; flex: none; margin-top: 0.125rem; color: var(--ice); stroke-width: 1.5; }
 .reminder { border: 1px solid color-mix(in oklab, var(--engine-on) 45%, transparent); }
+
+/* Tidy pass: one radius system across the app, 14px controls, 20px panels. */
+.car-honest, .reminder, .engine .face { border-radius: 1.25rem; }
