@@ -133,6 +133,21 @@
   animation: motion-breathe 8s ease-in-out infinite;
 }
 
+/* Cold-hand challenge: the big ring drains over two minutes while it revolves,
+   with a faint cold glow behind the timer. */
+.motion-ring[data-phase="chill"] .motion-ring__ticks {
+  animation-duration: 24s;
+}
+
+.motion-ring[data-phase="chill"] .motion-ring__dial {
+  opacity: 0.85;
+}
+
+.motion-ring[data-phase="chill"] .motion-ring__orb {
+  opacity: 0.14;
+  animation: motion-breathe 10s ease-in-out infinite;
+}
+
 @keyframes motion-revolve {
   to {
     transform: rotate(360deg);

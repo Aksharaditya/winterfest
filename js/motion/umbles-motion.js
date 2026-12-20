@@ -19,8 +19,9 @@ const SCREENS = {
   "u-point": "point",
   "u-sway": "sway",
   "u-result": "result",
+  "u-chill": "chill",
 };
-const SNOW_PHASES = new Set(["start", "result"]);
+const SNOW_PHASES = new Set(["start", "result", "chill"]);
 const TICKS = 60;
 const RADIUS = 86;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
@@ -148,6 +149,11 @@ export function initUmblesMotion() {
     if (phase === "start") return placeBackdrop();
     if (phase === "countdown") return placeAround(textBox($("u-countdown-number")), 200);
     if (phase === "sway") return placeAround(textBox($("u-sway-time")), 200);
+    if (phase === "chill") {
+      // The big one: the screen a visitor watches for two minutes.
+      const size = Math.round(Math.min(document.documentElement.clientWidth * 0.72, 280));
+      return placeAround(textBox($("u-chill-time")), size);
+    }
     if (phase === "tap") {
       const pad = $("u-tap-pad");
       if (!pad) return false;
@@ -222,6 +228,9 @@ export function initUmblesMotion() {
     } else if (next === "sway") {
       drain(detail.durationMs, detail.startedAt);
       enter(false);
+    } else if (next === "chill") {
+      drain(detail.durationMs, detail.startedAt);
+      spinIn(); // nothing is being timed by taps here
     } else if (next === "result") {
       spinIn();
     } else if (next === "start") {
