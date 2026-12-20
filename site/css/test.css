@@ -1,0 +1,375 @@
+/*
+  test.css: the look of the Umbles Test page (index.html). Phone first.
+  Colours and scale mirror the palette in the Better ui chat's tokens.css
+  (cold neutrals, ice blue for the interface, one warm signal colour).
+  Motion lives in motion.css and never depends on anything here.
+
+  One rule the page cannot lose: [hidden] must win, because the script
+  switches screens with the hidden attribute.
+*/
+
+:root {
+  color-scheme: dark;
+  --bg: #05080d;
+  --bg-raised: #0c121a;
+  --glass: rgb(8 12 18 / 0.62);
+  --ink: #eef3f8;
+  --ink-dim: #9aa9ba;
+  --ink-faint: #5d6b7c;
+  --rule: #1b2633;
+  --ice: #a9d8ff;
+  --signal: #ff5a36;
+  --accent: var(--ice); /* the motion ring follows this */
+  --bar: 3.25rem;
+  --gutter: clamp(1rem, 4vw, 2rem);
+  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { -webkit-text-size-adjust: 100%; height: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1, h2, h3, p, ol, ul { margin: 0; }
+a { color: var(--ice); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+:focus-visible { outline: 2px solid var(--ice); outline-offset: 3px; }
+
+.muted { color: var(--ink-dim); font-size: 0.875rem; }
+.fine { color: var(--ink-faint); font-size: 0.8125rem; line-height: 1.5; }
+.fine a { color: var(--ink-dim); }
+
+/* ---------- Top bar: frosted, fixed ---------- */
+
+.topbar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 10;
+  height: var(--bar);
+  padding: 0 var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  border-bottom: 1px solid var(--rule);
+}
+
+.mark {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.icon {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mark .icon { color: var(--ice); }
+
+.topnav { display: flex; gap: 1.25rem; }
+.topnav a {
+  color: var(--ink-dim);
+  font-size: 0.8125rem;
+  text-decoration: none;
+  padding: 0.75rem 0;
+}
+.topnav a:hover { color: var(--ink); }
+
+/* ---------- Page frame ---------- */
+
+main {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: calc(var(--bar) + 1.25rem) var(--gutter) 1.5rem;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Each screen fills the space under the bar. */
+main > section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.center { align-items: center; justify-content: center; text-align: center; }
+
+h2 {
+  font-size: 1.375rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  font-weight: 650;
+}
+
+.eyebrow {
+  color: var(--ice);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.big {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  font-size: clamp(4.5rem, 1rem + 22vw, 9rem);
+}
+
+/* ---------- Buttons ---------- */
+
+button {
+  font: inherit;
+  font-weight: 650;
+  color: #04121f;
+  background: var(--ice);
+  border: 0;
+  border-radius: 999px;
+  width: 100%;
+  min-height: 3.75rem;
+  padding: 0.875rem 1.25rem;
+  cursor: pointer;
+  transition: transform 120ms cubic-bezier(0.2, 0, 0, 1), background-color 120ms;
+}
+button:active { transform: scale(0.98); }
+
+button.quiet {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  min-height: 3.25rem;
+  font-weight: 550;
+}
+button.quiet:hover { border-color: var(--ink-faint); }
+
+/* ---------- Start ---------- */
+
+#u-start { gap: 1.125rem; }
+
+#u-start h1 {
+  font-size: clamp(2.75rem, 1.2rem + 8vw, 4.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  font-weight: 750;
+}
+
+.lead { font-size: 1.125rem; line-height: 1.45; color: var(--ink); max-width: 30rem; }
+
+#u-begin { min-height: 4.25rem; font-size: 1.125rem; margin-top: 0.25rem; }
+
+.steps {
+  list-style: none;
+  padding: 0;
+  counter-reset: step;
+  border-top: 1px solid var(--rule);
+}
+.steps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 2.25rem 1fr auto;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.875rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.steps li::before {
+  content: "0" counter(step);
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  color: var(--ice);
+}
+.steps span { color: var(--ink-faint); font-family: var(--mono); font-size: 0.8125rem; }
+
+#u-weather { display: grid; gap: 0.5rem; }
+
+#u-desktop-note { display: none; }
+@media (min-width: 900px) and (pointer: fine) {
+  #u-desktop-note {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    padding: 0.875rem;
+    border: 1px solid var(--rule);
+    border-radius: 1rem;
+    background: var(--bg-raised);
+  }
+  #u-desktop-note img { background: #fff; border-radius: 0.5rem; padding: 4px; flex: none; }
+}
+
+.onward {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 550;
+}
+.onward .icon { color: var(--ice); }
+
+/* ---------- Timed screens: nothing to scroll, nothing to read twice ---------- */
+
+#u-tap, #u-point { gap: 0.5rem; }
+
+#u-tap-pad, #u-stage {
+  flex: 1;
+  min-height: 55svh;
+  border: 1px solid rgb(169 216 255 / 0.45);
+  border-radius: 1.75rem;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+#u-tap-pad {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  cursor: pointer;
+}
+
+#u-stage { position: relative; overflow: hidden; border-color: var(--rule); }
+
+#u-target {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+  background: var(--ice);
+  box-shadow: 0 0 0 6px rgb(169 216 255 / 0.14);
+}
+
+/* During a timed part the footer and the nav links get out of the way. */
+main:has(#u-countdown:not([hidden]), #u-tap:not([hidden]), #u-point:not([hidden]), #u-sway:not([hidden]), #u-chill:not([hidden])) footer {
+  display: none;
+}
+
+#u-sway p.muted, #u-chill p { max-width: 22rem; }
+/* Room for the motion ring around the number, so it never crosses the text. */
+#u-sway .big, #u-chill .big, #u-countdown .big { margin: 5.75rem 0; }
+#u-chill .big { font-size: clamp(3.75rem, 1rem + 16vw, 6rem); }
+#u-sway button, #u-chill button { max-width: 22rem; margin-top: 0.5rem; }
+
+/* ---------- Result ---------- */
+
+#u-result { gap: 0.875rem; }
+#u-headline { margin-top: 0.25rem; }
+#u-result[data-band="slower"] #u-headline,
+#u-result[data-band="much-slower"] #u-headline { color: var(--signal); }
+
+#u-verdict { font-size: 1.125rem; line-height: 1.45; }
+
+#u-rows { border-top: 1px solid var(--rule); }
+.u-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 1rem;
+  row-gap: 0.125rem;
+  padding: 0.875rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.u-row-label { font-weight: 600; }
+.u-row-value { grid-column: 1; color: var(--ink-dim); font-size: 0.875rem; }
+.u-row-change {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  color: var(--ink-dim);
+  text-align: right;
+}
+.u-row-change[data-worse="true"] { color: var(--signal); }
+
+#u-record-line {
+  padding: 1rem;
+  border-radius: 1rem;
+  background: var(--bg-raised);
+  border: 1px solid var(--rule);
+  font-size: 0.9375rem;
+}
+
+#u-weather-result { margin-top: -0.25rem; }
+
+#u-history h3 {
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+#u-history ol {
+  list-style: none;
+  padding: 0;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  color: var(--ink-dim);
+}
+#u-history li { padding: 0.375rem 0; border-bottom: 1px solid var(--rule); }
+
+/* ---------- Error and footer ---------- */
+
+#u-error {
+  color: #1a0500;
+  background: var(--signal);
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+}
+
+footer {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  display: grid;
+  gap: 0.5rem;
+}
+
+/* ---------- Laptop: keep the phone column, give it air ---------- */
+
+@media (min-width: 900px) {
+  main { padding-top: calc(var(--bar) + 3rem); }
+  #u-tap-pad, #u-stage { min-height: 26rem; }
+}
