@@ -95,7 +95,7 @@ export function initUmblesMotion() {
         { transform: `translate(${x}px, ${y}px) scale(0.3)`, opacity: strong ? 0.9 : 0.6 },
         { transform: `translate(${x}px, ${y}px) scale(${end})`, opacity: 0 },
       ],
-      { duration: strong ? 420 : 340, easing: "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+      { duration: strong ? 420 : 340, easing: EASE_OUT },
     );
   }
 
@@ -202,7 +202,13 @@ export function initUmblesMotion() {
   }
 
   function position() {
-    if (phase === "start") return placeBackdrop();
+    if (phase === "start") {
+      // A still dial behind the headline that scrolls with the page, rather
+      // than one pinned to the screen that floats over whatever passes.
+      const title = document.querySelector("#u-start h1");
+      const size = Math.round(Math.min(document.documentElement.clientWidth * 0.9, 440));
+      return title ? placeAround(title.getBoundingClientRect(), size) : placeBackdrop();
+    }
     if (phase === "countdown") return placeAroundNumber($("u-countdown-number"), 200);
     if (phase === "sway") return placeAroundNumber($("u-sway-time"), 200);
     if (phase === "chill") {
@@ -216,6 +222,8 @@ export function initUmblesMotion() {
       return placeAround(box, Math.round(Math.min(260, Math.min(box.width, box.height) * 0.8)));
     }
     if (phase === "result") {
+      // No dial around words ("No score"): a dial means something was timed.
+      if ($("u-headline") && $("u-headline").dataset.kind === "words") return false;
       const box = textBox($("u-headline"));
       const size = box ? Math.round(Math.max(180, Math.min(300, box.width * 1.5))) : 220;
       return placeAround(box, size);
@@ -266,7 +274,7 @@ export function initUmblesMotion() {
         { opacity: 0, transform: "rotate(-160deg) scale(0.55)", filter: "blur(10px)" },
         { opacity: 1, transform: "none", filter: "blur(0px)" },
       ],
-      { duration: 1100, easing: "cubic-bezier(0.12, 0.9, 0.2, 1)" },
+      { duration: 900, easing: EASE_OUT },
     );
   }
 
@@ -293,6 +301,7 @@ export function initUmblesMotion() {
       for (const animation of body.getAnimations()) animation.cancel();
     }
     clearTapEffects(next === "tap" || next === "point");
+    ring.classList.remove("is-done");
     setSnowWanted(SNOW_PHASES.has(next));
     ring.dataset.phase = next || "";
     stopDrain();
@@ -368,7 +377,7 @@ export function initUmblesMotion() {
     ripple(detail.x, detail.y, RIPPLE_SIZE, false);
     const count = $("u-tap-count");
     if (canAnimate(count)) {
-      count.animate([{ transform: "scale(1.12)" }, { transform: "none" }], { duration: 140, easing: "ease-out" });
+      count.animate([{ transform: "scale(1.12)" }, { transform: "none" }], { duration: 140, easing: EASE_OUT });
     }
   });
 
@@ -391,7 +400,7 @@ export function initUmblesMotion() {
         { transform: "scale(1)", opacity: 0.9, offset: 0.65 },
         { transform: "scale(1)", opacity: 0 },
       ],
-      { duration: 280, easing: "ease-out" },
+      { duration: 280, easing: EASE_OUT },
     );
   });
 
@@ -401,6 +410,22 @@ export function initUmblesMotion() {
     if (!target || !motionAllowed()) return;
     const box = target.getBoundingClientRect();
     ripple(box.left + box.width / 2, box.top + box.height / 2, box.width, true);
+  });
+
+  // Time is up on the cold-hand timer: the dial stops revolving, the arc is
+  // shown fully spent, and the dial gives one short settle so the eye goes
+  // back to it. Under reduced motion the dial just stops.
+  document.addEventListener("umbles:cue", (event) => {
+    const detail = event.detail || {};
+    if (detail.phase !== "chill" || phase !== "chill") return;
+    if (drainAnimation) drainAnimation.finish();
+    ring.classList.add("is-done");
+    if (canAnimate(body)) {
+      body.animate(
+        [{ transform: "scale(0.94)", opacity: 0.6 }, { transform: "none", opacity: 1 }],
+        { duration: 500, easing: EASE_OUT },
+      );
+    }
   });
 
   // The countdown digits zoom in out of focus on each tick (nothing is timed yet).
