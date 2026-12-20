@@ -620,6 +620,12 @@ strong, b, h2, h3, button, .tabbar a { font-weight: 400; }
   --glass-edge: inset 0 1px 0 rgb(255 255 255 / 0.22), inset 0 -1px 0 rgb(255 255 255 / 0.04), 0 10px 30px rgb(3 12 18 / 0.35);
   --glass-line: rgb(220 233 239 / 0.16);
   --blend: linear-gradient(120deg, #dce9ef 0%, #91c9df 38%, #c57e4d 100%);
+
+  --glass-bg: linear-gradient(140deg, rgb(238 242 249 / 0.13) 0%, rgb(170 190 240 / 0.08) 55%, rgb(22 131 176 / 0.07) 100%);
+  --glass-blur: blur(22px) saturate(170%);
+  --glass-edge: inset 0 1px 0 rgb(255 255 255 / 0.22), inset 0 -1px 0 rgb(255 255 255 / 0.04), 0 10px 30px rgb(3 12 18 / 0.35);
+  --glass-line: rgb(220 233 239 / 0.16);
+  --blend: linear-gradient(120deg, #f2f5fb 0%, #c9d4f6 42%, #a3b1ea 78%, #bba6dc 100%);
 }
 /* -5% tracking on all text set in the serif. The mono keeps a lighter touch. */
 body { letter-spacing: -0.05em; }
@@ -633,6 +639,12 @@ body {
     radial-gradient(55% 40% at 96% 12%, rgb(197 126 77 / 0.34) 0%, transparent 70%),
     radial-gradient(70% 50% at 70% 78%, rgb(22 131 176 / 0.30) 0%, transparent 72%),
     radial-gradient(50% 40% at 10% 92%, rgb(163 194 208 / 0.20) 0%, transparent 70%),
+    #071a24;
+
+    radial-gradient(60% 45% at 8% 4%, rgb(150 198 240 / 0.30) 0%, transparent 70%),
+    radial-gradient(55% 40% at 96% 12%, rgb(110 152 232 / 0.26) 0%, transparent 70%),
+    radial-gradient(70% 50% at 70% 78%, rgb(64 112 204 / 0.26) 0%, transparent 72%),
+    radial-gradient(40% 30% at 14% 94%, rgb(197 126 77 / 0.12) 0%, transparent 70%),
     #071a24;
   background-attachment: fixed;
 }
@@ -717,7 +729,7 @@ body.is-app .icon { stroke-width: 1.5; }
 body.is-app .icon * { vector-effect: non-scaling-stroke; }
 
 /* ---------- Type: serif for claims and numbers, Inter 400/500 for the rest ---------- */
-body.is-app .eyebrow { color: var(--ink-dim); font-weight: 500; font-size: 0.8125rem; letter-spacing: 0; }
+body.is-app .eyebrow { color: var(--ink-dim); font-weight: 400; font-size: 0.8125rem; }
 body.is-app #u-start h1,
 body.is-app main.page h1 {
   font-family: var(--display);
@@ -727,19 +739,19 @@ body.is-app main.page h1 {
   letter-spacing: -0.05em;
   text-wrap: balance;
 }
-body.is-app h2 { font-size: 1.375rem; font-weight: 500; letter-spacing: -0.05em; line-height: 1.25; }
+body.is-app h2 { font-size: 1.375rem; font-weight: 400; letter-spacing: -0.05em; line-height: 1.25; }
 body.is-app .lead { font-size: 1.0625rem; line-height: 1.5; color: var(--ink-dim); max-width: 26rem; }
-body.is-app .mark { font-weight: 500; font-size: 0.8125rem; letter-spacing: 0; }
+body.is-app .mark { font-weight: 400; font-size: 0.8125rem; }
 body.is-app .big { letter-spacing: -0.05em; line-height: 0.88; }
 body.is-app .muted { line-height: 1.45; }
 body.is-app .onward { font-weight: 400; }
-body.is-app .u-row-label { font-weight: 500; }
+body.is-app .u-row-label { font-weight: 400; }
 
 /* ---------- Buttons: control radius, not pills; tall for cold fingers ---------- */
 body.is-app button {
   border-radius: 0.875rem;
   min-height: 3.5rem;
-  font-weight: 500;
+  font-weight: 400;
   font-size: 1rem;
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18);
   transition: transform 140ms var(--ease-out), background-color 140ms var(--ease-out), border-color 140ms var(--ease-out);
@@ -748,15 +760,17 @@ body.is-app button:active { transform: scale(0.98); }
 body.is-app button.quiet {
   min-height: 3rem;
   font-weight: 400;
-  background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-edge);
-  border: 1px solid var(--hair);
-  box-shadow: none;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-line);
+  box-shadow: var(--glass-edge);
 }
 @media (hover: hover) {
   body.is-app button.quiet:hover { border-color: rgb(220 233 239 / 0.18); }
   body.is-app .topnav a:hover { color: var(--ink); }
 }
-body.is-app #u-begin { min-height: 3.75rem; font-size: 1.0625rem; font-weight: 600; margin-top: 0.5rem; }
+body.is-app #u-begin { min-height: 3.75rem; font-size: 1.0625rem; font-weight: 400; margin-top: 0.5rem; }
 
 /* ---------- Start: one photo, one claim, one button ---------- */
 body.is-app #u-start { position: relative; gap: 1rem; }
@@ -866,7 +880,7 @@ body.is-app .u-row { padding: 0.875rem 0; }
 body.is-app #u-record-line, body.is-app #u-advice blockquote { border-color: var(--hair); }
 
 /* ---------- Tab bar: quiet, one stroke, the current tab in the accent ---------- */
-body.is-app .tabbar a { font-weight: 400; letter-spacing: 0; font-size: 0.6875rem; }
+body.is-app .tabbar a { font-weight: 400; font-size: 0.6875rem; }
 body.is-app .tabbar a .icon { width: 1.375rem; height: 1.375rem; stroke-width: 1.5; }
 body.is-app .tabbar { border-top-color: var(--hair); }
 
@@ -881,24 +895,34 @@ button:active, .tabbar a:active, #u-tools a:active, a.onward:active { opacity: 0
 .tabbar { padding: 0.25rem 0.5rem calc(0.25rem + env(safe-area-inset-bottom, 0px)); }
 .tabbar a { min-height: 2.75rem; }
 
-/* ---------- better-ui pass on the app ---------- */
-/* Icon stroke follows the text beside it: 1.5px at 400, 2px beside the
-   500-600 weight of buttons and the wordmark. */
-body.is-app button .icon,
-body.is-app .mark .icon { stroke-width: 2; }
+/* ---------- better-ui + glass, one source of truth for app surfaces ---------- */
+/* Geist Serif has one weight, so every icon draws at 1.5px beside 400 text. */
+body.is-app .icon { stroke-width: 1.5; }
 
-/* Raised tiles and quiet buttons get their edge from a shadow ring, with a
-   transparent border kept so forced-colors mode still draws one. */
+/* One glass recipe for every raised surface in the app: frost, a lit top
+   edge, a soft float. The 1px border stays so forced-colors draws an edge. */
 body.is-app .u-parts li,
 body.is-app #u-tools a,
 body.is-app button.quiet,
-body.is-app .crew-empty {
-  border: 1px solid transparent;
-  box-shadow: 0 0 0 1px oklch(1 0 0 / 0.08);
+body.is-app .crew-empty,
+body.is-app .u-more {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid var(--glass-line);
+  box-shadow: var(--glass-edge);
 }
 @media (hover: hover) {
-  body.is-app #u-tools a:hover { border-color: transparent; box-shadow: 0 0 0 1px oklch(1 0 0 / 0.18); }
-  body.is-app button.quiet:hover { border-color: transparent; box-shadow: 0 0 0 1px oklch(1 0 0 / 0.18); }
+  body.is-app #u-tools a:hover,
+  body.is-app button.quiet:hover { border-color: rgb(238 242 249 / 0.32); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  body.is-app .u-parts li, body.is-app #u-tools a, body.is-app button.quiet,
+  body.is-app .crew-empty, body.is-app .u-more, .topbar, .tabbar {
+    background: var(--bg-raised);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }
 
 /* Concentric corners on the laptop QR note: 8px image + 16px padding + 1px border. */
