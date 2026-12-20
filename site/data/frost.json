@@ -1,0 +1,96 @@
+{
+  "about": "Quotes and sources for frost.html, the frostbite clock. Every quote is word for word from a National Weather Service (NWS) page. 'checked' says how it was checked.",
+  "checked": "script, 21 Dec 2026: each page was fetched and each quote was found word for word in the page's visible text (HTML comments removed).",
+  "formula": {
+    "text": "Wind chill (ºF) = 35.74 + 0.6215T - 35.75(V^0.16) + 0.4275T(V^0.16)",
+    "where": "T = Air Temperature (F), V = Wind Speed (mph)",
+    "source": "National Weather Service, Understanding Wind Chill",
+    "url": "https://www.weather.gov/safety/cold-wind-chill-chart",
+    "checked": "script, 21 Dec 2026: found on the page; the same formula is printed on the chart PDF. The test (tests/frost-calc.test.mjs) checks it reproduces all 216 chart cells."
+  },
+  "chart": {
+    "title": "NWS Wind Chill Chart (PDF, effective 11/01/01)",
+    "url": "https://www.weather.gov/media/safety/windchillchart3.pdf",
+    "covers": "Air temperature 40 °F down to -45 °F, wind 5 to 60 mph, in steps of 5",
+    "bands_minutes": [30, 10, 5],
+    "method": "The chart shades cells by frostbite time: 30 minutes, 10 minutes and 5 minutes. The page uses the chart cell at the conditions, or the next colder and windier cell between them. Where a band edge crosses a cell, the cell takes the shading that covers most of it.",
+    "checked": "script, 21 Dec 2026: the PDF was fetched, its numbers read with pdftotext, the page rendered at 200 dpi, and each cell's background matched to the three legend colours. The result is the table in site/js/frost-calc.js."
+  },
+  "quotes": {
+    "range": {
+      "text": "Wind chill temperature is only defined for temperatures at or below 50°F and wind speeds above 3 mph.",
+      "source": "National Weather Service, Understanding Wind Chill",
+      "url": "https://www.weather.gov/safety/cold-wind-chill-chart",
+      "checked": "script, 21 Dec 2026"
+    },
+    "example": {
+      "text": "If the temperature is 0°F and the wind is blowing at 15 mph, the wind chill is -19°F. At this wind chill temperature, exposed skin can freeze in 30 minutes.",
+      "source": "National Weather Service, Understanding Wind Chill",
+      "url": "https://www.weather.gov/safety/cold-wind-chill-chart",
+      "checked": "script, 21 Dec 2026"
+    },
+    "freezing": {
+      "text": "In summary, you can only get frostbite if the actual air temperature, not the wind chill temperature, near your skin is below freezing.",
+      "source": "National Weather Service, Understanding Wind Chill",
+      "url": "https://www.weather.gov/safety/cold-wind-chill-chart",
+      "checked": "script, 21 Dec 2026"
+    },
+    "cold": {
+      "text": "Cold is dangerous with or without wind.",
+      "source": "National Weather Service, Understanding Wind Chill",
+      "url": "https://www.weather.gov/safety/cold-wind-chill-chart",
+      "checked": "script, 21 Dec 2026"
+    },
+    "sun": {
+      "text": "Bright sunshine may increase the wind chill temperature by 10°F to 18°F.",
+      "source": "National Weather Service, Understanding Wind Chill",
+      "url": "https://www.weather.gov/safety/cold-wind-chill-chart",
+      "checked": "script, 21 Dec 2026"
+    },
+    "children": {
+      "text": "Use the existing chart as a starting point and be even more cautious with children, the elderly, and persons with compromised health.",
+      "source": "National Weather Service, Understanding Wind Chill",
+      "url": "https://www.weather.gov/safety/cold-wind-chill-chart",
+      "checked": "script, 21 Dec 2026"
+    },
+    "height": {
+      "text": "based on readings from the national standard height of 33 feet, which is the typical height of an anemometer",
+      "source": "National Weather Service, Understanding Wind Chill",
+      "url": "https://www.weather.gov/safety/cold-wind-chill-chart",
+      "checked": "script, 21 Dec 2026"
+    }
+  },
+  "guidance": [
+    {
+      "heading": "Outside",
+      "text": "Cover exposed skin to reduce your risk of frostbite or hypothermia. Try to seek shelter from the wind as much as possible while outside.",
+      "source": "National Weather Service, During Extremely Cold Weather",
+      "url": "https://www.weather.gov/safety/cold-during",
+      "checked": "script, 21 Dec 2026"
+    },
+    {
+      "heading": "Signs",
+      "text": "Redness or pain in any skin area may be the first sign of frostbite.",
+      "then": "Other signs include:",
+      "items": ["a white or grayish-yellow skin area", "skin that feels unusually firm or waxy", "numbness"],
+      "source": "National Weather Service, During Extremely Cold Weather",
+      "note": "The NWS page marks this list \"From CDC\".",
+      "url": "https://www.weather.gov/safety/cold-during",
+      "checked": "script, 21 Dec 2026"
+    },
+    {
+      "heading": "If you suspect frostbite",
+      "text": "If you suspect frostbite, immediately move inside to a heated location and begin warming the affected areas using warm water or body heat. Do not use hot water or radiant heat such as a fireplace since affected areas can be easily burned. Seek medical attention for severe frostbite.",
+      "source": "National Weather Service, During Extremely Cold Weather",
+      "url": "https://www.weather.gov/safety/cold-during",
+      "checked": "script, 21 Dec 2026"
+    },
+    {
+      "heading": "Get help",
+      "text": "If your skin turns blue or gray, is very swollen, blistered or feels hard and numb even under the surface, go to a hospital as soon as possible.",
+      "source": "National Weather Service, During Extremely Cold Weather",
+      "url": "https://www.weather.gov/safety/cold-during",
+      "checked": "script, 21 Dec 2026"
+    }
+  ]
+}

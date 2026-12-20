@@ -1,0 +1,215 @@
+/*
+  frost.css: the frostbite clock (frost.html). Loaded after test.css and
+  pages.css, which set the palette, type, top bar and buttons.
+  The hero number moves from ice toward the warm signal colour as the
+  frostbite time gets shorter. Nothing here hides [hidden].
+*/
+
+main.page.frost h1 { font-size: clamp(3rem, 1.2rem + 9vw, 4.25rem); }
+
+/* ---------- The tool: one column on a phone, two on a laptop ---------- */
+
+.f-tool { display: grid; gap: 1.75rem; margin-top: 1.75rem !important; }
+.f-inputs { display: grid; gap: 1rem; margin: 0; }
+
+#f-locate {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 3.5rem;
+}
+#f-locate .icon { width: 1.25rem; height: 1.25rem; stroke-width: 1.75; }
+#f-locate:disabled { opacity: 0.6; cursor: progress; }
+#f-status { margin-top: -0.25rem; }
+
+.f-or {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--ink-faint);
+  font-size: 0.8125rem;
+}
+.f-or::before, .f-or::after { content: ""; flex: 1; border-top: 1px solid var(--rule); }
+
+/* Units: two radios drawn as one switch. */
+.f-units {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0.25rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  min-width: 0;
+}
+.f-units legend {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.f-units label {
+  position: relative;
+  margin: 0;
+  display: grid;
+  font-size: 1rem;
+  font-weight: 550;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink-dim);
+  cursor: pointer;
+}
+.f-units input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.f-units span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  border-radius: 999px;
+}
+.f-units input:checked + span { background: var(--bg-raised); color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink-faint); }
+.f-units input:focus-visible + span { outline: 2px solid var(--ice); outline-offset: 2px; }
+
+.f-field label { margin-bottom: 0.375rem; }
+.f-entry { position: relative; }
+.f-entry input {
+  font: inherit;
+  font-family: var(--mono);
+  font-size: 1.375rem; /* 16 px or more, so iPhones do not zoom */
+  color: var(--ink);
+  background: var(--bg-raised);
+  border: 1px solid var(--rule);
+  border-radius: 0.75rem;
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 0 4.5rem 0 1rem;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+.f-entry input::-webkit-outer-spin-button,
+.f-entry input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.f-entry input::placeholder { color: var(--ink-faint); }
+.f-entry input:focus-visible { outline: 2px solid var(--ice); outline-offset: 2px; border-color: transparent; }
+.f-suffix {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ink-dim);
+  font-size: 1rem;
+  pointer-events: none;
+}
+
+/* ---------- The result ---------- */
+
+.f-result {
+  --tone: var(--ice);
+  margin: 0 !important;
+  padding: 1.25rem 1.25rem 1.375rem;
+  background: var(--bg-raised);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--tone);
+  border-radius: 1rem;
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+  min-width: 0;
+}
+.f-result > * { margin: 0 !important; }
+.f-result[data-band="empty"], .f-result[data-band="undefined"] { --tone: var(--ink-faint); }
+.f-result[data-band="none"] { --tone: var(--ice); }
+.f-result[data-band="30"] { --tone: #e3b8a6; }
+.f-result[data-band="10"] { --tone: #ff8f73; }
+.f-result[data-band="5"], .f-result[data-band="beyond"] { --tone: var(--signal); }
+@supports (color: color-mix(in oklab, red, blue)) {
+  .f-result[data-band="30"] { --tone: color-mix(in oklab, var(--ice) 55%, var(--signal)); }
+  .f-result[data-band="10"] { --tone: color-mix(in oklab, var(--ice) 25%, var(--signal)); }
+}
+
+.f-hero { display: flex; align-items: flex-start; gap: 0.25rem; color: var(--tone); }
+.f-hero .big { font-size: clamp(5rem, 1rem + 22vw, 8.5rem); }
+.f-result[data-band="empty"] .f-hero, .f-result[data-band="undefined"] .f-hero { color: var(--ink-faint); }
+.f-hero-unit { font-family: var(--display); font-weight: 800; font-size: 2rem; line-height: 1; padding-top: 0.375rem; }
+
+.f-band { font-size: 1.25rem; line-height: 1.3; font-weight: 650; }
+.f-result[data-band="5"] .f-band, .f-result[data-band="beyond"] .f-band { color: var(--signal); }
+
+/* The three chart bands, the current one filled. */
+.f-scale {
+  list-style: none;
+  padding: 0 !important;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.375rem;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+}
+.f-result .f-scale li {
+  margin: 0;
+  padding: 0.375rem 0.5rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.5rem;
+  color: var(--ink-faint);
+  text-align: center;
+}
+.f-result[data-band="30"] [data-step="30"],
+.f-result[data-band="10"] [data-step="10"],
+.f-result[data-band="5"] [data-step="5"] {
+  background: var(--tone);
+  border-color: var(--tone);
+  color: #1a0500;
+  font-weight: 700;
+}
+.f-result[data-band="empty"] .f-scale,
+.f-result[data-band="undefined"] .f-scale { display: none; }
+
+#f-note:empty { display: none; }
+.f-quote { border-left: 2px solid var(--rule); padding-left: 0.75rem; }
+
+.f-hero, .f-result, .f-scale li { transition: color 300ms ease, border-color 300ms ease, background-color 300ms ease; }
+@media (prefers-reduced-motion: reduce) {
+  .f-hero, .f-result, .f-scale li { transition: none; }
+}
+
+/* ---------- What to do ---------- */
+
+.f-todo blockquote { border-left-color: var(--signal); }
+.f-todo blockquote h3 {
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  font-weight: 600;
+  margin-bottom: 0.375rem;
+}
+.f-todo blockquote ul { margin: 0.25rem 0 0; padding-left: 1.25rem; }
+main.page .f-todo blockquote li { margin: 0.125rem 0; }
+.f-todo blockquote p.muted { margin-top: 0.625rem; }
+
+/* ---------- Fine print ---------- */
+
+.f-fine h2 { font-size: 1rem; color: var(--ink-dim); }
+.f-fine ul { padding-left: 1.125rem; }
+main.page .f-fine li { margin: 0.625rem 0; }
+.f-fine strong { color: var(--ink-dim); font-weight: 600; }
+.f-fine a { overflow-wrap: anywhere; }
+[data-quote] { overflow-wrap: anywhere; }
+
+.frost .onward { margin-top: 3rem; }
+
+/* ---------- Laptop: inputs beside the answer ---------- */
+
+@media (min-width: 760px) {
+  .f-tool { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: start; }
+  .f-result { position: sticky; top: calc(var(--bar) + 1.5rem); }
+}
