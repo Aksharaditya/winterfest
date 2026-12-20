@@ -98,7 +98,17 @@ class DocsTest(unittest.TestCase):
             self.assertIn(f"{value:,}", readme)
         method = (SITE / "method.html").read_text(encoding="utf-8")
         self.assertIn(f"{states['totals']['events']:,}", method)
-        self.assertIn(f"{states['totals']['fatality_rows']:,} of the {states['totals']['deaths']:,}", method)
+        self.assertIn(f"{states['totals']['fatality_rows']:,}", method)
+
+    def test_no_page_claims_individual_records_are_a_subset_of_the_totals(self):
+        # In some states NOAA's individual death records outnumber its event totals,
+        # so "X of the Y deaths" would be false. The pages must not say it.
+        states = load("states.json")
+        more_records = [row["state"] for row in states["states"]
+                        if sum(row["place_of_death"].values()) > row["deaths"]]
+        self.assertTrue(more_records, "expected at least one state where the two files disagree")
+        script = (SITE / "js" / "app.js").read_text(encoding="utf-8")
+        self.assertNotIn(" of the \" + number(deaths)", script)
 
     def test_every_local_link_in_the_pages_exists(self):
         for page in sorted(SITE.glob("*.html")):

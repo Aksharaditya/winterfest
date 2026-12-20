@@ -58,6 +58,35 @@ select {
   min-height: 3.5rem;
 }
 
+/* ---------- Tile map of the states ---------- */
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(11, 1fr);
+  gap: 3px;
+  margin-top: 1.5rem;
+}
+.tile {
+  aspect-ratio: 1;
+  min-height: 0;
+  width: auto;
+  padding: 0;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  background: rgb(255 90 54 / var(--heat, 0));
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: clamp(0.5625rem, 2.4vw, 0.8125rem);
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1;
+}
+.tile:hover { border-color: var(--ink-dim); }
+.tile[aria-pressed="true"] { border-color: var(--ink); box-shadow: 0 0 0 2px var(--ink); z-index: 1; position: relative; }
+.tile:disabled { background: transparent; border: 1px dashed var(--rule); color: var(--ink-faint); cursor: default; }
+.tile:active { transform: none; }
+.tiles-key { margin-top: 0.5rem !important; }
+
 /* ---------- The count ---------- */
 
 #scope-name { border-top: 0; padding-top: 0; margin-top: 2rem; }

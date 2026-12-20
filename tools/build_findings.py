@@ -50,7 +50,7 @@ def findings():
         f"- Where people died: **{n(vehicle)}** in a vehicle ({round(100 * vehicle / totals['fatality_rows'])}%), "
         f"**{n(outside)}** outside ({round(100 * outside / totals['fatality_rows'])}%) and "
         f"**{n(home)}** at home ({round(100 * home / totals['fatality_rows'])}%), "
-        f"out of {n(totals['fatality_rows'])} deaths with a place recorded or marked unknown.",
+        f"out of {n(totals['fatality_rows'])} individual death records in NOAA's files.",
         "- Most deaths recorded: " + ", ".join(f"{row['state']} ({n(row['deaths'])})" for row in top) + ".",
         f"- Of {n(searched)} fatal events that NOAA wrote up individually, "
         f"{n(words['hypothermia']['accounts'])} mention hypothermia, "
