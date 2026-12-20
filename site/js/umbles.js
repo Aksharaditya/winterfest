@@ -291,6 +291,31 @@ const VERDICTS = {
   "much-slower": "Your hands are much slower than your warm baseline. If you are out in the cold, get somewhere warm now.",
 };
 
+// One line from the 31-year record under the result, built from data/states.json
+// so the number is never typed by hand. The page works without it.
+async function showRecordLine() {
+  let line = $("u-record-line");
+  if (!line) {
+    line = document.createElement("p");
+    line.id = "u-record-line";
+    $("u-rows").after(line);
+  }
+  line.hidden = true;
+  try {
+    const response = await fetch("data/states.json");
+    if (!response.ok) return;
+    const data = await response.json();
+    const outside = data.place_of_death["Outside/Open Areas"];
+    if (!outside) return;
+    line.textContent = "Why this matters: " + outside.toLocaleString("en-US") + " of the " +
+      data.totals.deaths.toLocaleString("en-US") + " winter-storm deaths in NOAA\u2019s record, " +
+      data.years[0] + " to " + data.years[1] + ", happened outside.";
+    line.hidden = false;
+  } catch (error) {
+    // no network: leave the line out
+  }
+}
+
 function showResult(result) {
   const baseline = loadBaseline();
   const rows = $("u-rows");
@@ -330,6 +355,7 @@ function showResult(result) {
   $("u-save-note").textContent = "";
   show("u-result", "result");
   emit("umbles:result", { run: result, baseline, change });
+  showRecordLine();
 }
 
 async function start() {
