@@ -1,0 +1,20 @@
+# secrets
+.env
+.env.*
+*.pem
+*.key
+service-account*.json
+
+# tools and editors
+node_modules/
+__pycache__/
+*.pyc
+.vercel/
+.claude/
+.DS_Store
+.vscode/
+.idea/
+
+# local scratch
+*.zip
+tmp/
