@@ -29,5 +29,13 @@ Hackstead: Winterfest, theme Winter Emergency Services. Read `docs/RULES.md` for
 ## Stack suggestion (a suggestion only)
 Lag Phase used a static site: plain HTML, CSS and vanilla JavaScript in a `site/` folder, no build step, JSON data files, a small serverless function in `api/` when a server was needed, Python scripts in `tools/` for data work, and a few tests. It deployed from `vercel.json` (output directory `site`), with a GitHub Pages workflow and a Render copy as backups. He knows this setup, so it is the fastest path. If the idea needs something else (for example a mobile app or a framework), say why and ask.
 
+## Design rules
+Read `DESIGN.md` before any visual change and keep it up to date with what Akshar approves or rejects. Banned outright:
+- Default fonts (Inter, Roboto, Arial). This project is Geist Serif with Geist Mono.
+- Purple or indigo gradients, glowing orbs, auras, gradient headlines. Flat surfaces; the one action colour is for things you can tap.
+- Bento grids, a rounded card around every piece of text, heavy left borders, emoji as icons.
+- Fake social proof: no placeholder metrics, no invented testimonials.
+- Broad "make it look better" passes. Change one screen or component at a time, from a reference Akshar named, with hover, focus and reduced-motion states.
+
 ## Docs to keep in the repo
 `README.md` (what it is, live link, video link, how to run), `BUILD-LOG.md`, `CREDITS.md` (libraries, data sources, fonts, icons, with licences), and a `LICENSE`.
