@@ -153,6 +153,63 @@ document.addEventListener("umbles:result", (event) => {
   if (weather) line.textContent = describeWeather(weather);
 });
 
+// Keep the screen awake while the visitor cannot touch it (hand in the cold,
+// or phone against the chest), and give a sound and a buzz when that part ends,
+// because they may not be looking at the screen.
+let wakeLock = null;
+let audio = null;
+let lastPhase = "start";
+
+async function keepAwake(on) {
+  try {
+    if (on && !wakeLock && navigator.wakeLock) {
+      wakeLock = await navigator.wakeLock.request("screen");
+      wakeLock.addEventListener("release", () => { wakeLock = null; });
+    } else if (!on && wakeLock) {
+      await wakeLock.release();
+      wakeLock = null;
+    }
+  } catch (error) {
+    wakeLock = null; // not supported or refused: the test still works
+  }
+}
+
+function cue() {
+  try {
+    if (navigator.vibrate) navigator.vibrate([120, 80, 120]);
+    if (!audio) return;
+    const tone = audio.createOscillator();
+    const gain = audio.createGain();
+    tone.frequency.value = 880;
+    gain.gain.setValueAtTime(0.0001, audio.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.2, audio.currentTime + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + 0.35);
+    tone.connect(gain).connect(audio.destination);
+    tone.start();
+    tone.stop(audio.currentTime + 0.4);
+  } catch (error) {
+    // no sound or vibration here: nothing else depends on it
+  }
+}
+
+// Sound may only start from a tap, so the audio context is made on the first one.
+document.addEventListener("pointerdown", () => {
+  try {
+    const Context = window.AudioContext || window.webkitAudioContext;
+    if (!audio && Context) audio = new Context();
+    if (audio && audio.state === "suspended") audio.resume();
+  } catch (error) {
+    audio = null;
+  }
+}, { passive: true });
+
+document.addEventListener("umbles:phase", (event) => {
+  const phase = event.detail.phase;
+  keepAwake(phase !== "start" && phase !== "result");
+  if ((lastPhase === "sway" || lastPhase === "chill") && phase !== lastPhase) cue();
+  lastPhase = phase;
+});
+
 $("u-clear").addEventListener("click", () => {
   try {
     localStorage.removeItem(HISTORY_KEY);

@@ -31,6 +31,11 @@
     .u-row-change[data-worse="true"] { color: var(--warn); }
     #u-result[data-band="slower"] #u-headline, #u-result[data-band="much-slower"] #u-headline { color: var(--warn); }
     a { color: var(--accent); }
+    #u-desktop-note { display: none; }
+    @media (min-width: 900px) and (pointer: fine) {
+      #u-desktop-note { display: flex; gap: 16px; align-items: center; margin-top: 16px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; }
+      #u-desktop-note img { background: #fff; border-radius: 8px; padding: 4px; }
+    }
     #u-error { color: #06101f; background: var(--warn); border-radius: 12px; padding: 12px; }
     footer { margin-top: 24px; border-top: 1px solid var(--line); padding-top: 12px; }
   </style>
@@ -51,6 +56,10 @@
         <li>Stand still for 15 seconds, phone held flat against your chest.</li>
       </ol>
       <button id="u-clear" class="quiet" type="button" hidden>Forget my baseline</button>
+      <aside id="u-desktop-note">
+        <img src="img/qr-live.svg" alt="QR code that opens this test on a phone" width="132" height="132">
+        <p>This test is built for a phone. Scan the code to open it on yours. It also works here with a mouse, without the balance part.</p>
+      </aside>
       <p class="muted">This is a screen for cold-slowed hands and balance. It is not a diagnosis and does not measure body temperature. Signs of hypothermia, as listed by <a href="https://www.ready.gov/winter-weather">Ready.gov</a>: &ldquo;Shivering, exhaustion, confusion, fumbling hands, memory loss, slurred speech or drowsiness.&rdquo; If you see them, get medical help. In the US, call 911.</p>
       <p><a href="record.html">How winter kills where you live: the 31-year record</a></p>
     </section>
@@ -78,7 +87,7 @@
 
     <section id="u-sway" class="center" hidden>
       <h2>Stand still</h2>
-      <p class="muted">Feet together, phone flat against your chest, eyes forward.</p>
+      <p class="muted">Feet together, phone flat against your chest, eyes forward. The phone buzzes or beeps when it is done.</p>
       <p class="big" id="u-sway-time">15</p>
       <button class="quiet" type="button" data-skip>Skip this part</button>
     </section>
@@ -111,7 +120,7 @@
     </footer>
   </main>
   <script src="js/umbles.js?v=4" type="module"></script>
-  <script src="js/umbles-extras.js?v=1" type="module"></script>
+  <script src="js/umbles-extras.js?v=2" type="module"></script>
   <script src="js/motion/main.js?v=1" type="module"></script>
 </body>
 </html>
