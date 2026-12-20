@@ -64,3 +64,7 @@ Dated entries of what the AI tools wrote and what Akshar wrote or decided. Times
 ### 19:14 Cold-hand challenge
 - **AI (Claude Code) wrote:** a two-minute "chill one hand, then retest" timer that starts the test again when it ends, so a visitor or a judge can see the drop for themselves. It comes from the demo in Akshar's idea notes (hold something cold for two minutes, retest). The screen carries a safety line.
 - **Tested:** in a browser at phone width: result, save baseline, challenge button appears, chill screen counts down, skip goes straight into the retest. No console errors. Not yet tried with a really cold hand.
+
+### 19:15 Run history and local temperature
+- **AI (Claude Code) wrote:** `site/js/umbles-extras.js` and `site/js/umbles-history.js`: a list of your last runs on the phone, and an optional button that fetches the temperature where you are from Open-Meteo and shows it with the result.
+- **Tested:** the history list in a browser at phone width. The weather service's reply was checked directly; the location step itself could not be tried in the test browser (it declines location), so that path is untested on a real phone.
