@@ -144,7 +144,8 @@ function build(section, data) {
     "(storms, snow, ice, cold and avalanches), " + shortDate(data.first) + " to " + shortDate(data.last) +
     ": " + fmt(N) + " records, in order of the event's date and coloured by where NOAA says the person died. " +
     "NOAA publishes no names. Its own death totals for the same events add up to " + fmt(data.event_deaths) +
-    "; the two are kept in separate files and do not always match.";
+    "; the two are kept in separate files and do not always match. " +
+    "The wall draws the records in the 50 state files; the national count on the earlier screen also includes records outside them.";
   const help = el("p", "sw-help", "Arrow keys move between records, Page Up and Page Down jump a year, Enter opens NOAA's account, Escape closes it.");
   help.id = "sw-help";
   const live = el("p", "sw-vh");

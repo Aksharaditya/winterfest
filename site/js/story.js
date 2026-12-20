@@ -546,7 +546,7 @@ function mountWall(section, rail) {
     .then((res) => {
       if (!res.ok) throw new Error("no wall stylesheet");
       document.head.append(h("link", { rel: "stylesheet", href: cssUrl.href }));
-      return import("./story-wall.js?v=2");
+      return import("./story-wall.js?v=3");
     })
     .then((m) => m.mount(section))
     .catch(() => removeScreen(section, rail));
