@@ -51,8 +51,12 @@ Dated entries of what the AI tools wrote and what Akshar wrote or decided. Times
 - **Structure:** the test is now the front page (`site/index.html`); the 31-year record moved to `site/record.html`.
 - **Tested:** by clicking through in a browser at phone width with screenshots: each screen shows alone, a first run ends in a result, and a second run against a saved baseline shows the percent change (-27% in the check). Still not tested on a real phone: the sway part.
 
-### 19:20 A second record: Chicago's medical examiner
+### 19:10 A second record: Chicago's medical examiner
 - **AI (Claude Code) wrote:** `tools/fetch_cook_county.py` (asks the Cook County Medical Examiner's open data for counts only, no case rows), `tools/build_extras.py` and `tests/test_extras.py`, and the record-page sections that show them.
 - **Finding:** the Medical Examiner has flagged 708 cold-related deaths in Cook County since 31 Oct 2014. NOAA's storm record has 83 deaths for all of Illinois in those years. The site says plainly that the two records count different things.
 - **Also added:** counts of how many of NOAA's 2,057 individually written fatal accounts mention words such as hypothermia (228), shoveling snow (43) or carbon monoxide (19). A mention is not a cause of death, and the site says so.
 - **Tested:** 8 Python tests and 7 JavaScript tests pass. Checked in a browser at phone width: the Chicago section shows only for Illinois, the word counts only for the national view, no console errors.
+
+### 19:15 Method page and checked science
+- **AI (Claude Code) wrote:** `site/method.html` (what the test measures, the studies behind it, its limits, data sources, privacy, how it was made) and one line from the record under the test result.
+- **Source check:** a research agent checked each science claim in Akshar's idea notes against the published abstracts, and the AI re-checked the four study quotes against Europe PMC by script. Three claims were reworded: the 15 °C figure is "local skin temperature" as a minimum, not a sharp threshold; no study of screen tapping in the cold was found, so the site cites a pegboard study instead; the evidence on sway is mixed, so sway is shown as an extra reading only. The CDC, NCOAE and NPS quotes were read by the agent only.
