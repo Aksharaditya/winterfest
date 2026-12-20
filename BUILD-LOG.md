@@ -13,5 +13,11 @@ Dated entries of what the AI tools wrote and what Akshar wrote or decided. Times
 ### 18:05 Side chats and research
 - **Akshar decided:** to run three chats as on his past projects (Main, "Better ui", "Animations"), and to base the project on a large body of real reports, the way Lag Phase was.
 - **AI (Claude Code):** started the two side chats, each in its own git worktree and branch, with file ownership rules. Sent research agents to find real collections of winter-emergency records and to test that each can be downloaded.
+- **Research result:** agents tested many sources. The largest open one is the NOAA Storm Events Database. Sources that were blocked or need accounts are not used.
 - **Better ui chat (AI):** committed `site/css/tokens.css` on its branch (colour and type variables). Not merged, not linked from any page.
 - **Idea:** not chosen yet.
+
+### 18:25 Storm data scripts
+- **Akshar decided:** the look and motion direction, from four reference designs he chose and described (a revolving circular element, light snow, a clean map-led layout, a phone-first demo). The idea itself is still open.
+- **AI (Claude Code) wrote:** `tools/fetch_storm_events.py` (downloads the NOAA files), `tools/build_storm_summary.py` (counts winter events and deaths into `site/data/storm_summary.json`) and `tests/test_storm_summary.py`.
+- **Data:** real NOAA records, 1996 to 2026. Nothing typed by hand. The raw files stay in `cache/`, which is not in the repo.
