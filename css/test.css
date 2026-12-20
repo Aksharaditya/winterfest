@@ -8,6 +8,37 @@
   switches screens with the hidden attribute.
 */
 
+/* Fira Sans, Fira Sans Compressed and Fira Mono (Mozilla, Carrois Apostrophe),
+   SIL Open Font Licence 1.1. Original files, unchanged; licence in fonts/. */
+@font-face {
+  font-family: "Fira Sans";
+  src: url("../fonts/FiraSans-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fira Sans";
+  src: url("../fonts/FiraSans-Medium.woff2") format("woff2");
+  font-weight: 500 700; /* one file covers every heavier weight, so nothing is faked */
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fira Sans Compressed";
+  src: url("../fonts/FiraSansCompressed-ExtraBold.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fira Mono";
+  src: url("../fonts/FiraMono-Medium.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   color-scheme: dark;
   --bg: #05080d;
@@ -22,8 +53,9 @@
   --accent: var(--ice); /* the motion ring follows this */
   --bar: 3.25rem;
   --gutter: clamp(1rem, 4vw, 2rem);
-  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --mono: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
+  --font: "Fira Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --display: "Fira Sans Compressed", "Fira Sans", ui-sans-serif, system-ui, sans-serif;
+  --mono: "Fira Mono", ui-monospace, "SF Mono", "Roboto Mono", Menlo, Consolas, monospace;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -143,12 +175,12 @@ h2 {
 }
 
 .big {
-  font-family: var(--mono);
+  font-family: var(--display);
   font-variant-numeric: tabular-nums;
-  font-weight: 700;
-  line-height: 0.95;
-  letter-spacing: -0.04em;
-  font-size: clamp(4.5rem, 1rem + 22vw, 9rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: 0;
+  font-size: clamp(5.5rem, 1rem + 30vw, 11rem);
 }
 
 /* ---------- Buttons ---------- */
@@ -182,10 +214,12 @@ button.quiet:hover { border-color: var(--ink-faint); }
 #u-start { gap: 1.125rem; }
 
 #u-start h1 {
-  font-size: clamp(2.75rem, 1.2rem + 8vw, 4.25rem);
-  line-height: 0.98;
-  letter-spacing: -0.035em;
-  font-weight: 750;
+  font-family: var(--display);
+  font-size: clamp(3.5rem, 1.2rem + 12vw, 5.5rem);
+  line-height: 0.92;
+  letter-spacing: 0;
+  font-weight: 800;
+  text-transform: uppercase;
 }
 
 .lead { font-size: 1.125rem; line-height: 1.45; color: var(--ink); max-width: 30rem; }
@@ -288,7 +322,7 @@ main:has(#u-countdown:not([hidden]), #u-tap:not([hidden]), #u-point:not([hidden]
 #u-sway p.muted, #u-chill p { max-width: 22rem; }
 /* Room for the motion ring around the number, so it never crosses the text. */
 #u-sway .big, #u-chill .big, #u-countdown .big { margin: 5.75rem 0; }
-#u-chill .big { font-size: clamp(3.75rem, 1rem + 16vw, 6rem); }
+#u-chill .big { font-size: clamp(4.5rem, 1rem + 20vw, 7rem); }
 #u-sway button, #u-chill button { max-width: 22rem; margin-top: 0.5rem; }
 
 /* ---------- Result ---------- */

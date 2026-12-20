@@ -16,10 +16,12 @@ main.page > * + *,
 main.page section > * + * { margin-top: 1rem; }
 
 main.page h1 {
-  font-size: clamp(2.25rem, 1.2rem + 5.5vw, 3.5rem);
-  line-height: 1;
-  letter-spacing: -0.03em;
-  font-weight: 750;
+  font-family: var(--display);
+  font-size: clamp(3rem, 1.2rem + 9vw, 4.75rem);
+  line-height: 0.94;
+  letter-spacing: 0;
+  font-weight: 800;
+  text-transform: uppercase;
 }
 
 main.page h2 {
@@ -118,7 +120,7 @@ blockquote p:first-child { font-size: 1.0625rem; line-height: 1.45; }
   align-content: start;
   margin-top: 0 !important;
 }
-.gap-figure .big { font-size: clamp(2.75rem, 1rem + 9vw, 4.5rem); display: block; }
+.gap-figure .big { font-size: clamp(3.5rem, 1rem + 13vw, 5.5rem); display: block; }
 .gap-figure:first-child .big { color: var(--signal); }
 #gap .gap-figure:first-child .big { color: var(--ink); }
 #gap .gap-figure:last-child .big { color: var(--signal); }
