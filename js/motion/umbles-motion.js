@@ -11,7 +11,7 @@
 
 import { motionAllowed } from "./env.js";
 import { setSnowWanted } from "./snow.js";
-import { riseIn } from "./reveal.js";
+import { riseIn, play } from "./reveal.js";
 
 // Screens whose contents rise in when they appear. Timed screens are left
 // alone, and the numbers the ring is placed around are never moved.
@@ -359,9 +359,20 @@ export function initUmblesMotion() {
     riseIn(items, { step: 55, start: next === "result" ? 250 : 0 });
   }
 
+  // Timed screens (and any phase this file does not know, like "order") get a
+  // short opacity-only fade instead of a hard cut. Opacity never moves a hit
+  // area or delays a tap, and timing comes from the tap events themselves.
+  function fadeScreen(next) {
+    if (ENTER_SCREENS[next] || next === "result") return;
+    const screen = document.querySelector("main > section:not([hidden])");
+    if (!screen) return;
+    play(screen, [{ opacity: 0 }, { opacity: 1 }], { duration: 180, evenReduced: true });
+  }
+
   document.addEventListener("umbles:phase", (event) => {
     const detail = event.detail || {};
     enterScreen(detail.phase);
+    fadeScreen(detail.phase);
     later(() => apply(detail.phase, detail));
   });
 
