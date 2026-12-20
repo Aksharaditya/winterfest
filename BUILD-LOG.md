@@ -148,3 +148,17 @@ Dated entries of what the AI tools wrote and what Akshar wrote or decided. Times
 - **AI (the "Better ui" chat) made, at 18:33:** `tools/build_map_svg.py` and `site/img/us-states.svg`, one outline per state, decoded from the us-atlas file (ISC licence), which is made from US Census Bureau boundary files (public domain). That chat's page design is not merged; only these two files were taken from its working copy.
 - **AI (Claude Code, main chat) wrote:** the code that draws the map on the record page, shades each state by NOAA's recorded deaths, and picks a state on a click or the Enter key. Screens narrower than 720 px keep the squares, which are easier to hit with a finger. If the map file does not load, the squares stay.
 - **Tested:** 18 Python tests pass, one of them new: every state in the record has a shape in the map. In a browser at 1280 px the map shows, Texas opens from a link with its outline drawn, and clicking Illinois selects it. At 375 px the squares show and the page is no wider than the screen.
+
+### 00:09 A backup copy on Render
+- **Akshar decided:** a second live copy on Render, as on his last project, and signed in to Render himself.
+- **AI (Claude Code) did:** added `render.yaml`, created a static site on Render from the public repo (publish folder `site`, no build step) and checked that the pages, data, scripts and map load from it. Render does not redeploy a public repo by itself, so the copy is updated by hand.
+
+### 00:11 More motion, merged from the Animations chat
+- **Akshar decided:** he typed "animate everything" in the Animations chat.
+- **AI (the Animations chat) wrote:** entrances on the test page's start, result and cold-hand screens; on the record page the map squares sweep in, bars grow, the Texas and Cook County figures count up to their real numbers, and the picked state's outline draws itself; a short crossfade between pages. Timed screens and the timing of taps are untouched, and all of it is off under reduced motion.
+- **AI (Claude Code, main chat) did:** merged it, added the two new motion files to the offline list, and checked at 375 px that a result (-35%, pointing only) and the Texas comparison (132 and 246) end fully visible with the page no wider than the screen. The page-to-page crossfade is untested.
+
+### 00:12 iPhone settings
+- **Akshar decided:** the phone website should be iPhone-ready.
+- **AI (Claude Code) did:** added the settings that let an iPhone open the test full-screen from the home screen, and made all three pages use the whole screen around the notch. Already in place and re-checked in the code: motion access is asked for on a tap (iPhones need that), no double-tap zoom on the tap pad, the list on the record page does not trigger zoom, and a screen flash stands in for the buzz iPhones cannot make.
+- **Not tested:** no iPhone was available. All of this is untested on a real iPhone.
