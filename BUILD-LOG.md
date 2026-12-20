@@ -77,3 +77,7 @@ Dated entries of what the AI tools wrote and what Akshar wrote or decided. Times
 ### 19:21 Hands-off parts and laptop visitors
 - **AI (Claude Code) wrote:** the screen now stays awake during the chill timer and the stand-still part, and the phone beeps and buzzes when either ends (you may not be looking at it). Laptop visitors see a QR code that opens the test on their phone (`tools/make_qr.py`, `site/img/qr-live.svg`).
 - **Tested:** the QR note shows at laptop width and is hidden on phones. The keep-awake, beep and buzz need a real phone and are untested.
+
+### 19:23 Offline support, checked on the live link
+- **AI (Claude Code) wrote:** `site/sw.js`, a network-first service worker: online visitors always get the fresh site, and after one visit the test opens from the saved copy when there is no signal.
+- **Tested on the live link:** the page loads with only the start screen showing and no console errors; the service worker is active and has saved 18 files, including the test page and its scripts. Not tested: opening it with the network actually switched off.
