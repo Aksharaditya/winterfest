@@ -47,6 +47,7 @@
       <tr><th>Part</th><th>What is recorded</th><th>Score</th></tr>
       <tr><td>Tap speed</td><td>Taps on the screen in 10 seconds. The clock starts on the first tap.</td><td>Taps a second</td></tr>
       <tr><td>Pointing</td><td>Time to hit each of 12 circles of three sizes at changing distances, and misses.</td><td>Bits a second (Fitts's law throughput)</td></tr>
+      <tr><td>Thinking, 1 to 9 in order</td><td>Nine numbered circles appear at once and you tap them in order. Timed from the taps themselves, from the tap on 1 to the tap on 9. Wrong taps are counted and shown but add no time.</td><td>Seconds. Lower is better. Never part of the headline score</td></tr>
       <tr><td>Standing sway</td><td>The phone's motion sensor for 15 seconds, held against the chest. The first 4 seconds are dropped, to give time to get the phone to the chest.</td><td>How far acceleration wanders from its own average, in m/s²</td></tr>
     </table>
     <p>Pointing uses the standard form of Fitts's law. Each circle has an index of difficulty, ID = log<sub>2</sub>(D / W + 1), where D is the distance from the last circle and W is the circle's width. Throughput is the average of ID divided by the time taken. See <a href="https://www.yorku.ca/mack/hhci2018.html" rel="noopener">MacKenzie, "Fitts' Law", Handbook of Human-Computer Interaction (2018)</a>. This site uses the nominal width of each circle, not the "effective width" correction used in formal studies.</p>
@@ -79,6 +80,12 @@
       <li><strong>People with hypothermia may not test themselves.</strong> The CDC says of hypothermia: "a person may not know that it's happening and won't be able to do anything about it." It also says: "If it is below 95° F, get medical attention immediately!" (<a href="https://www.cdc.gov/winter-weather/prevention/index.html" rel="noopener">CDC, Preventing Hypothermia</a>). This test never replaces calling for help. In the US, call 911.</li>
     </ul>
     <p class="muted">The study quotes above were read from the published abstracts, not the full papers.</p>
+
+    <h2 id="tools">The other tools, and what they cannot do</h2>
+    <p><strong>The 1-to-9 part</strong> is this project's own simple timing task. It is not a validated test of thinking or of hypothermia, and its time also changes with the random layout, practice, tiredness and how quick your hands are.</p>
+    <p><strong>The <a href="frost.html">frostbite clock</a></strong> works out wind chill with the US National Weather Service formula and reads the frostbite time from the NWS Wind Chill Chart. It gives the chart's time for exposed skin in general, not for you: it cannot see your skin, your clothes, the sun or how long you have been out. Between chart cells it uses the next colder and windier cell, which is this project's rule, not the Weather Service's. It shows no number outside the formula's range, and the Open-Meteo weather is a model for your area, not a reading where you stand.</p>
+    <p><strong>The <a href="car.html">stuck-in-the-car page</a></strong> cannot call anyone, share your location or tell rescuers where you are. It is a timer and a checklist of official advice, quoted word for word. The timer cannot sense your engine or carbon monoxide, and if the phone locks it keeps the right time but cannot alert you until the page is open again.</p>
+    <p><strong>The <a href="crew.html">crew board</a></strong> keeps names and scores on the one phone and is not connected to any dispatch or emergency service. It is a screen for cold-slowed hands, not a medical or fitness-for-duty decision.</p>
 
     <h2 id="record">Where the record comes from</h2>
     <ul>

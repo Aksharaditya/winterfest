@@ -15,6 +15,12 @@ Libraries, data sources, fonts and icons used, with licences. Updated as things 
 | Motion layer (`site/js/motion/`, `site/css/motion.css`) | Countdown ring, ripples, snow | Written for this project, no outside library | |
 | Fira Sans, Fira Sans Compressed and Fira Mono (Mozilla Foundation, Telefonica S.A., Carrois Apostrophe) | All text on the site | SIL Open Font Licence 1.1; licence text in `site/fonts/Fira-OFL.txt`; original files, unchanged except WOFF2 packing | https://github.com/mozilla/Fira |
 
+## Sources for the frostbite clock and the car page
+- US National Weather Service, Wind Chill Chart page and chart PDF (formula, valid range, frostbite bands). https://www.weather.gov/safety/cold-wind-chill-chart and https://www.weather.gov/media/safety/windchillchart3.pdf . US Government work, public domain.
+- US National Weather Service, "During Extreme Cold" guidance. https://www.weather.gov/safety/cold-during
+- US National Weather Service, "What To Do If You're Caught in a Winter Storm" (the car checklist and the 10-minutes-each-hour line). https://www.weather.gov/safety/winter-during
+- Each quote, with how it was checked, is in `site/data/frost.json` and `site/data/car.json`.
+
 ## Studies and writing the site quotes
 - Heus, Daanen and Havenith, "Physiological criteria for functioning of hands in the cold: a review", Applied Ergonomics (1995). https://europepmc.org/article/MED/15676995
 - Cheung, Montie, White and Behm, "Changes in manual dexterity following short-term hand and forearm immersion in 10 degrees C water", Aviation, Space, and Environmental Medicine (2003). https://europepmc.org/article/MED/14503680
@@ -26,3 +32,8 @@ Libraries, data sources, fonts and icons used, with licences. Updated as things 
 
 ## AI tools
 - Claude Code (model Claude Fable 5.2): see `BUILD-LOG.md` for what it wrote.
+- Design and motion guidance files the AI chats followed (instructions for the AI, no code from them is in the site):
+  - unslop by Damir Sokolovsky (@heydamir), CC BY 4.0. https://github.com/heydamir/unslop . Ideas used on the test page: a 4 px spacing grid and grouping by space, one accent used rarely with hairline borders, no side stripes or uppercase tracked labels, no idle loops or breathing glows, one easing curve.
+  - Impeccable by Paul Bakaus, Apache 2.0 (its "animate" guidance only). https://github.com/pbakaus/impeccable
+  - better-ui by Jakub Krehel, MIT. https://github.com/jakubkrehel/skills
+  - web-animation-skills by iart.ai, MIT. https://github.com/iart-ai/web-animation-skills

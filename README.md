@@ -2,6 +2,8 @@
 
 **A sobriety test for the cold.** A 60-second phone test of how far the cold has slowed your hands, measured against your own warm baseline, with a standing-sway reading alongside. Behind it sits the reason it exists: NOAA's record of US winter-weather deaths from 1996 to 2026, state by state.
 
+It is a kit, not one tool: the test (now with a 1-to-9 thinking part and a crew mode for several people on one phone), a frostbite clock, a stuck-in-the-car timer and checklist, and a crew board.
+
 An entry for [Hackstead: Winterfest](https://hackstead.devpost.com/), theme Winter Emergency Services. Built by Akshar, 16, a student in India, working solo.
 
 - **Live:** https://aksharaditya.github.io/winterfest/
@@ -22,6 +24,9 @@ An entry for [Hackstead: Winterfest](https://hackstead.devpost.com/), theme Wint
 | [The record, Illinois](https://aksharaditya.github.io/winterfest/record.html#illinois) | One county's medical examiner against the national storm record for the whole state, 2015 to 2025. |
 | [The record, Texas](https://aksharaditya.github.io/winterfest/record.html#texas) | The state's own count of deaths in the February 2021 storm, beside NOAA's. |
 | [The record, any state](https://aksharaditya.github.io/winterfest/record.html) | Where people died (in a vehicle, outside, at home), official guidance for that place, and NOAA's written account of each fatal event. |
+| [Frostbite clock](https://aksharaditya.github.io/winterfest/frost.html) | Wind chill from the National Weather Service formula and the frostbite time (30, 10 or 5 minutes) read from its chart. Use your local weather, or type the numbers in, which works offline. |
+| [Stuck in the car](https://aksharaditya.github.io/winterfest/car.html) | The Weather Service's steps as a tap-to-tick checklist and an engine timer that follows its advice to "Run the motor about 10 minutes each hour for heat". Needs no signal once loaded. |
+| [Crew board](https://aksharaditya.github.io/winterfest/crew.html) | Several people share one phone, each with their own warm baseline. The board puts whoever is slowest against their own warm self at the top. |
 | [How it works](https://aksharaditya.github.io/winterfest/method.html) | What the test measures, the studies behind it, what was checked and changed, and what it cannot tell you. |
 | [Guided tour](https://aksharaditya.github.io/winterfest/reel.html) | The pages in order, on a timer. Made for recording the demo. |
 
@@ -62,7 +67,7 @@ python3 -m unittest discover tests
 ```
 
 ```bash
-node --test tests/umbles-score.test.mjs
+node --test tests/umbles-score.test.mjs tests/frost-calc.test.mjs tests/car-timer.test.mjs tests/crew-store.test.mjs
 ```
 
 The tests cover the scoring, the data counting, and the documents: every figure in this README, the method page and the description draft is checked against the data files, and every local link in the pages is checked to exist.
@@ -76,6 +81,9 @@ The tests cover the scoring, the data counting, and the documents: every figure 
 | `site/js/umbles-extras.js` | Run history, the optional local temperature, keep-awake, the end-of-timer flash, beep and buzz, offline registration. |
 | `site/record.html`, `site/js/app.js` | The record: a map of the states shaded by recorded deaths (squares on a phone), counts, place of death, guidance, comparisons, accounts. `record.html#texas` opens a state directly. |
 | `site/method.html` | Method, sources, checks and limits. |
+| `site/frost.html`, `site/js/frost.js`, `site/js/frost-calc.js`, `site/data/frost.json` | The frostbite clock. The formula, the chart bands and every quote are in the data file with how each was checked. |
+| `site/car.html`, `site/js/car.js`, `site/js/car-timer.js`, `site/data/car.json` | Stuck in the car: checklist and engine timer. |
+| `site/crew.html`, `site/js/crew.js`, `site/js/crew-store.js`, `site/js/umbles-crew.js` | Crew check: the picker on the test page and the crew board. |
 | `site/reel.html` | A timed tour of the pages for recording. |
 | `site/sw.js` | Service worker. Network first, with a saved copy for no signal or a weak one. |
 | `site/css/`, `site/js/motion/`, `site/fonts/` | Look, motion (ring, ripples, snow; `?rec` makes it repeatable for filming) and the Fira fonts with their licence. |
