@@ -11,6 +11,7 @@ import { initRecordMotion } from "./record-motion.js";
 import { initFrostOverlay } from "./frost-overlay.js";
 import { initTestCrystal, initLoadingCrystal } from "./frost-crystal.js";
 import { initOrderMotion } from "./frost-order.js";
+import { settleTab, initFrostClock, initEngineBreath } from "./frost-pages.js";
 
 if (recording) document.documentElement.classList.add("motion-recording");
 
@@ -50,6 +51,11 @@ if (isTestPage) {
   initRecordMotion();
   initLoadingCrystal();
 }
+
+// The app's tab bar and tool pages (each does nothing where its parts are missing).
+settleTab();
+initFrostClock();
+initEngineBreath();
 
 // Snow only behind the test and the record; the tool pages stay still.
 if (isTestPage || isRecordPage) initSnow();
