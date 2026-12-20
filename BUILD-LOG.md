@@ -36,3 +36,10 @@ Dated entries of what the AI tools wrote and what Akshar wrote or decided. Times
 ### 18:40 Texas comparison on screen
 - **AI (Claude Code) wrote:** the section in `site/js/app.js` that appears when Texas is picked: NOAA's 132 deaths beside the state's 246, with the eight largest counties.
 - **Tested:** at phone width. Shows for Texas, hidden for other states, no console errors.
+
+### 19:00 The idea: Umbles Test, merged with the record
+- **Akshar decided:** the idea. He wrote a list of 25 ideas with his own research on rival entries and picked the Umbles Test: a 60-second phone test of cold-slowed hands and balance against your own warm baseline ("a sobriety test for the cold"). He then decided to merge it with the NOAA record instead of replacing it.
+- **AI (Claude Code) wrote:** `site/umbles.html`, `site/js/umbles.js` (the three timed parts, baseline saved on the phone, result screen) and `site/js/umbles-score.js` (scoring: tap rate, Fitts's law throughput, sway) with `tests/umbles-score.test.mjs`.
+- **Not reused:** no code from his earlier Afterbell project. Everything here was written tonight.
+- **Tested:** 7 scoring tests pass. In a desktop browser at phone width, a full first run works: countdown, 40 taps counted, 12 targets, result, baseline saved and shown on the start screen. Not yet tested: the sway part (needs a real phone's motion sensor) and a second run compared with a baseline on a real phone.
+- **Claims:** the result labels use our own cut-offs and say so. The science wording is waiting on a source check.
