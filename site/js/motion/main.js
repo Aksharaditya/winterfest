@@ -1,23 +1,39 @@
-// Motion entry point, loaded after the page's own scripts on index.html and
-// record.html. Nothing here is needed to use a page, and every part does
-// nothing when its elements are missing.
+// Motion entry point, loaded after the page's own scripts on the app pages
+// (app.html, frost.html, car.html, crew.html) and record.html. Nothing here is
+// needed to use a page, and every part does nothing when its elements are
+// missing.
 
 import { recording } from "./env.js";
 import { initSnow } from "./snow.js";
 import { initCountUp } from "./count-up.js";
 import { initUmblesMotion } from "./umbles-motion.js";
 import { initRecordMotion } from "./record-motion.js";
+import { initFrostOverlay } from "./frost-overlay.js";
+import { initTestCrystal, initLoadingCrystal } from "./frost-crystal.js";
+import { initOrderMotion } from "./frost-order.js";
 
 if (recording) document.documentElement.classList.add("motion-recording");
 
+// The frost styles live in their own file; load it once, from next to this one.
+if (!document.querySelector('link[href*="frostfx.css"]')) {
+  const link = document.createElement("link");
+  link.rel = "stylesheet";
+  link.href = new URL("../../css/frostfx.css?v=1", import.meta.url).href;
+  document.head.append(link);
+}
+
 const isTestPage = Boolean(document.getElementById("u-ring"));
+const isRecordPage = Boolean(document.getElementById("app"));
 
 if (isTestPage) {
-  // The Umbles Test (index.html). Sets which screens get snow before it starts.
+  // The Umbles Test (app.html). Sets which screens get snow before it starts.
   initUmblesMotion();
+  initFrostOverlay();
+  initTestCrystal();
+  initOrderMotion();
   const headline = initCountUp(document.getElementById("u-headline"), { fromZero: true });
   if (headline) document.addEventListener("umbles:result", () => headline.replay());
-} else {
+} else if (isRecordPage) {
   // The 31-year record (record.html). Attach to #deaths now, and again if a
   // restyle renders it later or replaces it, so the count-up keeps working.
   let current = null;
@@ -32,6 +48,8 @@ if (isTestPage) {
   if (document.body) new MutationObserver(attach).observe(document.body, { childList: true, subtree: true });
   // Map, bars, accounts and figures.
   initRecordMotion();
+  initLoadingCrystal();
 }
 
-initSnow();
+// Snow only behind the test and the record; the tool pages stay still.
+if (isTestPage || isRecordPage) initSnow();
