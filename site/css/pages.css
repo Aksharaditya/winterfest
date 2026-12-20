@@ -339,3 +339,108 @@ main.page > .photo-band { margin-top: 3rem; }
     backdrop-filter: none;
   }
 }
+
+/* ---------- Record: place of death as icon stat cards ---------- */
+.is-doc #places {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.625rem;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+.is-doc #places .bar-row {
+  grid-template-columns: 1fr;
+  grid-template-areas: "icon" "value" "label" "track";
+  align-content: start;
+  row-gap: 0.375rem;
+  padding: 1rem;
+  border: 1px solid var(--glass-line);
+  border-radius: 1.25rem;
+  background: var(--glass-bg);
+  box-shadow: var(--glass-edge);
+}
+.is-doc #places .bar-row:last-child { border-bottom: 1px solid var(--glass-line); }
+.is-doc #places .bar-row::before {
+  content: "";
+  grid-area: icon;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-bottom: 0.5rem;
+  background: var(--ice);
+  -webkit-mask: var(--place-icon, url("../img/icons/info.svg")) center / contain no-repeat;
+  mask: var(--place-icon, url("../img/icons/info.svg")) center / contain no-repeat;
+}
+.is-doc #places [data-place="Vehicle/Towed Trailer"] { --place-icon: url("../img/icons/car-front.svg"); }
+.is-doc #places [data-place="Outside/Open Areas"] { --place-icon: url("../img/icons/trees.svg"); }
+.is-doc #places [data-place="Permanent Home"] { --place-icon: url("../img/icons/house.svg"); }
+.is-doc #places [data-place="In Water"] { --place-icon: url("../img/icons/droplets.svg"); }
+.is-doc #places .bar-value {
+  grid-area: value;
+  grid-column: auto;
+  grid-row: auto;
+  text-align: left;
+  font-family: var(--display);
+  font-size: 1.75rem;
+  line-height: 1;
+  color: var(--ink);
+  letter-spacing: -0.05em;
+}
+.is-doc #places .bar-label { grid-area: label; color: var(--ink-dim); font-size: 0.875rem; line-height: 1.3; }
+.is-doc #places .bar-track { grid-area: track; margin-top: 0.5rem; }
+/* The biggest place leads: it spans the row. */
+.is-doc #places .bar-row:first-child { grid-column: 1 / -1; }
+.is-doc #places .bar-row:first-child .bar-value { font-size: 3rem; }
+
+/* ---------- Record: the comparisons as big number pairs ---------- */
+.is-doc .gap-figure .big { font-size: clamp(4rem, 1rem + 16vw, 6.5rem); line-height: 0.88; letter-spacing: -0.06em; }
+
+/* ---------- Method: icon-led folds; every limit and source one tap away ---------- */
+.is-doc .m-fold {
+  margin-top: 0.75rem !important;
+  border: 1px solid var(--glass-line);
+  border-radius: 1.25rem;
+  background: var(--glass-bg);
+  box-shadow: var(--glass-edge);
+  padding: 0 1.25rem;
+}
+.is-doc .m-fold > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.75rem;
+  cursor: pointer;
+  list-style: none;
+}
+.is-doc .m-fold > summary::-webkit-details-marker { display: none; }
+.is-doc .m-fold > summary::after {
+  content: "";
+  margin-left: auto;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 1.5px solid var(--ink-dim);
+  border-bottom: 1.5px solid var(--ink-dim);
+  transform: rotate(45deg) translate(-2px, -2px);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.is-doc .m-fold[open] > summary::after { transform: rotate(-135deg); }
+.is-doc .m-fold > summary .icon { width: 1.375rem; height: 1.375rem; flex: none; color: var(--ice); stroke-width: 1.5; }
+.is-doc main.page .m-fold > summary h2 { margin: 0; font-size: 1.375rem; line-height: 1.2; }
+.is-doc .m-fold > :not(summary) { margin-top: 0.75rem; }
+.is-doc .m-fold > :last-child { margin-bottom: 1.25rem; }
+
+.is-doc .m-measures { list-style: none; padding: 0 !important; display: grid; gap: 0.5rem; }
+.is-doc main.page .m-measures li {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1.75rem 1fr;
+  gap: 0.75rem;
+  padding: 0.875rem 0;
+  border-top: 1px solid var(--glass-line);
+}
+.is-doc .m-measures li:first-child { border-top: 0; }
+.is-doc .m-measures .icon { width: 1.5rem; height: 1.5rem; color: var(--ice); stroke-width: 1.5; margin-top: 0.125rem; }
+.is-doc .m-measures h3 { font-size: 1.125rem; line-height: 1.25; }
+.is-doc .m-measures p { margin-top: 0.25rem; color: var(--ink-dim); font-size: 0.9375rem; line-height: 1.45; }
+.is-doc .m-measures .m-score { color: var(--ice); font-family: var(--mono); font-size: 0.8125rem; letter-spacing: -0.02em; }

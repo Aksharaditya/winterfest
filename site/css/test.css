@@ -620,12 +620,6 @@ strong, b, h2, h3, button, .tabbar a { font-weight: 400; }
   --glass-edge: inset 0 1px 0 rgb(255 255 255 / 0.22), inset 0 -1px 0 rgb(255 255 255 / 0.04), 0 10px 30px rgb(3 12 18 / 0.35);
   --glass-line: rgb(220 233 239 / 0.16);
   --blend: linear-gradient(120deg, #dce9ef 0%, #91c9df 38%, #c57e4d 100%);
-
-  --glass-bg: linear-gradient(140deg, rgb(238 242 249 / 0.13) 0%, rgb(170 190 240 / 0.08) 55%, rgb(22 131 176 / 0.07) 100%);
-  --glass-blur: blur(22px) saturate(170%);
-  --glass-edge: inset 0 1px 0 rgb(255 255 255 / 0.22), inset 0 -1px 0 rgb(255 255 255 / 0.04), 0 10px 30px rgb(3 12 18 / 0.35);
-  --glass-line: rgb(220 233 239 / 0.16);
-  --blend: linear-gradient(120deg, #f2f5fb 0%, #c9d4f6 42%, #a3b1ea 78%, #bba6dc 100%);
 }
 /* -5% tracking on all text set in the serif. The mono keeps a lighter touch. */
 body { letter-spacing: -0.05em; }
@@ -639,12 +633,6 @@ body {
     radial-gradient(55% 40% at 96% 12%, rgb(197 126 77 / 0.34) 0%, transparent 70%),
     radial-gradient(70% 50% at 70% 78%, rgb(22 131 176 / 0.30) 0%, transparent 72%),
     radial-gradient(50% 40% at 10% 92%, rgb(163 194 208 / 0.20) 0%, transparent 70%),
-    #071a24;
-
-    radial-gradient(60% 45% at 8% 4%, rgb(150 198 240 / 0.30) 0%, transparent 70%),
-    radial-gradient(55% 40% at 96% 12%, rgb(110 152 232 / 0.26) 0%, transparent 70%),
-    radial-gradient(70% 50% at 70% 78%, rgb(64 112 204 / 0.26) 0%, transparent 72%),
-    radial-gradient(40% 30% at 14% 94%, rgb(197 126 77 / 0.12) 0%, transparent 70%),
     #071a24;
   background-attachment: fixed;
 }

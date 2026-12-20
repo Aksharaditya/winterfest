@@ -21,8 +21,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="fonts/GeistSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="css/test.css?v=35">
-  <link rel="stylesheet" href="css/pages.css?v=34">
+  <link rel="stylesheet" href="css/test.css?v=36">
+  <link rel="stylesheet" href="css/pages.css?v=36">
 </head>
 <body class="is-site is-doc">
   <header class="topbar">
@@ -44,18 +44,20 @@
     <h1>How it works and what it cannot tell you</h1>
     <p class="lead">The Umbles Test is a 60-second check of your hands against your own warm baseline, with a standing-sway reading alongside. It is a screen, not a diagnosis. This page says what it measures, what the evidence is, and where it stops.</p>
 
-    <h2 id="measures">What the test measures</h2>
-    <table>
-      <tr><th>Part</th><th>What is recorded</th><th>Score</th></tr>
-      <tr><td>Tap speed</td><td>Taps on the screen in 10 seconds. The clock starts on the first tap.</td><td>Taps a second</td></tr>
-      <tr><td>Pointing</td><td>Time to hit each of 12 circles of three sizes at changing distances, and misses.</td><td>Bits a second (Fitts's law throughput)</td></tr>
-      <tr><td>Thinking, 1 to 9 in order</td><td>Nine numbered circles appear at once and you tap them in order. Timed from the taps themselves, from the tap on 1 to the tap on 9. Wrong taps are counted and shown but add no time.</td><td>Seconds. Lower is better. Never part of the headline score</td></tr>
-      <tr><td>Standing sway</td><td>The phone's motion sensor for 15 seconds, held against the chest. The first 4 seconds are dropped, to give time to get the phone to the chest.</td><td>How far acceleration wanders from its own average, in m/s²</td></tr>
-    </table>
+    <details class="m-fold" id="measures" open>
+      <summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg><h2>What the test measures</h2></summary>
+    <ul class="m-measures">
+      <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-4 0"/><path d="M14 10V4a2 2 0 0 0-4 0v2"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-6-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg><div><h3>Tap speed</h3><p>Taps on the screen in 10 seconds. The clock starts on the first tap.</p><p class="m-score">Taps a second</p></div></li>
+      <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/></svg><div><h3>Pointing</h3><p>Time to hit each of 12 circles of three sizes at changing distances, and misses.</p><p class="m-score">Bits a second (Fitts's law throughput)</p></div></li>
+      <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg><div><h3>Thinking, 1 to 9 in order</h3><p>Nine numbered circles appear at once and you tap them in order. Timed from the taps themselves, from the tap on 1 to the tap on 9. Wrong taps are counted and shown but add no time.</p><p class="m-score">Seconds. Lower is better. Never part of the headline score</p></div></li>
+      <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v-2.38C4 11.5 3 10.5 3 8c0-2.72 1.5-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0"/><path d="M20 20v-2.38c0-2.12 1-3.12 1-5.62 0-2.72-1.5-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0"/><path d="M16 17h4M4 13h4"/></svg><div><h3>Standing sway</h3><p>The phone's motion sensor for 15 seconds, held against the chest. The first 4 seconds are dropped, to give time to get the phone to the chest.</p><p class="m-score">How far acceleration wanders from its own average, in m/s²</p></div></li>
+    </ul>
     <p>Pointing uses the standard form of Fitts's law. Each circle has an index of difficulty, ID = log<sub>2</sub>(D / W + 1), where D is the distance from the last circle and W is the circle's width. Throughput is the average of ID divided by the time taken. See <a href="https://www.yorku.ca/mack/hhci2018.html" rel="noopener">MacKenzie, "Fitts' Law", Handbook of Human-Computer Interaction (2018)</a>. This site uses the nominal width of each circle, not the "effective width" correction used in formal studies.</p>
     <p>Your result is the weaker of two percent changes against the baseline you saved: tap speed and pointing. A gain in one cannot hide a drop in the other. Sway is shown beside it and is not part of the headline number.</p>
+    </details>
 
-    <h2 id="why">Why hands</h2>
+    <details class="m-fold" id="why" open>
+      <summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-4 0"/><path d="M14 10V4a2 2 0 0 0-4 0v2"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-6-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg><h2>Why hands</h2></summary>
     <p>Cold hands lose dexterity. A review of hand function in the cold gives minimum criteria for keeping it:</p>
     <blockquote>
       <p>"Most important minimum criteria are: a local skin temperature of 15 degrees C, a nerve temperature of 20 degrees C and a muscle temperature of 28 degrees C."</p>
@@ -71,8 +73,10 @@
       <p>"Recognizing the umbles as a progression toward worsening hypothermia can provide an opportunity to stop the process and save a life."</p>
       <p class="muted"><a href="https://ncoae.org/blog/lets-add-humble-to-the-5-umbles-of-hypothermia/" rel="noopener">NCOAE, "Let's Add Humble to the 5 Umbles of Hypothermia"</a>. The US National Park Service uses the heading <a href="https://www.nps.gov/noat/planyourvisit/hypothermia.htm" rel="noopener">"Fumble, Stumble, Mumble"</a>.</p>
     </blockquote>
+    </details>
 
-    <h2 id="limits">What it cannot tell you</h2>
+    <details class="m-fold" id="limits" open>
+      <summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4M12 16h.01"/></svg><h2>What it cannot tell you</h2></summary>
     <ul>
       <li><strong>It does not measure body temperature.</strong> Hands slow down when the hands are cold, which can happen long before the body's core cools. A low score means cold-slowed hands. It does not mean hypothermia, and a normal score does not rule hypothermia out.</li>
       <li><strong>It has not been validated.</strong> No study has tested this test. We found published evidence that dexterity (a pegboard test) drops with hand cooling. We did not find a study of screen tapping speed in the cold.</li>
@@ -82,19 +86,23 @@
       <li><strong>People with hypothermia may not test themselves.</strong> The CDC says of hypothermia: "a person may not know that it's happening and won't be able to do anything about it." It also says: "If it is below 95° F, get medical attention immediately!" (<a href="https://www.cdc.gov/winter-weather/prevention/index.html" rel="noopener">CDC, Preventing Hypothermia</a>). This test never replaces calling for help. In the US, call 911.</li>
     </ul>
     <p class="muted">The study quotes above were read from the published abstracts, not the full papers.</p>
+    </details>
 
-    <h2 id="tools">The other tools, and what they cannot do</h2>
+    <details class="m-fold" id="tools">
+      <summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h.01M3 12h.01M3 19h.01M8 5h13M8 12h13M8 19h13"/></svg><h2>The other tools, and what they cannot do</h2></summary>
     <p><strong>The 1-to-9 part</strong> is this project's own simple timing task. It is not a validated test of thinking or of hypothermia, and its time also changes with the random layout, practice, tiredness and how quick your hands are.</p>
     <p><strong>The <a href="frost.html">frostbite clock</a></strong> works out wind chill with the US National Weather Service formula and reads the frostbite time from the NWS Wind Chill Chart. It gives the chart's time for exposed skin in general, not for you: it cannot see your skin, your clothes, the sun or how long you have been out. Between chart cells it uses the next colder and windier cell, which is this project's rule, not the Weather Service's. It shows no number outside the formula's range, and the Open-Meteo weather is a model for your area, not a reading where you stand.</p>
     <p><strong>The <a href="car.html">stuck-in-the-car page</a></strong> cannot call anyone, share your location or tell rescuers where you are. It is a timer and a checklist of official advice, quoted word for word. The timer cannot sense your engine or carbon monoxide, and if the phone locks it keeps the right time but cannot alert you until the page is open again.</p>
     <p><strong>The <a href="crew.html">crew board</a></strong> keeps names and scores on the one phone and is not connected to any dispatch or emergency service. It is a screen for cold-slowed hands, not a medical or fitness-for-duty decision.</p>
+    </details>
 
     <figure class="photo photo-band">
       <img src="img/photo-denver-ambulance-2006-1600.jpg" srcset="img/photo-denver-ambulance-2006-800.jpg 800w, img/photo-denver-ambulance-2006-1600.jpg 1600w" sizes="(min-width: 760px) 44rem, 100vw" width="1600" height="1018" alt="An ambulance with its lights on drives along a snow-covered road in a blizzard." loading="lazy" decoding="async">
       <figcaption>Denver was on accident alert as a blizzard hit, 20 December 2006. Photo: Michael Rieger, FEMA. Public domain.</figcaption>
     </figure>
 
-    <h2 id="record">Where the record comes from</h2>
+    <details class="m-fold" id="record">
+      <summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg><h2>Where the record comes from</h2></summary>
     <ul>
       <li><strong>NOAA Storm Events Database</strong>, 1996 to 2026, twelve winter event types (storms, cold, frost and avalanches): 343,354 events and 4,069 recorded deaths. 2026 is a part year, because NOAA's files were issued in November 2026. Public domain. Python scripts in the project's repository download the files and count them. The record page reads its numbers from data files those scripts write. The few figures written into this page and the README are checked against the same files by an automated test. <a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/" rel="noopener">Source files</a>.</li>
       <li><strong>Texas Department of State Health Services</strong> report on the February 2021 winter storm: 246 confirmed deaths, with county and cause tables copied into a data file and checked to add up. <a href="https://www.dshs.texas.gov/sites/default/files/news/updates/SMOC_FebWinterStorm_MortalitySurvReport_12-30-21.pdf" rel="noopener">Report (PDF)</a>.</li>
@@ -102,8 +110,10 @@
       <li><strong>Safety guidance</strong> is quoted from the National Weather Service, the CDC, FEMA's Ready.gov, NHTSA and the National Park Service, with a link beside each quote. See "What we checked and changed" below for how each quote was checked.</li>
     </ul>
     <p>Limits of the record: NOAA's record does not capture every death. It also keeps two files that do not always agree: the event totals add up to 4,069 deaths, and the file of individual death records, which is where place of death comes from, holds 4,056. In some states the individual records outnumber the event totals. The comparisons with Texas and Cook County show how large the difference can be. Those records were made in different ways and count different things, so the comparison is not an error count. County figures are matched by name from NOAA's forecast zones and are approximate. Word counts in the accounts are mentions, not causes of death.</p>
+    </details>
 
-    <h2 id="checked">What we checked and changed</h2>
+    <details class="m-fold" id="checked">
+      <summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><h2>What we checked and changed</h2></summary>
     <p>The site was reviewed several times while it was being built, by research agents and by scripts. These are the things that changed because of it.</p>
     <ul>
       <li><strong>The 15 °C claim.</strong> The first notes said hands lose dexterity below 15 °C finger skin temperature. The paper says "local skin temperature", gives it as a minimum, and calls it an average. The site now quotes the paper.</li>
@@ -117,18 +127,26 @@
       <li><strong>A bug.</strong> The first version of the test showed every screen at once, because a style rule overrode the browser's hidden attribute. The builder found it on his own phone. Checks since then use screenshots.</li>
     </ul>
     <p><strong>How the quotes were checked.</strong> A script fetched each quoted page on 20 December 2026 and looked for the quote word for word. Twelve quotes passed: all the National Weather Service ones, the National Park Service winter page and the NCOAE line. The four study quotes were checked the same way against the abstracts on Europe PMC. The CDC, Ready.gov and NHTSA pages refuse scripts, so their quotes were copied by a research agent reading the page, and nobody has re-checked them by script. If one of those is wrong, that is where to look.</p>
+    </details>
 
-    <h2 id="check">Check it yourself</h2>
+    <details class="m-fold" id="check">
+      <summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><h2>Check it yourself</h2></summary>
     <p>The data files the site reads are plain JSON and can be downloaded: <a href="data/storm_summary.json">the national summary</a>, <a href="data/states.json">the state index</a>, <a href="data/gap_texas_2021.json">the Texas comparison</a>, <a href="data/gap_cook_county.json">the Cook County comparison</a>, <a href="data/words.json">the word counts</a> and <a href="data/guidance.json">the guidance quotes</a>.</p>
     <p>One check that takes a minute: open the <a href="https://www.dshs.texas.gov/sites/default/files/news/updates/SMOC_FebWinterStorm_MortalitySurvReport_12-30-21.pdf" rel="noopener">Texas report</a>, go to Table 1 on page 4, and find Travis County. It should say 28. Then open <a href="record.html#texas">the record for Texas</a> and compare.</p>
+    </details>
 
-    <h2 id="privacy">Privacy</h2>
+    <details class="m-fold" id="privacy">
+      <summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg><h2>Privacy</h2></summary>
     <p>Your scores and your baseline are saved in your own browser and nowhere else. The site has no accounts, no tracking and no server that receives your results. Clearing your browser data removes them.</p>
     <p>One optional feature uses the network: if you press "Add the temperature where I am", your location, rounded to about 1 km, is sent to <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a> to fetch the current temperature. The location is not saved. Weather data by Open-Meteo, CC BY 4.0.</p>
+    </details>
 
-    <h2 id="made">How this was made</h2>
+    <details class="m-fold" id="made">
+      <summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 14h2a2 2 0 0 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m14.45 13.39 5.05-4.69C20.2 8 21 6.85 21 5.75a2.75 2.75 0 0 0-4.8-1.84.28.28 0 0 1-.4 0A2.75 2.75 0 0 0 11 5.75c0 1.2.8 2.25 1.5 2.95L16 11.95"/><path d="m2 15 6 6"/><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a1 1 0 0 0-2.75-2.91"/></svg><h2>How this was made</h2></summary>
     <p>Built by Akshar, 16, a student in India, for the Hackstead: Winterfest hackathon, inside the event window. The idea, the choice of what to build and what to leave out, and the design direction are his. The code, data scripts and tests were written by an AI coding tool (Claude Code) working to his decisions. Research agents found the data sources and read the studies, and two more reviewed the finished site, one of them as a blind judge. The repository has a dated build log that separates his work from the AI's.</p>
     <p>This site is not an emergency service and cannot contact one.</p>
+    </details>
+
     <a class="onward" href="app.html" style="margin-top:3rem">Take the test <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </main>
 </body>
