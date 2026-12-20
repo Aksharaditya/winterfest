@@ -1,44 +1,21 @@
 // Motion for the website's story (index.html). story.js builds the story
 // from the data and already reveals each screen as it scrolls in; this file
-// only adds the title screen's frost and never changes the story's text,
-// numbers or data.
+// only adds the title screen's frosted edge and never changes the story's
+// text, numbers or data.
 //
-// Title screen: pale frost grows in once from the photo's edges, like frost
-// forming on a windscreen, then holds still. One cold colour, behind the
-// text, over the photo. Under reduced motion it is drawn complete at once.
+// Title screen: a soft pale frost at the corners and edges of the photo, like
+// condensation on a windscreen. No lines. It fades in once and stays still,
+// behind the text.
 
-import { growFrost } from "./frost-overlay.js";
-
-const LEVEL = 0.85;
-const SCALE = 1.5;
-const STRENGTH = 1.6; // behind the text, so the lines can be clear
+import { frostEdge } from "./frost-overlay.js";
 
 function frostTitle(section) {
-  if (section.querySelector(":scope > .motion-frost--story")) return;
-  const layer = document.createElement("canvas");
-  layer.className = "motion-frost motion-frost--story";
-  layer.setAttribute("aria-hidden", "true");
+  if (section.querySelector(":scope > .motion-frost-edge")) return;
+  const edge = frostEdge("motion-frost-edge--story");
   const photo = section.querySelector(":scope > .st-photo");
-  if (photo) photo.after(layer);
-  else section.prepend(layer);
-
-  let stop = () => {};
-  const draw = (animate) => {
-    stop();
-    const w = section.clientWidth;
-    const h = section.clientHeight;
-    if (!w || !h) return;
-    stop = growFrost(layer, w, h, { level: LEVEL, scale: SCALE, haze: 0.12, animate, ms: 8000, strength: STRENGTH });
-  };
-  draw(true);
-  layer.classList.add("is-on");
-
-  // A new size: redraw it complete, without growing again.
-  let timer = 0;
-  window.addEventListener("resize", () => {
-    window.clearTimeout(timer);
-    timer = window.setTimeout(() => draw(false), 200);
-  });
+  if (photo) photo.after(edge);
+  else section.prepend(edge);
+  edge.classList.add("is-on");
 }
 
 export function initStoryMotion() {
