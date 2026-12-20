@@ -207,9 +207,53 @@
   pointer-events: none;
 }
 
-/* Record page: a photo's frame clips its settle-in zoom. */
+/* Record page: a photo's frame clips its settle-in zoom. `clip`, not just
+   `hidden`: hidden would make the frame its own scroll container and stop the
+   hero's scroll-linked recede from seeing the page scroll. */
 .photo {
   overflow: hidden;
+  overflow: clip;
+}
+
+/* Scramble-in: the real text goes transparent while the aria-hidden layer on
+   top shows the scramble; the layer is removed when it locks in. */
+.motion-scramble {
+  position: relative;
+  color: transparent !important;
+}
+
+.motion-scramble__layer {
+  position: absolute;
+  inset: 0;
+  color: var(--motion-scramble-ink, currentColor);
+  white-space: pre;
+  text-align: inherit;
+  pointer-events: none;
+}
+
+/* Record page hero: as you scroll past it, the picture sinks a little and
+   dims inside its frame while the page moves over it. Scroll-driven CSS, so it
+   runs off the main thread; browsers without it keep a still photo. */
+.photo-hero {
+  overflow: hidden;
+  overflow: clip;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .photo-hero img {
+      animation: motion-hero-recede linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+
+@keyframes motion-hero-recede {
+  to {
+    translate: 0 24%;
+    opacity: 0.3;
+  }
 }
 
 /* Record page: bars grow from their left end. */
