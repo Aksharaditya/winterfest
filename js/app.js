@@ -61,6 +61,7 @@ function drawBars(target, counts, limit = 6, totalOverride = null) {
   const max = Math.max(...entries.map(([, n]) => n));
   for (const [place, n] of entries.slice(0, limit)) {
     const row = el("div", "bar-row");
+    row.dataset.place = place; // markup only: lets the stylesheet give each place its icon
     row.append(el("span", "bar-label", place));
     const track = el("span", "bar-track");
     const fill = el("span", "bar-fill");
