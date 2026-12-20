@@ -94,8 +94,8 @@ a { color: var(--ice); text-underline-offset: 0.2em; text-decoration-thickness: 
   position: fixed;
   inset: 0 0 auto;
   z-index: 10;
-  height: var(--bar);
-  padding: 0 var(--gutter);
+  height: calc(var(--bar) + env(safe-area-inset-top, 0px));
+  padding: env(safe-area-inset-top, 0px) max(var(--gutter), env(safe-area-inset-right, 0px)) 0 max(var(--gutter), env(safe-area-inset-left, 0px));
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -151,7 +151,7 @@ a { color: var(--ice); text-underline-offset: 0.2em; text-decoration-thickness: 
 main {
   max-width: 34rem;
   margin: 0 auto;
-  padding: calc(var(--bar) + 1.25rem) var(--gutter) 1.5rem;
+  padding: calc(var(--bar) + env(safe-area-inset-top, 0px) + 1.25rem) var(--gutter) calc(1.5rem + env(safe-area-inset-bottom, 0px));
   min-height: 100svh;
   display: flex;
   flex-direction: column;

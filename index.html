@@ -14,7 +14,10 @@
   <meta property="og:url" content="https://aksharaditya.github.io/winterfest/">
   <meta property="og:image" content="https://aksharaditya.github.io/winterfest/img/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="css/test.css?v=4">
+  <link rel="preload" href="fonts/FiraSansCompressed-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/FiraSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/test.css?v=5">
   <link rel="stylesheet" href="css/motion.css?v=3">
 </head>
 <body>
@@ -87,7 +90,7 @@
       <p class="eyebrow">Your result</p>
       <p class="big" id="u-headline"></p>
       <p class="muted" id="u-headline-note"></p>
-      <p id="u-verdict"></p>
+      <p id="u-verdict" aria-live="polite"></p>
       <div id="u-rows"></div>
       <div id="u-actions">
         <button id="u-save-baseline" type="button">Save as my warm baseline</button>
