@@ -19,6 +19,14 @@
   opacity: 1;
   animation: motion-frost-creep 2400ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
+/* The start screen's frost sits behind the content, over the backdrop photo.
+   It grows by drawing, so the layer itself only fades in. */
+.motion-frost--start {
+  z-index: -1;
+}
+.motion-frost--start.is-on {
+  animation: motion-frost-fade 1200ms ease-out both;
+}
 .motion-frost.is-on.is-still {
   animation: motion-frost-fade 400ms ease-out both;
 }
