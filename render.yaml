@@ -1,0 +1,9 @@
+# Backup copy of the site on Render. The main link is GitHub Pages (see README).
+# A static site: no build step, Render serves the site/ folder as it is.
+services:
+  - type: web
+    name: umbles-test
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: ./site
+    autoDeploy: true
