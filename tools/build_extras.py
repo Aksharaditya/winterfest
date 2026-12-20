@@ -70,9 +70,21 @@ def word_counts(events):
     }
 
 
-def cook_gap(illinois_events, cook):
-    """Cook County's medical examiner count against NOAA for all of Illinois, by year."""
+def complete_years(cook, noaa_last_complete_year):
+    """Years that are whole calendar years in both records.
+
+    The Medical Examiner's cold flag starts part-way through its first year, and
+    both records are still open for the current year, so those are left out.
+    """
     years = sorted(cook["by_year"])
+    if cook.get("first_cold_related_death", "")[5:] > "01-01":
+        years = years[1:]
+    return [year for year in years if int(year) <= noaa_last_complete_year]
+
+
+def cook_gap(illinois_events, cook, noaa_last_complete_year=2025):
+    """Cook County's medical examiner count against NOAA for all of Illinois, by year."""
+    years = complete_years(cook, noaa_last_complete_year)
     noaa_state = {year: 0 for year in years}
     noaa_cook = {year: 0 for year in years}
     for event in illinois_events:
@@ -89,7 +101,9 @@ def cook_gap(illinois_events, cook):
     return {
         "years": [years[0], years[-1]],
         "medical_examiner": {
-            "total": cook["cold_related_total"],
+            "total": sum(cook["by_year"][year] for year in years),
+            "total_all_dates": cook["cold_related_total"],
+            "first_flagged_death": cook.get("first_cold_related_death"),
             "by_month": cook["by_month"],
             "by_sex": cook["by_sex"],
             "by_age_band": cook["by_age_band"],
@@ -102,7 +116,8 @@ def cook_gap(illinois_events, cook):
                 "in Cook County where cold was a factor, on any day. NOAA's record lists "
                 "deaths that forecast offices tied to a recorded storm or cold event. The "
                 "comparison shows how many cold deaths happen outside that record, not an "
-                "error in either one. NOAA's Cook County figure is matched by zone name.",
+                "error in either one. Only whole calendar years in both records are compared. "
+                "NOAA's Cook County figure is matched by zone name.",
     }
 
 

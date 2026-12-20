@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Umbles Test: has the cold got to your hands?</title>
   <meta name="description" content="A 60-second phone test of how far the cold has slowed your hands and balance, against your own warm baseline.">
   <meta name="theme-color" content="#05080d">
@@ -16,6 +16,7 @@
       Umbles Test
     </a>
     <nav class="topnav" aria-label="Pages">
+      <a href="index.html" aria-current="page">The test</a>
       <a href="record.html">The record</a>
       <a href="method.html">How it works</a>
     </nav>
@@ -27,6 +28,7 @@
       <p class="eyebrow">A sobriety test for the cold</p>
       <h1>Has the cold got to your hands?</h1>
       <p class="lead">A 60-second check of how far the cold has slowed your hands and balance, measured against your own warm baseline.</p>
+      <p class="muted">Set your baseline at home while you are warm. Then check yourself, or someone with you, before you shovel, drive or work outside in the cold.</p>
       <button id="u-begin" type="button">Start the test</button>
       <p class="muted" id="u-baseline-note"></p>
       <ol class="steps">
@@ -39,7 +41,7 @@
         <img src="img/qr-live.svg" alt="QR code that opens this test on a phone" width="132" height="132">
         <p>This test is built for a phone. Scan the code to open it on yours. It also works here with a mouse, without the balance part.</p>
       </aside>
-      <a class="onward" href="record.html">How winter kills where you live: the 31-year record
+      <a class="onward" href="record.html">Why this exists: 31 years of US winter deaths, state by state
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <p class="fine">This is a screen for cold-slowed hands and balance. It is not a diagnosis and does not measure body temperature. Signs of hypothermia, as listed by <a href="https://www.ready.gov/winter-weather">Ready.gov</a>: &ldquo;Shivering, exhaustion, confusion, fumbling hands, memory loss, slurred speech or drowsiness.&rdquo; If you see them, get medical help. In the US, call 911.</p>
     </section>
@@ -56,6 +58,7 @@
         <span class="big" id="u-tap-count">0</span>
         <span class="muted">taps</span>
       </div>
+      <button class="quiet" type="button" data-skip>Skip this part</button>
     </section>
 
     <section id="u-point" hidden>
@@ -67,7 +70,7 @@
 
     <section id="u-sway" class="center" hidden>
       <h2>Stand still</h2>
-      <p class="muted">Feet together, phone flat against your chest, eyes forward. The phone buzzes or beeps when it is done.</p>
+      <p class="muted">Feet together, phone flat against your chest, eyes forward. The screen changes when it is done, and most phones also beep or buzz.</p>
       <p class="big" id="u-sway-time">15</p>
       <button class="quiet" type="button" data-skip>Skip this part</button>
     </section>
@@ -78,20 +81,22 @@
       <p class="muted" id="u-headline-note"></p>
       <p id="u-verdict"></p>
       <div id="u-rows"></div>
-      <button id="u-save-baseline" type="button">Save as my warm baseline</button>
-      <p class="muted" id="u-save-note"></p>
-      <button id="u-chill-start" type="button" hidden>Cold-hand challenge: chill one hand for 2 minutes, then retest</button>
-      <button id="u-again" class="quiet" type="button">Test again</button>
-      <a class="onward" href="record.html">See how the cold has killed where you live
+      <div id="u-actions">
+        <button id="u-save-baseline" type="button">Save as my warm baseline</button>
+        <button id="u-chill-start" type="button" hidden>Cold-hand challenge: chill your hand for 3 minutes, then retest</button>
+        <button id="u-again" class="quiet" type="button">Test again</button>
+        <p class="muted" id="u-save-note"></p>
+      </div>
+      <a class="onward" href="record.html">See how winter has killed in your US state
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <p class="fine">The "slower" and "much slower" labels use this project's own cut-offs (10% and 25% below baseline). They are not medical thresholds. Tiredness, gloves, a cracked screen or a different hand also change the score.</p>
     </section>
 
     <section id="u-chill" class="center" hidden>
       <h2>Chill the hand you tap with</h2>
-      <p>Hold something cold in it: a cold can, a bag of frozen peas wrapped in a cloth, or cold running water.</p>
-      <p class="big" id="u-chill-time">2:00</p>
-      <p class="fine">Stop if it hurts or your skin goes numb or white. Do not use dry ice or bare ice on skin. The test starts when the timer ends.</p>
+      <p>Best: hand and forearm under cold running water, or in a bowl of cold water. Or grip a bag of frozen peas wrapped in a cloth.</p>
+      <p class="big" id="u-chill-time">3:00</p>
+      <p class="fine">Dry your hand before the retest: a wet finger confuses the screen. Stop if it hurts or your skin goes numb or white. No dry ice, no bare ice on skin. The test starts when the timer ends.</p>
       <button class="quiet" type="button" data-skip>My hand is cold, test now</button>
     </section>
 
@@ -100,8 +105,8 @@
       <p><a href="method.html">How it works and what it cannot tell you</a> · <a href="record.html">The record</a></p>
     </footer>
   </main>
-  <script src="js/umbles.js?v=5" type="module"></script>
-  <script src="js/umbles-extras.js?v=3" type="module"></script>
+  <script src="js/umbles.js?v=7" type="module"></script>
+  <script src="js/umbles-extras.js?v=4" type="module"></script>
   <script src="js/motion/main.js?v=3" type="module"></script>
 </body>
 </html>

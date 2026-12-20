@@ -4,7 +4,7 @@
 // network and the fresh copy is saved. Only when the network fails is the
 // saved copy used. So an online visitor never gets a stale page from here.
 
-const CACHE = "umbles-v5";
+const CACHE = "umbles-v6";
 const CORE = [
   "./",
   "index.html",
@@ -49,20 +49,25 @@ self.addEventListener("activate", (event) => {
   );
 });
 
+// Network first, but on a weak signal do not wait for ever: if a saved copy
+// exists and the network has not answered in four seconds, use the saved copy.
+async function answer(request) {
+  const saved = await caches.match(request, { ignoreSearch: true });
+  const fresh = fetch(request).then((response) => {
+    if (response.ok) {
+      const copy = response.clone();
+      caches.open(CACHE).then((cache) => cache.put(request, copy));
+    }
+    return response;
+  });
+  if (!saved) return fresh.catch(() => Response.error());
+  const slow = new Promise((resolve) => setTimeout(() => resolve(saved), 4000));
+  return Promise.race([fresh.catch(() => saved), slow]);
+}
+
 self.addEventListener("fetch", (event) => {
   const request = event.request;
   if (request.method !== "GET") return;
   if (new URL(request.url).origin !== self.location.origin) return; // leave other sites alone
-  event.respondWith(
-    fetch(request)
-      .then((response) => {
-        if (response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE).then((cache) => cache.put(request, copy));
-        }
-        return response;
-      })
-      .catch(() =>
-        caches.match(request, { ignoreSearch: true }).then((saved) => saved || Response.error())),
-  );
+  event.respondWith(answer(request));
 });

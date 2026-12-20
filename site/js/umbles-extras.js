@@ -193,7 +193,7 @@ function cue() {
 }
 
 // Sound may only start from a tap, so the audio context is made on the first one.
-document.addEventListener("pointerdown", () => {
+function unlockAudio() {
   try {
     const Context = window.AudioContext || window.webkitAudioContext;
     if (!audio && Context) audio = new Context();
@@ -201,7 +201,11 @@ document.addEventListener("pointerdown", () => {
   } catch (error) {
     audio = null;
   }
-}, { passive: true });
+}
+// A click or a finished touch counts as the visitor's own action on every
+// browser, iPhone included; a bare touch-down does not.
+document.addEventListener("click", unlockAudio, true);
+document.addEventListener("touchend", unlockAudio, { capture: true, passive: true });
 
 document.addEventListener("umbles:phase", (event) => {
   const phase = event.detail.phase;

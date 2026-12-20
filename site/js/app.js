@@ -183,7 +183,7 @@ async function drawCook(row) {
   const theirs = el("p", "gap-figure");
   theirs.append(el("strong", "big", number(gap.medical_examiner.total)),
     el("span", "muted", " cold-related deaths flagged by the Cook County Medical Examiner, " +
-      gap.years[0] + " to " + gap.years[1]));
+      gap.years[0] + " to " + gap.years[1] + " (whole years only)"));
   const ours = el("p", "gap-figure");
   ours.append(el("strong", "big", number(gap.noaa.illinois_total)),
     el("span", "muted", " deaths in NOAA's storm record for all of Illinois, same years"));
@@ -202,8 +202,10 @@ async function drawCook(row) {
   box.append(table);
   const months = gap.medical_examiner.by_month;
   const offSeason = ["4", "5", "6", "9", "10"].reduce((sum, m) => sum + (months[m] || 0), 0);
-  box.append(el("p", "", number(offSeason) + " of the Medical Examiner's cold-related deaths were in April, May, June, September or October."));
-  box.append(el("p", "muted", "The Medical Examiner's flag starts on 31 October 2014, so 2014 is a part year. " + gap.note));
+  box.append(el("p", "", number(offSeason) + " of the " + number(gap.medical_examiner.total_all_dates) +
+    " cold-related deaths the Medical Examiner has flagged since late " + gap.medical_examiner.first_flagged_death.slice(0, 4) +
+    " were in April, May, June, September or October."));
+  box.append(el("p", "muted", "The Medical Examiner's flag starts part-way through 2014 and both records are still open for 2026, so those two years are left out of the comparison. " + gap.note));
   box.append(sourceLine("Medical Examiner figures: ", gap.medical_examiner.source));
 }
 
@@ -231,13 +233,25 @@ function topPlace(counts) {
   return named.length ? named[0][0] : null;
 }
 
+// NOAA does not file an individual record for every death, so the bars can
+// add up to fewer deaths than the total. Say how many.
+function placesNote(counts, deaths) {
+  const note = $("places-note");
+  if (!note) return;
+  const listed = Object.values(counts).reduce((sum, n) => sum + n, 0);
+  note.textContent = "NOAA filed an individual record, with a place of death, for " +
+    number(listed) + " of the " + number(deaths) + " deaths. \u201cUnknown\u201d is NOAA\u2019s own label.";
+}
+
 function showNational() {
   const data = state.index;
   $("scope-name").textContent = "United States";
   $("deaths").textContent = number(data.totals.deaths);
   $("deaths-note").textContent =
-    "deaths in winter storms and cold recorded by NOAA, " + data.years[0] + " to " + data.years[1];
+    "deaths in winter weather events recorded by NOAA (storms, cold and avalanches), " +
+    data.years[0] + " to " + data.years[1];
   drawBars($("places"), data.place_of_death);
+  placesNote(data.place_of_death, data.totals.deaths);
   drawGuidance(topPlace(data.place_of_death));
   drawGap(null);
   drawCook(null);
@@ -315,9 +329,10 @@ async function showState(slug) {
   $("scope-name").textContent = row.state;
   $("deaths").textContent = number(row.deaths);
   $("deaths-note").textContent =
-    "deaths in winter storms and cold recorded by NOAA, " +
+    "deaths in winter weather events recorded by NOAA (storms, cold and avalanches), " +
     state.index.years[0] + " to " + state.index.years[1];
   drawBars($("places"), row.place_of_death);
+  placesNote(row.place_of_death, row.deaths);
   drawGuidance(topPlace(row.place_of_death));
   drawGap(row);
   drawCook(row);
@@ -358,7 +373,11 @@ async function start() {
   $("app").hidden = false;
   const picker = $("state-picker");
   for (const row of state.index.states) picker.append(new Option(row.state, row.slug));
-  picker.addEventListener("change", () => showState(picker.value));
+  picker.addEventListener("change", () => {
+    showState(picker.value);
+    // Keep the address in step, so a state can be linked to: record.html#texas
+    history.replaceState(null, "", picker.value ? "#" + picker.value : location.pathname + location.search);
+  });
   $("place-filter").addEventListener("change", (event) => {
     state.place = event.target.value;
     const counts = state.current ? state.current.place_of_death : state.index.place_of_death;
@@ -366,7 +385,14 @@ async function start() {
     drawAccounts(true);
   });
   $("more").addEventListener("click", () => drawAccounts(false));
-  showNational();
+  const fromLink = () => {
+    const slug = decodeURIComponent(location.hash.slice(1)).toLowerCase();
+    const known = state.index.states.some((item) => item.slug === slug);
+    picker.value = known ? slug : "";
+    showState(picker.value);
+  };
+  window.addEventListener("hashchange", fromLink);
+  fromLink();
 }
 
 start();

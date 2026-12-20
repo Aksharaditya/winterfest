@@ -1,10 +1,12 @@
 {
  "years": [
-  "2014",
-  "2026"
+  "2015",
+  "2025"
  ],
  "medical_examiner": {
-  "total": 708,
+  "total": 653,
+  "total_all_dates": 708,
+  "first_flagged_death": "2014-10-31",
   "by_month": {
    "1": 202,
    "2": 126,
@@ -38,16 +40,10 @@
   }
  },
  "noaa": {
-  "illinois_total": 83,
-  "cook_county_total": 33
+  "illinois_total": 58,
+  "cook_county_total": 16
  },
  "by_year": [
-  {
-   "year": "2014",
-   "medical_examiner_cook_county": 14,
-   "noaa_illinois": 25,
-   "noaa_cook_county": 17
-  },
   {
    "year": "2015",
    "medical_examiner_cook_county": 23,
@@ -113,13 +109,7 @@
    "medical_examiner_cook_county": 44,
    "noaa_illinois": 6,
    "noaa_cook_county": 0
-  },
-  {
-   "year": "2026",
-   "medical_examiner_cook_county": 41,
-   "noaa_illinois": 0,
-   "noaa_cook_county": 0
   }
  ],
- "note": "These records count different things. The Medical Examiner flags any death in Cook County where cold was a factor, on any day. NOAA's record lists deaths that forecast offices tied to a recorded storm or cold event. The comparison shows how many cold deaths happen outside that record, not an error in either one. NOAA's Cook County figure is matched by zone name."
+ "note": "These records count different things. The Medical Examiner flags any death in Cook County where cold was a factor, on any day. NOAA's record lists deaths that forecast offices tied to a recorded storm or cold event. The comparison shows how many cold deaths happen outside that record, not an error in either one. Only whole calendar years in both records are compared. NOAA's Cook County figure is matched by zone name."
 }

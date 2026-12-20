@@ -1,7 +1,7 @@
 /*
-  test.css: the look of the Umbles Test page (index.html). Phone first.
-  Colours and scale mirror the palette in the Better ui chat's tokens.css
-  (cold neutrals, ice blue for the interface, one warm signal colour).
+  test.css: the look of the site, written first for the test page (index.html).
+  Phone first. Cold neutrals carry the page, ice blue is the interface, and
+  the one warm colour means deaths or a result that got worse.
   Motion lives in motion.css and never depends on anything here.
 
   One rule the page cannot lose: [hidden] must win, because the script
@@ -136,7 +136,12 @@ a { color: var(--ice); text-underline-offset: 0.2em; text-decoration-thickness: 
   text-decoration: none;
   padding: 0.75rem 0;
 }
-.topnav a:hover { color: var(--ink); }
+.topnav a:hover, .topnav a[aria-current="page"] { color: var(--ink); }
+@media (max-width: 400px) {
+  .topnav { gap: 0.75rem; }
+  .topnav a { font-size: 0.75rem; }
+  .mark { font-size: 0.6875rem; letter-spacing: 0.05em; }
+}
 
 /* ---------- Page frame ---------- */
 
@@ -355,6 +360,26 @@ main:has(#u-countdown:not([hidden]), #u-tap:not([hidden]), #u-point:not([hidden]
   text-align: right;
 }
 .u-row-change[data-worse="true"] { color: var(--signal); }
+
+#u-actions { display: grid; gap: 0.75rem; }
+
+#u-advice { display: grid; gap: 0.75rem; }
+#u-advice h3 {
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  font-weight: 600;
+}
+#u-advice blockquote {
+  margin: 0;
+  padding: 0.875rem 1rem;
+  background: var(--bg-raised);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--signal);
+  border-radius: 0.75rem;
+}
+#u-advice blockquote p + p { margin-top: 0.375rem; }
 
 #u-record-line {
   padding: 1rem;
