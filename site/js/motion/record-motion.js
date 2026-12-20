@@ -73,6 +73,19 @@ function growBars(rows) {
   }
 }
 
+// A photo settles into its frame as it scrolls into view: it fades in from a
+// 4% zoom. Once only, no parallax. The frame (.photo) clips the zoom.
+function revealPhoto(photo) {
+  const img = photo.querySelector("img");
+  if (!img) return;
+  whenSeen(photo, () => {
+    play(img, [
+      { opacity: 0, transform: "scale(1.04)" },
+      { opacity: 1, transform: "none" },
+    ], { duration: 700 });
+  }, 0.25);
+}
+
 export function initRecordMotion() {
   const app = $("app");
   if (!app) return;
@@ -84,8 +97,9 @@ export function initRecordMotion() {
     fn(el);
   };
 
-  // New pieces of the page: the squares, the map, the big figures.
+  // New pieces of the page: the squares, the map, the big figures, photos.
   const scan = () => {
+    for (const photo of document.querySelectorAll(".photo")) once(photo, revealPhoto);
     const grid = $("tiles");
     if (grid && grid.querySelector(".tile")) once(grid, waveTiles);
     once($("state-map"), sweepMap);
@@ -109,6 +123,8 @@ export function initRecordMotion() {
       }
     }
   }).observe(app, { childList: true, subtree: true });
+  // Photos may sit anywhere on the page, outside #app.
+  new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });
 
   // The picked state.
   new MutationObserver((records) => {

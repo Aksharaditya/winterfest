@@ -207,6 +207,11 @@
   pointer-events: none;
 }
 
+/* Record page: a photo's frame clips its settle-in zoom. */
+.photo {
+  overflow: hidden;
+}
+
 /* Record page: bars grow from their left end. */
 #places .bar-fill {
   transform-origin: left center;
