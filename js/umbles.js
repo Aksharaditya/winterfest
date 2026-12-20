@@ -2,8 +2,13 @@
 // own warm baseline. A screen for cold-slowed hands and balance, not a diagnosis.
 //
 // Other scripts can listen on document for:
-//   "umbles:phase"  detail { phase, seconds }   phase = start|countdown|tap|point|sway|result
-//   "umbles:tap"    detail { count }
+//   "umbles:phase"  detail { phase, seconds, durationMs, startedAt }
+//                   phase = start|countdown|tap|point|sway|result
+//                   startedAt is performance.now() time. In the tap phase the
+//                   clock only starts on the first tap: see "umbles:clock".
+//   "umbles:clock"  detail { phase, durationMs, startedAt }  the timed window began
+//   "umbles:tap"    detail { count, x, y }      after the tap is recorded
+//   "umbles:target" detail { el }               a pointing target appeared
 //   "umbles:hit"    detail { left }
 //   "umbles:result" detail { run, baseline, change }
 // Timing is taken from the tap events themselves, never from animation frames.
@@ -27,7 +32,9 @@ function emit(name, detail) {
 
 function show(id, phase, seconds) {
   for (const screen of screens) $(screen).hidden = screen !== id;
-  emit("umbles:phase", { phase, seconds: seconds || 0 });
+  emit("umbles:phase", {
+    phase, seconds: seconds || 0, durationMs: (seconds || 0) * 1000, startedAt: performance.now(),
+  });
 }
 
 function loadBaseline() {
@@ -121,12 +128,13 @@ function tapPhase() {
         // The clock starts on the first tap, so reading the screen costs nothing.
         first = event.timeStamp;
         setTimeout(finish, TAP_SECONDS * 1000);
+        emit("umbles:clock", { phase: "tap", durationMs: TAP_SECONDS * 1000, startedAt: performance.now() });
         tick($("u-tap-time"), TAP_SECONDS);
       }
       if (event.timeStamp - first <= TAP_SECONDS * 1000) {
         count += 1;
         $("u-tap-count").textContent = String(count);
-        emit("umbles:tap", { count });
+        emit("umbles:tap", { count, x: event.clientX, y: event.clientY });
       }
     }
 
@@ -164,6 +172,7 @@ function pointPhase() {
       target.style.transform = "translate(" + x + "px," + y + "px)";
       current = { cx: box.left + x + size / 2, cy: box.top + y + size / 2, size };
       $("u-point-left").textContent = String(left);
+      emit("umbles:target", { el: target });
     }
 
     function onDown(event) {
