@@ -1010,3 +1010,8 @@ body {
   .topnav a { font-size: 0.9375rem; }
   .topbar:has(.nav-app) .mark { font-size: 1.625rem; }
 }
+/* Result screen, checked with a baseline and a -30% run: the verdict, the
+   actions and the guidance read as three groups, not one stack. */
+body.is-app #u-actions { margin-top: 0.5rem; }
+body.is-app #u-advice { margin-top: 1rem; }
+body.is-app #u-headline-note { margin-top: -0.25rem; }
