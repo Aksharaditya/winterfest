@@ -6,7 +6,7 @@ Lessons carried over from Lag Phase's judging: say the problem and one number in
 
 | Time | Shot | What to say (draft) |
 |---|---|---|
-| 0:00 to 0:20 | Your face or your cold hand, then the phone | "In Chicago's county alone, the medical examiner flagged 653 cold-related deaths from 2015 to 2025. The national storm record has 58 for the whole state in those years. The two count different things, and that is the point: most cold deaths are not storm deaths. Outdoor instructors teach clumsy hands as an early sign that the cold is winning." |
+| 0:00 to 0:20 | Your face or your cold hand, then the phone | "In Chicago's county alone, the medical examiner flagged 653 cold-related deaths from 2015 to 2025. The national storm record has 58 for the whole state in those years. The two count different things, and that is the point: in that county, most cold-related deaths are not in the storm record. Outdoor instructors teach clumsy hands as an early sign that the cold is winning." |
 | 0:20 to 0:40 | The start screen on your phone | "This is the Umbles Test: a 60-second check of how far the cold has slowed your hands, measured against your own warm baseline. It runs in the browser, no install." |
 | 0:40 to 1:20 | Screen-record a warm run: tap, circles, stand still, result | Talk through the three parts as they happen. "Tap as fast as you can. Hit twelve circles. Stand still while the phone measures sway. That is my warm baseline." Press Save. |
 | 1:20 to 1:40 | Press the cold-hand challenge. Show your hand in a bowl of cold water, timer running (speed this part up), then dry it | "Now the experiment. Three minutes with my hand and forearm in cold water." |

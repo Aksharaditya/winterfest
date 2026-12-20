@@ -130,3 +130,15 @@ Dated entries of what the AI tools wrote and what Akshar wrote or decided. Times
 ### 19:58 Small polish
 - **AI (Claude Code) wrote:** a web app manifest and icon so the test can be added to a phone's home screen; font preloading; spacing that respects a phone's notch; the result line is announced to screen readers.
 - **Tested:** start screen at 375 px, manifest and icon load, no layout change. Adding to a home screen is untested on a real phone.
+
+### 20:08 A second blind judge, and the bugs it found
+- **Review:** a second AI agent scored the live site as a judge with no knowledge of the build. It confirmed the earlier fixes and found new problems. The worst was the AI's own bug: skipping the tap part stored a tap rate of zero, so the result said "-100%, get somewhere warm now" to someone who had only pressed Skip.
+- **AI (Claude Code) fixed:**
+  - A skipped or abandoned tap part is now "not measured". The result uses the pointing score alone and says so, or shows "No score" when both hand parts were skipped. A scoring test covers it.
+  - The cold-hand timer no longer starts the retest on its own. When it ends the screen flashes, beeps or buzzes, and waits for a tap, so a hand still in the water cannot start (and fail) a test.
+  - Standing sway now ignores the first 4 seconds, not 2, to give time to get the phone to the chest. The screen and the method page say so.
+  - The screen flashes when a timer ends, for iPhones, which cannot vibrate from a web page. The screen-awake lock is asked for again if the phone leaves and returns mid-test.
+  - The result screen keeps one order: verdict, next step, official guidance, detail.
+  - Smaller: bigger map squares on phones, a broken link to the record page no longer breaks it, the tour's keys work after a click inside the phone frame, and PNG icons so an iPhone can add the test to its home screen (`tools/make_icons.py`).
+- **Wording corrected:** the start screen and README said "hands and balance", but balance is not part of the headline score, so they now say hands, with sway as a side reading. The result's line from the record mixed two of NOAA's files; it now uses the individual death records only. The description draft said no number was typed by hand, which is not true of the Texas tables or the quoted guidance. The video draft said "most cold deaths are not storm deaths"; it now speaks only for Cook County.
+- **Tested:** 17 Python tests and 10 JavaScript tests pass. At 375 px in a browser: skip both parts ("No score"), skip only the tap part (pointing score, "tap part skipped"), the cold-hand timer run to zero with the clock sped up (it waits, then the tap starts the retest), the map on the record page, a broken record link. Not tested on a real phone: the flash, beep and buzz, sway, and adding to a home screen.

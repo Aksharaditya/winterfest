@@ -4,9 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Umbles Test: has the cold got to your hands?</title>
-  <meta name="description" content="A 60-second phone test of how far the cold has slowed your hands and balance, against your own warm baseline.">
+  <meta name="description" content="A 60-second phone test of how far the cold has slowed your hands, against your own warm baseline.">
   <meta name="theme-color" content="#05080d">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%2305080d'/%3E%3Cpath d='M12 4v16M5 8l14 8M19 8 5 16' fill='none' stroke='%23a9d8ff' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <link rel="canonical" href="https://aksharaditya.github.io/winterfest/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Umbles Test: has the cold got to your hands?">
@@ -17,7 +18,7 @@
   <link rel="preload" href="fonts/FiraSansCompressed-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/FiraSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="css/test.css?v=5">
+  <link rel="stylesheet" href="css/test.css?v=6">
   <link rel="stylesheet" href="css/motion.css?v=4">
 </head>
 <body>
@@ -38,8 +39,8 @@
     <section id="u-start">
       <p class="eyebrow">A sobriety test for the cold</p>
       <h1>Has the cold got to your hands?</h1>
-      <p class="lead">A 60-second check of how far the cold has slowed your hands and balance, measured against your own warm baseline.</p>
-      <p class="muted">Set your baseline at home while you are warm. Then check yourself, or someone with you, before you shovel, drive or work outside in the cold.</p>
+      <p class="lead">A 60-second check of how far the cold has slowed your hands, measured against your own warm baseline.</p>
+      <p class="muted">Set your baseline at home while you are warm. Then check yourself, or someone with you, before you shovel, drive or work outside in the cold. A crew on a winter shift can check each other the same way.</p>
       <button id="u-begin" type="button">Start the test</button>
       <p class="muted" id="u-baseline-note"></p>
       <ol class="steps">
@@ -50,11 +51,11 @@
       <button id="u-clear" class="quiet" type="button" hidden>Forget my baseline</button>
       <aside id="u-desktop-note">
         <img src="img/qr-live.svg" alt="QR code that opens this test on a phone" width="132" height="132">
-        <p>This test is built for a phone. Scan the code to open it on yours. It also works here with a mouse, without the balance part.</p>
+        <p>This test is built for a phone. Scan the code to open it on yours. It also works here with a mouse, without the standing part.</p>
       </aside>
       <a class="onward" href="record.html">Why this exists: 31 years of US winter deaths, state by state
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <p class="fine">This is a screen for cold-slowed hands and balance. It is not a diagnosis and does not measure body temperature. Signs of hypothermia, as listed by <a href="https://www.ready.gov/winter-weather">Ready.gov</a>: &ldquo;Shivering, exhaustion, confusion, fumbling hands, memory loss, slurred speech or drowsiness.&rdquo; If you see them, get medical help. In the US, call 911.</p>
+      <p class="fine">This is a screen for cold-slowed hands. It also reads how steadily you stand, but that is not part of the headline score. It is not a diagnosis and does not measure body temperature. Signs of hypothermia, as listed by <a href="https://www.ready.gov/winter-weather">Ready.gov</a>: &ldquo;Shivering, exhaustion, confusion, fumbling hands, memory loss, slurred speech or drowsiness.&rdquo; If you see them, get medical help. In the US, call 911.</p>
     </section>
 
     <section id="u-countdown" class="center" hidden>
@@ -81,7 +82,7 @@
 
     <section id="u-sway" class="center" hidden>
       <h2>Stand still</h2>
-      <p class="muted">Feet together, phone flat against your chest, eyes forward. The screen changes when it is done, and most phones also beep or buzz.</p>
+      <p class="muted">Feet together, phone flat against your chest, eyes forward. The first 4 seconds do not count, so you have time to get set. The screen flashes when it is done, and most phones also beep or buzz.</p>
       <p class="big" id="u-sway-time">15</p>
       <button class="quiet" type="button" data-skip>Skip this part</button>
     </section>
@@ -104,11 +105,11 @@
     </section>
 
     <section id="u-chill" class="center" hidden>
-      <h2>Chill the hand you tap with</h2>
+      <h2 id="u-chill-title">Chill the hand you tap with</h2>
       <p>Best: hand and forearm under cold running water, or in a bowl of cold water. Or grip a bag of frozen peas wrapped in a cloth.</p>
       <p class="big" id="u-chill-time">3:00</p>
-      <p class="fine">Dry your hand before the retest: a wet finger confuses the screen. Stop if it hurts or your skin goes numb or white. No dry ice, no bare ice on skin. The test starts when the timer ends.</p>
-      <button class="quiet" type="button" data-skip>My hand is cold, test now</button>
+      <p class="fine">Dry your hand before the retest: a wet finger confuses the screen. Stop if it hurts or your skin goes numb or white. No dry ice, no bare ice on skin. When the timer ends the screen flashes and waits for you: dry your hand, then tap to start the retest.</p>
+      <button id="u-chill-go" class="quiet" type="button" data-skip>My hand is cold, test now</button>
     </section>
 
     <footer class="fine">
@@ -116,8 +117,8 @@
       <p><a href="method.html">How it works and what it cannot tell you</a> · <a href="record.html">The record</a></p>
     </footer>
   </main>
-  <script src="js/umbles.js?v=7" type="module"></script>
-  <script src="js/umbles-extras.js?v=4" type="module"></script>
+  <script src="js/umbles.js?v=8" type="module"></script>
+  <script src="js/umbles-extras.js?v=5" type="module"></script>
   <script src="js/motion/main.js?v=4" type="module"></script>
 </body>
 </html>

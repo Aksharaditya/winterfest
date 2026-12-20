@@ -7,6 +7,7 @@
   <meta name="description" content="What the Umbles Test measures, the studies behind it, its limits, and where every number on this site comes from.">
   <meta name="theme-color" content="#05080d">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%2305080d'/%3E%3Cpath d='M12 4v16M5 8l14 8M19 8 5 16' fill='none' stroke='%23a9d8ff' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <link rel="canonical" href="https://aksharaditya.github.io/winterfest/method.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Umbles Test: how it works and what it cannot tell you">
@@ -17,8 +18,8 @@
   <link rel="preload" href="fonts/FiraSansCompressed-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/FiraSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="css/test.css?v=5">
-  <link rel="stylesheet" href="css/pages.css?v=4">
+  <link rel="stylesheet" href="css/test.css?v=6">
+  <link rel="stylesheet" href="css/pages.css?v=5">
 </head>
 <body>
   <header class="topbar">
@@ -35,14 +36,14 @@
   <main class="page method">
     <p class="eyebrow">Method, sources and limits</p>
     <h1>How it works and what it cannot tell you</h1>
-    <p class="lead">The Umbles Test is a 60-second check of your hands and balance against your own warm baseline. It is a screen, not a diagnosis. This page says what it measures, what the evidence is, and where it stops.</p>
+    <p class="lead">The Umbles Test is a 60-second check of your hands against your own warm baseline, with a standing-sway reading alongside. It is a screen, not a diagnosis. This page says what it measures, what the evidence is, and where it stops.</p>
 
     <h2 id="measures">What the test measures</h2>
     <table>
       <tr><th>Part</th><th>What is recorded</th><th>Score</th></tr>
       <tr><td>Tap speed</td><td>Taps on the screen in 10 seconds. The clock starts on the first tap.</td><td>Taps a second</td></tr>
       <tr><td>Pointing</td><td>Time to hit each of 12 circles of three sizes at changing distances, and misses.</td><td>Bits a second (Fitts's law throughput)</td></tr>
-      <tr><td>Standing sway</td><td>The phone's motion sensor for 15 seconds, held against the chest. The first 2 seconds are dropped.</td><td>How far acceleration wanders from its own average, in m/s²</td></tr>
+      <tr><td>Standing sway</td><td>The phone's motion sensor for 15 seconds, held against the chest. The first 4 seconds are dropped, to give time to get the phone to the chest.</td><td>How far acceleration wanders from its own average, in m/s²</td></tr>
     </table>
     <p>Pointing uses the standard form of Fitts's law. Each circle has an index of difficulty, ID = log<sub>2</sub>(D / W + 1), where D is the distance from the last circle and W is the circle's width. Throughput is the average of ID divided by the time taken. See <a href="https://www.yorku.ca/mack/hhci2018.html" rel="noopener">MacKenzie, "Fitts' Law", Handbook of Human-Computer Interaction (2018)</a>. This site uses the nominal width of each circle, not the "effective width" correction used in formal studies.</p>
     <p>Your result is the weaker of two percent changes against the baseline you saved: tap speed and pointing. A gain in one cannot hide a drop in the other. Sway is shown beside it and is not part of the headline number.</p>

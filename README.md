@@ -1,6 +1,6 @@
 # Umbles Test
 
-**A sobriety test for the cold.** A 60-second phone test of how far the cold has slowed your hands and balance, measured against your own warm baseline. Behind it sits the reason it exists: NOAA's record of US winter-weather deaths from 1996 to 2026, state by state.
+**A sobriety test for the cold.** A 60-second phone test of how far the cold has slowed your hands, measured against your own warm baseline, with a standing-sway reading alongside. Behind it sits the reason it exists: NOAA's record of US winter-weather deaths from 1996 to 2026, state by state.
 
 An entry for [Hackstead: Winterfest](https://hackstead.devpost.com/), theme Winter Emergency Services. Built by Akshar, 16, a student in India, working solo.
 
@@ -72,7 +72,7 @@ The tests cover the scoring, the data counting, and the documents: every figure 
 |---|---|
 | `site/index.html`, `site/js/umbles.js` | The test: practice run, baseline, retest, cold-hand challenge. Timing comes from the touch events themselves. |
 | `site/js/umbles-score.js` | Scoring as pure functions: tap rate, Fitts's law throughput, sway, comparison with the baseline. |
-| `site/js/umbles-extras.js` | Run history, the optional local temperature, keep-awake, the end-of-part beep and buzz, offline registration. |
+| `site/js/umbles-extras.js` | Run history, the optional local temperature, keep-awake, the end-of-timer flash, beep and buzz, offline registration. |
 | `site/record.html`, `site/js/app.js` | The record: state picker, counts, place of death, guidance, comparisons, accounts. `record.html#texas` opens a state directly. |
 | `site/method.html` | Method, sources, checks and limits. |
 | `site/reel.html` | A timed tour of the pages for recording. |
@@ -98,6 +98,7 @@ The tests cover the scoring, the data counting, and the documents: every figure 
 | `tools/build_extras.py` | Builds the Cook County comparison (whole calendar years only) and the word counts. |
 | `tools/build_findings.py` | Rewrites "What the record shows" above from the data. `--check` fails if it is stale. |
 | `tools/make_qr.py` | Makes the QR code that laptop visitors scan to open the test on a phone. |
+| `tools/make_icons.py` | Draws the PNG icons a phone uses when the test is added to its home screen. |
 | `deploy.sh` | Publishes `site/` to GitHub Pages. |
 
 To rebuild everything, run the first five in that order.

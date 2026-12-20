@@ -3,14 +3,14 @@
 Drafted by the AI from the build log on 20 Dec 2026. Akshar edits this into his own words before submitting. Lines marked TODO are his to fill.
 
 ## What it does
-**Umbles Test** is a 60-second "sobriety test for the cold" on your phone. You tap as fast as you can, hit 12 circles, and stand still while the phone measures sway. The first run, done warm, is your baseline. Later runs show how far the cold has slowed your hands, as a percent change against your own baseline. A built-in cold-hand challenge lets anyone try it: three minutes with a hand in cold water, then retest.
+**Umbles Test** is a 60-second "sobriety test for the cold" on your phone. You tap as fast as you can, hit 12 circles, and stand still while the phone measures sway. Your first go is a practice run. The next one, done warm, is saved as your baseline. Later runs show how far the cold has slowed your hands, as a percent change against your own baseline. A built-in cold-hand challenge lets anyone try it: three minutes with a hand in cold water, then retest.
 
 Behind the test is a record of why it matters: NOAA's storm records from 1996 to 2026 (343,354 winter weather events, 4,069 recorded deaths). Pick a state to see where people died, read NOAA's own account of each fatal event, and get official safety guidance for the most common way people died there. Two comparisons show what the national record misses: Texas confirmed 246 deaths in the February 2021 storm where NOAA has 132, and the Cook County Medical Examiner flagged 653 cold-related deaths from 2015 to 2025 where NOAA has 58 for all of Illinois. Those records count different things from NOAA's, and the site says so.
 
 ## How I built it
 - A static website: plain HTML, CSS and JavaScript, no framework and no build step, hosted on GitHub Pages.
 - The test times taps from the touch events themselves and scores pointing with Fitts's law. Scores and the baseline stay in the phone's own storage.
-- Python scripts download the NOAA Storm Events Database and count the winter events. Every number on the site comes from data files those scripts write. None is typed by hand.
+- Python scripts download the NOAA Storm Events Database and count the winter events. The counts on the record page come from data files those scripts write. The Texas report's tables and the quoted guidance were copied by hand from their sources, and tests check that the Texas tables add up.
 - Tests check the scoring, the data counting and the documents: every figure in the README and the method page is checked against the data files.
 
 ## What I used

@@ -457,7 +457,12 @@ async function start() {
   });
   $("more").addEventListener("click", () => drawAccounts(false));
   const fromLink = () => {
-    const slug = decodeURIComponent(location.hash.slice(1)).toLowerCase();
+    let slug = "";
+    try {
+      slug = decodeURIComponent(location.hash.slice(1)).toLowerCase();
+    } catch (error) {
+      slug = ""; // a broken link shows the national view
+    }
     const known = state.index.states.some((item) => item.slug === slug);
     picker.value = known ? slug : "";
     showState(picker.value);

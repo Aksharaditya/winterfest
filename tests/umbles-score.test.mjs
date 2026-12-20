@@ -67,3 +67,12 @@ test("bands", () => {
   assert.equal(band(-10), "slower");
   assert.equal(band(-25), "much-slower");
 });
+
+test("a skipped tap part is 'not measured', never a 100% drop", () => {
+  const skipped = compare({ tap: null, point: 4, sway: null }, { tap: 10, point: 4, sway: null });
+  assert.equal(skipped.tap, null);
+  assert.equal(skipped.hands, 0);
+  const nothing = compare({ tap: null, point: null, sway: null }, { tap: 10, point: 4, sway: null });
+  assert.equal(nothing.hands, null);
+  assert.equal(band(nothing.hands), "none");
+});
