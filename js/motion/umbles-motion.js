@@ -11,6 +11,12 @@
 
 import { motionAllowed } from "./env.js";
 import { setSnowWanted } from "./snow.js";
+import { riseIn } from "./reveal.js";
+
+// Screens whose contents rise in when they appear. Timed screens are left
+// alone, and the numbers the ring is placed around are never moved.
+const ENTER_SCREENS = { start: "u-start", result: "u-result", chill: "u-chill" };
+const KEEP_STILL = new Set(["u-headline", "u-chill-time"]);
 
 const SCREENS = {
   "u-start": "start",
@@ -329,8 +335,24 @@ export function initUmblesMotion() {
     window.setTimeout(fn, 0);
   }
 
+  // Contents of the start (when you come back to it), result and chill screens
+  // rise in one after another. Started at once, before the screen is painted,
+  // so nothing flashes; the first screen on page load is never held back.
+  function enterScreen(next) {
+    const screen = $(ENTER_SCREENS[next]);
+    if (!screen) return;
+    const items = [];
+    for (const child of screen.children) {
+      if (child.hidden || KEEP_STILL.has(child.id)) continue;
+      if (child.id === "u-rows") items.push(...child.children);
+      else items.push(child);
+    }
+    riseIn(items, { step: 55, start: next === "result" ? 250 : 0 });
+  }
+
   document.addEventListener("umbles:phase", (event) => {
     const detail = event.detail || {};
+    enterScreen(detail.phase);
     later(() => apply(detail.phase, detail));
   });
 
