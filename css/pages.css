@@ -220,3 +220,67 @@ th {
 @media (max-width: 420px) {
   .gap-figures { grid-template-columns: 1fr; }
 }
+
+/* ---------- Photos ---------- */
+/* Public-domain US government photos, each credited in its caption.
+   The hero bleeds edge to edge under the frosted top bar and fades into the
+   page, so the headline sits on the bottom of the picture. Motion (fade and
+   settle) comes from motion.css; keep the img directly inside the figure. */
+
+.photo { position: relative; margin: 0; }
+.photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.photo figcaption {
+  position: absolute;
+  font-size: 0.6875rem;
+  line-height: 1.35;
+  color: var(--ink-dim);
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.85);
+}
+
+.photo-hero {
+  margin: calc(-1 * (var(--bar) + env(safe-area-inset-top, 0px) + 1.25rem)) calc(50% - 50vw) 0;
+  height: clamp(22rem, 62svh, 38rem);
+  overflow: hidden;
+}
+.photo-hero img {
+  object-position: 50% 40%;
+  -webkit-mask-image: linear-gradient(180deg, #000 50%, transparent 98%);
+  mask-image: linear-gradient(180deg, #000 50%, transparent 98%);
+}
+.photo-hero figcaption {
+  top: calc(var(--bar) + env(safe-area-inset-top, 0px) + 0.625rem);
+  right: var(--gutter);
+  max-width: min(18rem, 70%);
+  text-align: right;
+}
+/* The eyebrow and headline rise onto the faded bottom of the hero. */
+main.page > .photo-hero + .eyebrow { position: relative; margin-top: -5rem; }
+
+main.page > .photo-band { margin-top: 3rem; }
+.photo-band {
+  aspect-ratio: 16 / 9;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: var(--bg-raised);
+}
+.photo-band img {
+  outline: 1px solid oklch(1 0 0 / 0.1);
+  outline-offset: -1px;
+}
+.photo-band figcaption {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 2.5rem 1rem 0.75rem;
+  background: linear-gradient(180deg, transparent, rgb(0 0 0 / 0.7));
+}
+
+@media (min-width: 900px) {
+  .photo-hero { margin-top: calc(-1 * (var(--bar) + 3rem)); height: clamp(26rem, 66svh, 44rem); }
+  main.page > .photo-hero + .eyebrow { margin-top: -7rem; }
+}
+/* On a phone the band is taller, so the credit covers less of the picture. */
+@media (max-width: 600px) {
+  .photo-band { aspect-ratio: 4 / 3; }
+  .photo-band figcaption { padding-top: 1.75rem; font-size: 0.625rem; }
+}
