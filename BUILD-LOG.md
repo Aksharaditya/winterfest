@@ -27,3 +27,19 @@ Dated entries of what the AI tools wrote and what Akshar wrote or decided. Times
 - **AI (Claude Code) wrote:** per-state data files (`site/data/states.json`, `site/data/states/*.json`), `site/js/app.js` and a plain `site/index.html`: pick a state, see the deaths NOAA recorded and where people died, read NOAA's account of each fatal event.
 - **Tested:** in a browser at phone width (375 px). Texas loads 346 deaths and 206 fatal events; the place filter and "Show more" work; no console errors; no sideways scroll.
 - **Not final:** the look is plain on purpose. The shape of the idea is still Akshar's call.
+
+### 18:35 Texas comparison and official guidance
+- **AI (Claude Code) wrote:** the Texas 2021 comparison (`data/official/texas_dshs_2021.json`, copied from the state report and checked to add up to 246; `site/data/gap_texas_2021.json`, built by script) and `site/data/guidance.json`, plus the code in `site/js/app.js` that shows official guidance for the most common place of death.
+- **Guidance quotes:** gathered by a research agent from US government pages. The seven National Weather Service quotes were re-checked by script against the live page. The Ready.gov, CDC, NHTSA and NPS quotes were read by the agent only; Ready.gov blocked the re-check.
+- **Tested:** at phone width. Guidance changes with the state and the place filter and hides for "Unknown". No console errors.
+
+### 18:40 Texas comparison on screen
+- **AI (Claude Code) wrote:** the section in `site/js/app.js` that appears when Texas is picked: NOAA's 132 deaths beside the state's 246, with the eight largest counties.
+- **Tested:** at phone width. Shows for Texas, hidden for other states, no console errors.
+
+### 19:00 The idea: Umbles Test, merged with the record
+- **Akshar decided:** the idea. He wrote a list of 25 ideas with his own research on rival entries and picked the Umbles Test: a 60-second phone test of cold-slowed hands and balance against your own warm baseline ("a sobriety test for the cold"). He then decided to merge it with the NOAA record instead of replacing it.
+- **AI (Claude Code) wrote:** `site/umbles.html`, `site/js/umbles.js` (the three timed parts, baseline saved on the phone, result screen) and `site/js/umbles-score.js` (scoring: tap rate, Fitts's law throughput, sway) with `tests/umbles-score.test.mjs`.
+- **Not reused:** no code from his earlier Afterbell project. Everything here was written tonight.
+- **Tested:** 7 scoring tests pass. In a desktop browser at phone width, a full first run works: countdown, 40 taps counted, 12 targets, result, baseline saved and shown on the start screen. Not yet tested: the sway part (needs a real phone's motion sensor) and a second run compared with a baseline on a real phone.
+- **Claims:** the result labels use our own cut-offs and say so. The science wording is waiting on a source check.

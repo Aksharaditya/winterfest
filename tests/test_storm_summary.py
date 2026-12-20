@@ -78,6 +78,24 @@ class StormSummaryTest(unittest.TestCase):
         self.assertEqual(index[0]["fatal_events"], 1)
         self.assertEqual(build.slug("New York"), "new-york")
 
+    def test_texas_gap_matches_zones_to_counties_by_whole_word(self):
+        fatal = build.fatal_events(build.newest_per_year(self.folder))
+        fatal[0]["area"] = "Inland Harris"
+        official = {"total": 10, "by_cause": {}, "source": {},
+                    "by_county": {"Harris": 6, "Harrison": 4}}
+        gap = build.texas_gap(fatal, official)
+        self.assertEqual(gap["noaa"]["total"], 3)
+        self.assertEqual(gap["difference"], 7)
+        by_name = {row["county"]: row["noaa"] for row in gap["counties"]}
+        self.assertEqual(by_name, {"Harris": 3, "Harrison": 0})
+
+    def test_official_texas_table_adds_up(self):
+        import json
+        official = json.loads(build.OFFICIAL.read_text(encoding="utf-8"))
+        self.assertEqual(sum(official["by_county"].values()), official["total"])
+        self.assertEqual(sum(official["by_cause"].values()), official["total"])
+        self.assertEqual(len(official["by_county"]), official["counties_with_deaths"])
+
     def test_fetch_picks_newest_stamp_per_year(self):
         listing = (
             "StormEvents_details-ftp_v1.0_d2020_c20210101.csv.gz "
