@@ -6,7 +6,8 @@ It is a kit, not one tool: the test (now with a 1-to-9 thinking part and a crew 
 
 An entry for [Hackstead: Winterfest](https://hackstead.devpost.com/), theme Winter Emergency Services. Built by Akshar, 16, a student in India, working solo.
 
-- **Live:** https://aksharaditya.github.io/winterfest/
+- **Website:** https://aksharaditya.github.io/winterfest/ (the story of the project and the record)
+- **App:** https://aksharaditya.github.io/winterfest/app.html (the four tools; open this on a phone)
 - **Backup copy:** https://umbles-test.onrender.com/ (Render; updated by hand, so it can be a few commits behind)
 - **Demo video:** to come
 
@@ -20,7 +21,8 @@ An entry for [Hackstead: Winterfest](https://hackstead.devpost.com/), theme Wint
 
 | Open this | See this |
 |---|---|
-| [The test](https://aksharaditya.github.io/winterfest/) on a phone | Do a practice run, then a warm run and save it as your baseline. Then take the cold-hand challenge: three minutes with your hand in cold water, and retest. |
+| [The website](https://aksharaditya.github.io/winterfest/) | The project told as a story from the data, with the app running live in a phone frame on a laptop, and the reports. |
+| [The test](https://aksharaditya.github.io/winterfest/app.html) on a phone | Do a practice run, then a warm run and save it as your baseline. Then take the cold-hand challenge: three minutes with your hand in cold water, and retest. |
 | [The record, Illinois](https://aksharaditya.github.io/winterfest/record.html#illinois) | One county's medical examiner against the national storm record for the whole state, 2015 to 2025. |
 | [The record, Texas](https://aksharaditya.github.io/winterfest/record.html#texas) | The state's own count of deaths in the February 2021 storm, beside NOAA's. |
 | [The record, any state](https://aksharaditya.github.io/winterfest/record.html) | Where people died (in a vehicle, outside, at home), official guidance for that place, and NOAA's written account of each fatal event. |
@@ -44,7 +46,7 @@ An entry for [Hackstead: Winterfest](https://hackstead.devpost.com/), theme Wint
 
 ## What it measures and what it does not
 
-- The test measures tap speed, pointing speed and accuracy (Fitts's law throughput) and standing sway, and compares them with your own baseline. The headline is the weaker of the two hand scores.
+- The test measures tap speed, pointing speed and accuracy (Fitts's law throughput) and standing sway, and compares them with your own baseline. A 1-to-9 timing part is shown beside them and is never part of the headline score. The headline is the weaker of the two hand scores.
 - It is a screen for cold-slowed hands. It is not a diagnosis, it does not measure body temperature, and no study has validated it.
 - NOAA's record does not capture every death. The Texas and Cook County records were made in different ways and count different things, so the comparisons are not error counts.
 - Nothing is simulated and there is no sample data. The site is not an emergency service and cannot contact one. The record and the guidance are for the United States.
@@ -76,7 +78,8 @@ The tests cover the scoring, the data counting, and the documents: every figure 
 
 | File | What it is |
 |---|---|
-| `site/index.html`, `site/js/umbles.js` | The test: practice run, baseline, retest, cold-hand challenge. Timing comes from the touch events themselves. |
+| `site/index.html`, `site/js/story.js`, `site/js/story-wall.js`, `site/data/people.json` | The website: the story screens built from the data files, the wall with one square per person record (laptop widths), the live phone frame and the reports. |
+| `site/app.html`, `site/js/umbles.js` | The test: practice run, baseline, retest, cold-hand challenge. Timing comes from the touch events themselves. |
 | `site/js/umbles-score.js` | Scoring as pure functions: tap rate, Fitts's law throughput, sway, comparison with the baseline. |
 | `site/js/umbles-extras.js` | Run history, the optional local temperature, keep-awake, the end-of-timer flash, beep and buzz, offline registration. |
 | `site/record.html`, `site/js/app.js` | The record: a map of the states shaded by recorded deaths (squares on a phone), counts, place of death, guidance, comparisons, accounts. `record.html#texas` opens a state directly. |
@@ -86,7 +89,7 @@ The tests cover the scoring, the data counting, and the documents: every figure 
 | `site/crew.html`, `site/js/crew.js`, `site/js/crew-store.js`, `site/js/umbles-crew.js` | Crew check: the picker on the test page and the crew board. |
 | `site/reel.html` | A timed tour of the pages for recording. |
 | `site/sw.js` | Service worker. Network first, with a saved copy for no signal or a weak one. |
-| `site/css/`, `site/js/motion/`, `site/fonts/` | Look, motion (ring, ripples, snow; `?rec` makes it repeatable for filming) and the Fira fonts with their licence. |
+| `site/css/`, `site/js/motion/`, `site/fonts/` | Look, motion (ring, ripples, snow; `?rec` makes it repeatable for filming) and the fonts (Inter, Instrument Serif, Geist Serif, Geist Mono) with their licences. |
 
 ## The data
 
