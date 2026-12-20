@@ -8,39 +8,33 @@
   switches screens with the hidden attribute.
 */
 
-/* Inter (The Inter Project Authors) and Instrument Serif (Instrument), both SIL
-   Open Font Licence 1.1. Original files; licences in fonts/. */
+/* Geist Serif and Geist Mono (Vercel, with basement.studio), SIL Open Font
+   Licence 1.1. Original files; licence in fonts/Geist-OFL.txt. Geist Serif
+   ships one weight, so emphasis comes from size and colour, not bold. */
 @font-face {
-  font-family: "Inter";
-  src: url("../fonts/Inter-Variable.woff2") format("woff2");
+  font-family: "Geist Serif";
+  src: url("../fonts/GeistSerif-Regular.woff2") format("woff2");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "Instrument Serif";
-  src: url("../fonts/InstrumentSerif-Regular.ttf") format("truetype");
-  font-weight: 400;
+  font-family: "Geist Mono";
+  src: url("../fonts/GeistMono-Variable.woff2") format("woff2");
+  font-weight: 100 900;
   font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Instrument Serif";
-  src: url("../fonts/InstrumentSerif-Italic.ttf") format("truetype");
-  font-weight: 400;
-  font-style: italic;
   font-display: swap;
 }
 
 :root {
   color-scheme: dark;
-  --bg: #12121c;
-  --bg-raised: #1c1c2a;
-  --glass: rgb(18 18 28 / 0.62);
-  --ink: #dce3ec;
+  --bg: #0b0e24;
+  --bg-raised: #161a3a;
+  --glass: rgb(11 14 36 / 0.62);
+  --ink: #eef2f9;
   --ink-dim: #9fb3c6;
-  --ink-faint: #6b7694;
-  --rule: #2a2b40;
+  --ink-faint: #7480a8;
+  --rule: #272c57;
   --ice: #aab6e8; /* periwinkle, lifted for contrast on the dark ground */
   --orchid: #b07cc0;
   --periwinkle: #7d8cc0;
@@ -48,9 +42,9 @@
   --accent: var(--ice); /* the motion ring follows this */
   --bar: 3.25rem;
   --gutter: clamp(1rem, 4vw, 2rem);
-  --font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
-  --mono: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font: "Geist Serif", "Iowan Old Style", Georgia, serif;
+  --display: "Geist Serif", "Iowan Old Style", Georgia, serif;
+  --mono: "Geist Mono", ui-monospace, Menlo, Consolas, monospace;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -109,7 +103,7 @@ a { color: var(--ice); text-underline-offset: 0.2em; text-decoration-thickness: 
   text-decoration: none;
   font-size: 0.75rem;
   font-weight: 650;
-  letter-spacing: 0.01em;
+  letter-spacing: -0.05em;
   text-transform: none;
   white-space: nowrap;
 }
@@ -134,7 +128,8 @@ a { color: var(--ice); text-underline-offset: 0.2em; text-decoration-thickness: 
   text-decoration: none;
   padding: 0.75rem 0;
 }
-.topnav a:hover, .topnav a[aria-current="page"] { color: var(--ink); }
+.topnav a[aria-current="page"] { color: var(--ink); }
+@media (hover: hover) { .topnav a:hover { color: var(--ink); } }
 @media (max-width: 400px) {
   .topnav { gap: 0.75rem; }
   .topnav a { font-size: 0.75rem; }
@@ -165,7 +160,7 @@ main > section {
 h2 {
   font-size: 1.375rem;
   line-height: 1.2;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.05em;
   font-weight: 650;
 }
 
@@ -173,7 +168,7 @@ h2 {
   color: var(--ice);
   font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.01em;
+  letter-spacing: -0.05em;
   text-transform: none;
 }
 
@@ -182,7 +177,7 @@ h2 {
   font-variant-numeric: tabular-nums;
   font-weight: 400;
   line-height: 0.9;
-  letter-spacing: 0;
+  letter-spacing: -0.05em;
   font-size: clamp(5.5rem, 1rem + 30vw, 11rem);
 }
 
@@ -210,7 +205,7 @@ button.quiet {
   min-height: 3.25rem;
   font-weight: 550;
 }
-button.quiet:hover { border-color: var(--ink-faint); }
+@media (hover: hover) { button.quiet:hover { border-color: var(--ink-faint); } }
 
 /* ---------- Start ---------- */
 
@@ -224,7 +219,7 @@ button.quiet:hover { border-color: var(--ink-faint); }
   font-family: var(--display);
   font-size: clamp(3.5rem, 1.2rem + 12vw, 5.5rem);
   line-height: 0.92;
-  letter-spacing: 0;
+  letter-spacing: -0.05em;
   font-weight: 400;
   text-transform: none;
 }
@@ -267,7 +262,7 @@ button.quiet:hover { border-color: var(--ink-faint); }
     padding: 1rem;
     border: 1px solid var(--rule);
     border-radius: 1rem;
-    background: var(--bg-raised);
+    background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-edge);
   }
   #u-desktop-note img { background: #fff; border-radius: 0.5rem; padding: 4px; flex: none; }
 }
@@ -374,7 +369,7 @@ main:has(#u-countdown:not([hidden]), #u-tap:not([hidden]), #u-point:not([hidden]
 #u-advice blockquote {
   margin: 0;
   padding: 0.75rem 1rem;
-  background: var(--bg-raised);
+  background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-edge);
   border: 1px solid var(--rule);
   border-radius: 0.75rem;
 }
@@ -383,7 +378,7 @@ main:has(#u-countdown:not([hidden]), #u-tap:not([hidden]), #u-point:not([hidden]
 #u-record-line {
   padding: 1rem;
   border-radius: 1rem;
-  background: var(--bg-raised);
+  background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-edge);
   border: 1px solid var(--rule);
   font-size: 0.9375rem;
 }
@@ -571,7 +566,7 @@ main:has(#u-order:not([hidden])) footer { display: none; }
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   padding: 0.375rem 0.5rem calc(0.375rem + env(safe-area-inset-bottom, 0px));
-  background: rgb(18 18 28 / 0.86);
+  background: rgb(11 14 36 / 0.86);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
   border-top: 1px solid var(--rule);
@@ -600,7 +595,328 @@ body:has(#u-countdown:not([hidden]), #u-tap:not([hidden]), #u-point:not([hidden]
 }
 
 /* ---------- Type: a serif for claims and numbers, Inter for everything else ---------- */
-h1, .big { letter-spacing: -0.02em; line-height: 0.98; }
-body { font-feature-settings: "cv11", "ss01"; }
+h1, .big { letter-spacing: -0.05em; line-height: 0.98; }
 .big, #u-tap-time, #u-chill-time, #u-sway-time, #u-countdown-number { font-variant-numeric: tabular-nums lining-nums; }
 .eyebrow { color: var(--orchid); font-weight: 600; }
+
+/* ---------- Frost ground ---------- */
+/* A cold blue light from the top of every page, in place of a flat colour. */
+body {
+  background:
+    radial-gradient(120% 70% at 15% -10%, rgb(125 140 192 / 0.30) 0%, transparent 60%),
+    radial-gradient(90% 60% at 100% 0%, rgb(176 124 192 / 0.16) 0%, transparent 55%),
+    var(--bg);
+  background-attachment: fixed;
+  font-synthesis: none;
+}
+strong, b, h2, h3, button, .tabbar a { font-weight: 400; }
+/* The dial belongs to the timed parts. It is not a backdrop for the start screen. */
+#u-ring[data-phase="start"], #u-ring[data-phase=""], #u-ring:not([data-phase]) { display: none !important; }
+
+/* ---------- Liquid glass, and the palette blended into everything ---------- */
+:root {
+  --glass-bg: linear-gradient(135deg, rgb(220 227 236 / 0.13) 0%, rgb(125 140 192 / 0.10) 45%, rgb(176 124 192 / 0.10) 100%);
+  --glass-blur: blur(22px) saturate(170%);
+  --glass-edge: inset 0 1px 0 rgb(255 255 255 / 0.22), inset 0 -1px 0 rgb(255 255 255 / 0.04), 0 10px 30px rgb(4 6 22 / 0.35);
+  --glass-line: rgb(220 227 236 / 0.16);
+  --blend: linear-gradient(120deg, #dce3ec 0%, #aab6e8 38%, #b07cc0 100%);
+}
+/* -5% tracking on all text set in the serif. The mono keeps a lighter touch. */
+body { letter-spacing: -0.05em; }
+h1, h2, h3, .lead, .big, button, p, li, a, summary, label, input, select { letter-spacing: -0.05em; }
+[style*="mono"], .steps span, .u-row-change, code { letter-spacing: -0.02em; }
+
+/* Colour lives in the ground, so the glass has something to bend. */
+body {
+  background:
+    radial-gradient(60% 45% at 8% 4%, rgb(170 182 232 / 0.42) 0%, transparent 70%),
+    radial-gradient(55% 40% at 96% 12%, rgb(176 124 192 / 0.34) 0%, transparent 70%),
+    radial-gradient(70% 50% at 70% 78%, rgb(125 140 192 / 0.30) 0%, transparent 72%),
+    radial-gradient(50% 40% at 10% 92%, rgb(159 179 198 / 0.20) 0%, transparent 70%),
+    #0b0e24;
+  background-attachment: fixed;
+}
+
+/* Bars: clear glass over whatever scrolls beneath. */
+.topbar, .tabbar {
+  background: linear-gradient(180deg, rgb(11 14 36 / 0.42), rgb(11 14 36 / 0.28));
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  backdrop-filter: blur(26px) saturate(180%);
+  border-color: var(--glass-line);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.10);
+}
+.tabbar a[aria-current="page"] {
+  color: var(--ink);
+  background: var(--glass-bg);
+  box-shadow: var(--glass-edge);
+}
+
+/* The main button: the three palette colours in one piece of glass. */
+main button:not(.quiet):not(.tile):not([role="checkbox"]):not(.crew-link):not(.car-tick):not([aria-pressed]) {
+  color: #0b0e24;
+  background: var(--blend);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55), inset 0 -10px 22px rgb(125 140 192 / 0.35), 0 12px 34px rgb(125 140 192 / 0.35);
+}
+/* Quiet buttons, pills, folds, inputs, quotes: frosted panes with a lit top edge. */
+button.quiet, #u-tools a, .u-more, select, input[type="number"], input[type="text"], blockquote, #u-desktop-note, .tabbar a:active {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-line);
+  box-shadow: var(--glass-edge);
+}
+.u-more { border-radius: 1.25rem; padding: 0 1.125rem; }
+#u-tools { border-top: 0; padding-top: 0; }
+#u-tap-pad, #u-stage, #u-order-stage, [id$="-stage"] {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border-color: var(--glass-line);
+  box-shadow: var(--glass-edge);
+}
+/* Headlines take the blend as their ink. */
+h1 {
+  background: var(--blend);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-bottom: 0.08em;
+}
+.eyebrow { color: var(--ice); }
+/* Browsers without backdrop blur get a solid pane, still readable. */
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .topbar, .tabbar { background: rgb(11 14 36 / 0.94); }
+  button.quiet, #u-tools a, .u-more, select, blockquote { background: #161a3a; }
+}
+
+/* The crew picker's text links stay plain text. */
+#u-crew button.quiet, #u-crew button[class*="link"] { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+
+/* The website's top bar on a phone: one line, the app button always visible. */
+.topnav a { white-space: nowrap; }
+@media (max-width: 480px) {
+  body.is-site .topnav a[href="method.html"] { display: none; }
+  body.is-site .topnav { gap: 0.75rem; }
+}
+
+/* ==========================================================================
+   App pass (unslop + better-ui), 21 Dec 2026. Scoped to body.is-app so the
+   website pages keep their own look.
+   Direction: a winter night under street light. Quiet lavender-grey chrome,
+   one accent (ice) for the action, the serif carries the numbers and the
+   one claim per screen, and one night photo is the moment on the start.
+   ========================================================================== */
+
+body.is-app {
+  --hair: rgb(220 227 236 / 0.08);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Icons: one set (Lucide), one stroke ---------- */
+body.is-app .icon { stroke-width: 1.5; }
+body.is-app .icon * { vector-effect: non-scaling-stroke; }
+
+/* ---------- Type: serif for claims and numbers, Inter 400/500 for the rest ---------- */
+body.is-app .eyebrow { color: var(--ink-dim); font-weight: 500; font-size: 0.8125rem; letter-spacing: 0; }
+body.is-app #u-start h1,
+body.is-app main.page h1 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(3.25rem, 1.5rem + 8vw, 5rem);
+  line-height: 0.96;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+body.is-app h2 { font-size: 1.375rem; font-weight: 500; letter-spacing: -0.05em; line-height: 1.25; }
+body.is-app .lead { font-size: 1.0625rem; line-height: 1.5; color: var(--ink-dim); max-width: 26rem; }
+body.is-app .mark { font-weight: 500; font-size: 0.8125rem; letter-spacing: 0; }
+body.is-app .big { letter-spacing: -0.05em; line-height: 0.88; }
+body.is-app .muted { line-height: 1.45; }
+body.is-app .onward { font-weight: 400; }
+body.is-app .u-row-label { font-weight: 500; }
+
+/* ---------- Buttons: control radius, not pills; tall for cold fingers ---------- */
+body.is-app button {
+  border-radius: 0.875rem;
+  min-height: 3.5rem;
+  font-weight: 500;
+  font-size: 1rem;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18);
+  transition: transform 140ms var(--ease-out), background-color 140ms var(--ease-out), border-color 140ms var(--ease-out);
+}
+body.is-app button:active { transform: scale(0.98); }
+body.is-app button.quiet {
+  min-height: 3rem;
+  font-weight: 400;
+  background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-edge);
+  border: 1px solid var(--hair);
+  box-shadow: none;
+}
+@media (hover: hover) {
+  body.is-app button.quiet:hover { border-color: rgb(220 227 236 / 0.18); }
+  body.is-app .topnav a:hover { color: var(--ink); }
+}
+body.is-app #u-begin { min-height: 3.75rem; font-size: 1.0625rem; font-weight: 600; margin-top: 0.5rem; }
+
+/* ---------- Start: one photo, one claim, one button ---------- */
+body.is-app #u-start { position: relative; gap: 1rem; }
+body.is-app #u-start h1 { margin-top: -0.25rem; }
+.u-backdrop {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 100svh;
+  margin: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.u-backdrop img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  opacity: 0.26;
+  -webkit-mask-image: linear-gradient(180deg, rgb(0 0 0 / 0.55) 0%, #000 30%, rgb(0 0 0 / 0.6) 62%, transparent 92%);
+  mask-image: linear-gradient(180deg, rgb(0 0 0 / 0.55) 0%, #000 30%, rgb(0 0 0 / 0.6) 62%, transparent 92%);
+}
+.u-credit { margin-top: -0.5rem; }
+
+/* The four parts, as a row of icon tiles. */
+.u-parts {
+  list-style: none;
+  padding: 0;
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+}
+.u-parts li {
+  display: grid;
+  justify-items: start;
+  gap: 0.25rem;
+  padding: 0.75rem;
+  border-radius: 0.875rem;
+  background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-edge);
+  border: 1px solid var(--hair);
+  font-size: 0.8125rem;
+  line-height: 1.25;
+}
+.u-parts .icon { width: 1.25rem; height: 1.25rem; color: var(--ice); margin-bottom: 0.25rem; }
+.u-part-time { color: var(--ink-faint); font-variant-numeric: tabular-nums; font-size: 0.75rem; }
+
+body.is-app .u-more { margin-top: 0.5rem; border-top: 1px solid var(--hair); }
+body.is-app .u-more summary::after { content: none; }
+.u-more-icon { color: var(--ink-faint); transition: transform 180ms var(--ease-out); }
+.u-more[open] .u-more-icon { transform: rotate(45deg); }
+body.is-app .u-more > p { margin-bottom: 0.75rem; }
+
+/* The other tools: a 2 x 2 grid of tiles, icon over label. */
+body.is-app #u-tools {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  padding-top: 0;
+  border-top: 0;
+}
+body.is-app #u-tools a {
+  display: grid;
+  align-content: space-between;
+  justify-items: start;
+  gap: 1rem;
+  min-height: 5.5rem;
+  padding: 1rem;
+  border-radius: 0.875rem;
+  border: 1px solid var(--hair);
+  background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-edge);
+  color: var(--ink);
+  font-size: 0.9375rem;
+  line-height: 1.25;
+  transition: border-color 140ms var(--ease-out), background-color 140ms var(--ease-out);
+}
+body.is-app #u-tools a .icon { width: 1.25rem; height: 1.25rem; color: var(--ink-dim); }
+@media (hover: hover) {
+  body.is-app #u-tools a:hover { border-color: rgb(170 182 232 / 0.4); color: var(--ink); }
+}
+body.is-app #u-start > .fine { margin-top: 0.75rem; }
+body.is-app #u-start > .u-credit { margin-top: 0; }
+
+/* ---------- Timed screens ---------- */
+.u-cue { display: inline-flex; align-items: center; gap: 0.5rem; }
+.u-cue .icon { color: var(--ice); }
+.u-cues {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+  justify-items: start;
+  text-align: left;
+}
+.u-cues li { display: flex; align-items: center; gap: 0.625rem; color: var(--ink); font-size: 1rem; }
+.u-cues .icon { width: 1.25rem; height: 1.25rem; color: var(--ice); }
+body.is-app #u-tap-pad, body.is-app #u-stage, body.is-app #u-order-stage { border-radius: 1.25rem; }
+body.is-app #u-stage, body.is-app #u-order-stage { border-color: var(--hair); background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-edge); }
+body.is-app #u-target { border: 1px solid transparent; }
+
+/* ---------- Result ---------- */
+body.is-app #u-result .eyebrow { color: var(--ink-dim); }
+body.is-app #u-verdict { font-size: 1.0625rem; line-height: 1.5; }
+body.is-app #u-rows, body.is-app .u-row { border-color: var(--hair); }
+body.is-app .u-row { padding: 0.875rem 0; }
+body.is-app #u-record-line, body.is-app #u-advice blockquote { border-color: var(--hair); }
+
+/* ---------- Tab bar: quiet, one stroke, the current tab in the accent ---------- */
+body.is-app .tabbar a { font-weight: 400; letter-spacing: 0; font-size: 0.6875rem; }
+body.is-app .tabbar a .icon { width: 1.375rem; height: 1.375rem; stroke-width: 1.5; }
+body.is-app .tabbar { border-top-color: var(--hair); }
+
+/* ---------- Hairlines everywhere in the app ---------- */
+body.is-app .topbar, body.is-app footer, body.is-app .onward { border-color: var(--hair); }
+
+/* ---------- iPhone feel ---------- */
+/* A pressed state on everything tappable (iPhones need the empty ontouchstart
+   on <body> for :active to show), and no long-press menu on the bars. */
+button:active, .tabbar a:active, #u-tools a:active, a.onward:active { opacity: 0.6; }
+.topbar, .tabbar { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.tabbar { padding: 0.25rem 0.5rem calc(0.25rem + env(safe-area-inset-bottom, 0px)); }
+.tabbar a { min-height: 2.75rem; }
+
+/* ---------- better-ui pass on the app ---------- */
+/* Icon stroke follows the text beside it: 1.5px at 400, 2px beside the
+   500-600 weight of buttons and the wordmark. */
+body.is-app button .icon,
+body.is-app .mark .icon { stroke-width: 2; }
+
+/* Raised tiles and quiet buttons get their edge from a shadow ring, with a
+   transparent border kept so forced-colors mode still draws one. */
+body.is-app .u-parts li,
+body.is-app #u-tools a,
+body.is-app button.quiet,
+body.is-app .crew-empty {
+  border: 1px solid transparent;
+  box-shadow: 0 0 0 1px oklch(1 0 0 / 0.08);
+}
+@media (hover: hover) {
+  body.is-app #u-tools a:hover { border-color: transparent; box-shadow: 0 0 0 1px oklch(1 0 0 / 0.18); }
+  body.is-app button.quiet:hover { border-color: transparent; box-shadow: 0 0 0 1px oklch(1 0 0 / 0.18); }
+}
+
+/* Concentric corners on the laptop QR note: 8px image + 16px padding + 1px border. */
+@media (min-width: 900px) and (pointer: fine) {
+  body.is-app #u-desktop-note { border-radius: 1.5625rem; }
+}
+
+/* Website top bar on a phone: links never wrap; with the "Open the app"
+   button present, the wordmark folds to its mark so everything fits. */
+.topnav a { white-space: nowrap; }
+@media (max-width: 420px) {
+  .topbar:has(.nav-app) .mark { font-size: 0; gap: 0; }
+  .topbar:has(.nav-app) .topnav { gap: 0.875rem; align-items: center; }
+}
+
+/* ---------- Polish: browser surfaces in the palette ---------- */
+body.is-app ::selection { background: rgb(170 182 232 / 0.35); color: var(--ink); }
+body.is-app input, body.is-app textarea { caret-color: var(--ice); }
+html:has(body.is-app) { scrollbar-color: var(--rule) var(--bg); }
+/* With the kicker gone, the headline opens the screen. */
+body.is-app #u-start h1 { margin-top: 0.25rem; }

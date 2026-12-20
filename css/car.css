@@ -15,7 +15,7 @@
 }
 
 /* Nothing smaller than 16 px on this page. */
-.car .eyebrow { font-size: 1rem; letter-spacing: 0.01em; }
+.car .eyebrow { font-size: 1rem; letter-spacing: -0.05em; }
 .car .fine,
 .car .fine a { font-size: 1rem; color: var(--ink-dim); }
 
@@ -27,7 +27,7 @@
   font-size: 1.125rem;
   line-height: 1.45;
   padding: 0.875rem 1rem;
-  background: var(--bg-raised);
+  background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-edge);
   border: 1px solid var(--rule);
   border-left: 3px solid var(--ice);
   border-radius: 0.75rem;
@@ -39,7 +39,7 @@
 
 .car button { min-height: 3.5rem; font-size: 1.0625rem; }
 .car button.quiet { min-height: 3.5rem; border: 2px solid var(--edge); }
-.car button.quiet:hover { border-color: var(--ink-dim); }
+@media (hover: hover) { .car button.quiet:hover { border-color: var(--ink-dim); } }
 
 /* ---------- The checklist ---------- */
 
@@ -117,7 +117,7 @@
   text-align: center;
   padding: 1.25rem 1rem 1.5rem;
   border-radius: 1.5rem;
-  background: var(--bg-raised);
+  background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-edge);
   border: 3px solid var(--rule);
 }
 
@@ -129,7 +129,7 @@
   border: 2px solid currentColor;
   font-size: 1rem;
   font-weight: 650;
-  letter-spacing: 0.01em;
+  letter-spacing: -0.05em;
   text-transform: none;
 }
 
@@ -170,7 +170,7 @@
 /* The quotes to act on each time the engine starts. */
 .reminder {
   padding: 0.875rem 1rem;
-  background: var(--bg-raised);
+  background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-edge);
   border: 1px solid var(--rule);
   border-left: 3px solid var(--engine-on);
   border-radius: 0.75rem;
@@ -221,3 +221,20 @@ body.car-flash::after {
 /* A way past the checklist for someone who needs the timer now. */
 .car-jump { margin: 1rem 0 0; }
 #engine { scroll-margin-top: 4.5rem; }
+
+/* App pass: the timer notes as icon lines, not a paragraph. */
+.car-cues { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 0.625rem; }
+.car-cues li { display: flex; align-items: flex-start; gap: 0.625rem; color: var(--ink-dim); font-size: 0.875rem; line-height: 1.4; }
+.car-cues .icon { width: 1.125rem; height: 1.125rem; margin-top: 0.0625rem; color: var(--ice); }
+
+/* Polish: no bar down one side of a rounded box. A full tinted edge and a
+   leading phone icon mark the 911 line; the engine reminder gets a full
+   edge in its own colour. */
+.car-honest {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  border: 1px solid rgb(170 182 232 / 0.35);
+}
+.car-honest .icon { width: 1.375rem; height: 1.375rem; flex: none; margin-top: 0.125rem; color: var(--ice); stroke-width: 1.5; }
+.reminder { border: 1px solid color-mix(in oklab, var(--engine-on) 45%, transparent); }

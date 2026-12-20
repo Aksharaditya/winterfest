@@ -17,7 +17,7 @@ main.page h1 {
   font-family: var(--display);
   font-size: clamp(3rem, 1.2rem + 9vw, 4.75rem);
   line-height: 0.94;
-  letter-spacing: 0;
+  letter-spacing: -0.05em;
   font-weight: 400;
   text-transform: none;
 }
@@ -41,7 +41,7 @@ label {
   display: block;
   font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.01em;
+  letter-spacing: -0.05em;
   text-transform: none;
   color: var(--ink-dim);
   margin-bottom: 0.5rem;
@@ -50,7 +50,7 @@ label {
 select {
   font: inherit;
   color: var(--ink);
-  background: var(--bg-raised);
+  background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-edge);
   border: 1px solid var(--rule);
   border-radius: 999px;
   padding: 0 1.25rem;
@@ -78,7 +78,7 @@ select {
   font-family: var(--mono);
   font-size: clamp(0.5625rem, 2.4vw, 0.8125rem);
   font-weight: 500;
-  letter-spacing: 0;
+  letter-spacing: -0.05em;
   line-height: 1;
 }
 @media (hover: hover) {
@@ -138,7 +138,7 @@ select {
   grid-column: 1 / -1;
   display: block;
   height: 6px;
-  background: var(--bg-raised);
+  background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-edge);
   border-radius: 3px;
   overflow: hidden;
 }
@@ -149,7 +149,7 @@ select {
 blockquote {
   margin: 1rem 0 0;
   padding: 1rem 1.125rem;
-  background: var(--bg-raised);
+  background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-edge);
   border: 1px solid var(--rule);
   border-left: 3px solid var(--ice);
   border-radius: 0.75rem;
@@ -168,7 +168,7 @@ blockquote p:first-child { font-size: 1.0625rem; line-height: 1.45; }
 }
 .gap-figure {
   padding: 1rem;
-  background: var(--bg-raised);
+  background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-edge);
   border: 1px solid var(--rule);
   border-radius: 1rem;
   display: grid;
@@ -186,7 +186,7 @@ table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
 th, td { text-align: left; padding: 0.625rem 0.25rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
 th {
   font-size: 0.6875rem;
-  letter-spacing: 0.01em;
+  letter-spacing: -0.05em;
   text-transform: none;
   color: var(--ink-dim);
   font-weight: 600;
@@ -261,7 +261,7 @@ main.page > .photo-band { margin-top: 3rem; }
   aspect-ratio: 16 / 9;
   border-radius: 1rem;
   overflow: hidden;
-  background: var(--bg-raised);
+  background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-edge);
 }
 .photo-band img {
   outline: 1px solid oklch(1 0 0 / 0.1);

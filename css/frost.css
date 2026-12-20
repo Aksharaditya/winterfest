@@ -56,7 +56,7 @@ main.page.frost h1 { font-size: clamp(3rem, 1.2rem + 9vw, 4.25rem); }
   display: grid;
   font-size: 1rem;
   font-weight: 550;
-  letter-spacing: 0;
+  letter-spacing: -0.05em;
   text-transform: none;
   color: var(--ink-dim);
   cursor: pointer;
@@ -77,7 +77,7 @@ main.page.frost h1 { font-size: clamp(3rem, 1.2rem + 9vw, 4.25rem); }
   min-height: 2.75rem;
   border-radius: 999px;
 }
-.f-units input:checked + span { background: var(--bg-raised); color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink-faint); }
+.f-units input:checked + span { background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-edge); color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink-faint); }
 .f-units input:focus-visible + span { outline: 2px solid var(--ice); outline-offset: 2px; }
 
 .f-field label { margin-bottom: 0.375rem; }
@@ -87,7 +87,7 @@ main.page.frost h1 { font-size: clamp(3rem, 1.2rem + 9vw, 4.25rem); }
   font-family: var(--mono);
   font-size: 1.375rem; /* 16 px or more, so iPhones do not zoom */
   color: var(--ink);
-  background: var(--bg-raised);
+  background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-edge);
   border: 1px solid var(--rule);
   border-radius: 0.75rem;
   width: 100%;
@@ -116,7 +116,7 @@ main.page.frost h1 { font-size: clamp(3rem, 1.2rem + 9vw, 4.25rem); }
   --tone: var(--ice);
   margin: 0 !important;
   padding: 1.25rem 1.25rem 1.375rem;
-  background: var(--bg-raised);
+  background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-edge);
   border: 1px solid var(--rule);
   border-top: 3px solid var(--tone);
   border-radius: 1rem;
@@ -186,7 +186,7 @@ main.page.frost h1 { font-size: clamp(3rem, 1.2rem + 9vw, 4.25rem); }
 .f-todo blockquote { border-left-color: var(--signal); }
 .f-todo blockquote h3 {
   font-size: 0.75rem;
-  letter-spacing: 0.01em;
+  letter-spacing: -0.05em;
   text-transform: none;
   color: var(--ink-dim);
   font-weight: 600;
@@ -213,3 +213,21 @@ main.page .f-fine li { margin: 0.625rem 0; }
   .f-tool { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: start; }
   .f-result { position: sticky; top: calc(var(--bar) + 1.5rem); }
 }
+
+/* App pass: the limits list sits behind one line. */
+.f-limits summary {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+  list-style: none;
+  color: var(--ink-dim);
+  font-size: 0.9375rem;
+}
+.f-limits summary::-webkit-details-marker { display: none; }
+.f-limits summary .icon { color: var(--ice); }
+.f-limits[open] summary { color: var(--ink); }
+
+/* Polish: quotes get a full tinted edge, not a bar down one side. */
+.f-todo blockquote { border: 1px solid color-mix(in oklab, var(--signal) 35%, transparent); }
