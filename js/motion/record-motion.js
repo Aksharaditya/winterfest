@@ -11,6 +11,7 @@
 import { motionAllowed } from "./env.js";
 import { play, riseIn, whenSeen, EASE_OUT } from "./reveal.js";
 import { initCountUp } from "./count-up.js";
+import { scrambleIn } from "./scramble.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -69,6 +70,7 @@ function growBars(rows) {
     const fill = row.querySelector(".bar-fill");
     if (!fill) continue;
     play(fill, [{ transform: "scaleX(0)" }, { transform: "none" }], { duration: 650, delay: index * 60 });
+    scrambleIn(row.querySelector(".bar-value"), { delay: index * 60 });
     index += 1;
   }
 }
@@ -80,8 +82,18 @@ function growBars(rows) {
 function revealPhoto(photo) {
   const img = photo.querySelector("img");
   if (!img) return;
+  const hero = photo.classList.contains("photo-hero");
   whenSeen(photo, () => {
     const go = () => {
+      if (hero) {
+        // The hero (masked, full-bleed, first screen): only the picture moves.
+        // It comes up out of a slow 8% zoom, like eyes adjusting to the cold.
+        play(img, [
+          { opacity: 0, transform: "scale(1.08)" },
+          { opacity: 1, transform: "none" },
+        ], { duration: 1600 });
+        return;
+      }
       play(photo, [
         { opacity: 0, transform: "translateY(20px)" },
         { opacity: 1, transform: "none" },

@@ -12,6 +12,7 @@
 import { motionAllowed } from "./env.js";
 import { setSnowWanted } from "./snow.js";
 import { riseIn, play } from "./reveal.js";
+import { scrambleIn } from "./scramble.js";
 
 // Screens whose contents rise in when they appear. Timed screens are left
 // alone, and the numbers the ring is placed around are never moved.
@@ -357,6 +358,14 @@ export function initUmblesMotion() {
       else items.push(child);
     }
     riseIn(items, { step: 55, start: next === "result" ? 250 : 0 });
+    // The "vs baseline" figures in the result rows scramble in as their row
+    // arrives, like an instrument read-out settling.
+    if (next === "result") {
+      items.forEach((item, index) => {
+        const change = item.querySelector && item.querySelector(".u-row-change");
+        if (change) scrambleIn(change, { delay: 250 + Math.min(index, 6) * 55 + 120 });
+      });
+    }
   }
 
   // Timed screens (and any phase this file does not know, like "order") get a
