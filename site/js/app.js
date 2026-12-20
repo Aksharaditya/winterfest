@@ -6,7 +6,7 @@
 const PAGE_SIZE = 10;
 const $ = (id) => document.getElementById(id);
 
-const state = { index: null, guidance: null, current: null, events: [], place: "All", shown: 0 };
+const state = { index: null, guidance: null, gap: null, current: null, events: [], place: "All", shown: 0 };
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -84,6 +84,58 @@ function drawGuidance(place) {
   box.append(el("p", "muted", "General guidance, not medical advice. In an emergency in the US, call 911."));
 }
 
+// Texas only: the state's own death count for the February 2021 storm, held
+// against NOAA's record. Numbers come from data/gap_texas_2021.json.
+async function drawGap(row) {
+  let box = $("gap");
+  if (!box) {
+    box = el("section", "gap");
+    box.id = "gap";
+    $("places").parentNode.append(box);
+  }
+  box.replaceChildren();
+  box.hidden = true;
+  if (!row || row.slug !== "texas") return;
+  if (!state.gap) {
+    try {
+      const response = await fetch("data/gap_texas_2021.json");
+      if (!response.ok) return;
+      state.gap = await response.json();
+    } catch (error) {
+      return;
+    }
+  }
+  if (state.current !== row) return;
+  const gap = state.gap;
+  box.hidden = false;
+  box.append(el("h2", "", "What this record misses: Texas, February 2021"));
+  const figures = el("div", "gap-figures");
+  const ours = el("p", "gap-figure");
+  ours.append(el("strong", "big", number(gap.noaa.total)), el("span", "muted", " deaths in NOAA's record"));
+  const theirs = el("p", "gap-figure");
+  theirs.append(el("strong", "big", number(gap.state_report.total)), el("span", "muted", " deaths confirmed by the state of Texas"));
+  figures.append(ours, theirs);
+  box.append(figures);
+  box.append(el("p", "", "The state\u2019s count is " + number(gap.difference) + " higher than the national storm record."));
+  const table = el("table", "gap-table");
+  const head = el("tr");
+  head.append(el("th", "", "County"), el("th", "", "State report"), el("th", "", "NOAA"));
+  table.append(head);
+  for (const county of gap.counties.slice(0, 8)) {
+    const line = el("tr");
+    line.append(el("td", "", county.county), el("td", "", number(county.state_report)), el("td", "", number(county.noaa)));
+    table.append(line);
+  }
+  box.append(table);
+  box.append(el("p", "muted", "The eight counties with the most deaths in the state report. " + gap.note));
+  const cite = el("p", "muted");
+  const link = el("a", "", gap.state_report.source.name);
+  link.href = gap.state_report.source.url;
+  link.rel = "noopener";
+  cite.append("State figures: ", link);
+  box.append(cite);
+}
+
 // The place where most deaths were recorded, skipping "Unknown" and "Other".
 function topPlace(counts) {
   const named = Object.entries(counts).filter(([place]) => place !== "Unknown" && place !== "Other");
@@ -99,6 +151,7 @@ function showNational() {
     "deaths in winter storms and cold recorded by NOAA, " + data.years[0] + " to " + data.years[1];
   drawBars($("places"), data.place_of_death);
   drawGuidance(topPlace(data.place_of_death));
+  drawGap(null);
   $("accounts-section").hidden = true;
 }
 
@@ -176,6 +229,7 @@ async function showState(slug) {
     state.index.years[0] + " to " + state.index.years[1];
   drawBars($("places"), row.place_of_death);
   drawGuidance(topPlace(row.place_of_death));
+  drawGap(row);
   drawPlaceFilter(row);
   $("accounts-section").hidden = false;
   $("accounts").replaceChildren(el("p", "muted", "Loading accounts…"));
