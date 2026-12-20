@@ -9,15 +9,14 @@
        the demo video. Space starts and pauses, the arrow keys step, R restarts.
        Nothing here is a mock-up: the frame loads the live pages. -->
   <style>
-    @font-face { font-family: "Fira Sans"; src: url("fonts/FiraSans-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-    @font-face { font-family: "Fira Sans"; src: url("fonts/FiraSans-Medium.woff2") format("woff2"); font-weight: 500 700; font-display: swap; }
-    :root { color-scheme: dark; --bg: #05080d; --ink: #eef3f8; --dim: #9aa9ba; --rule: #1b2633; --ice: #a9d8ff; }
+    @font-face { font-family: "Inter"; src: url("fonts/Inter-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+    :root { color-scheme: dark; --bg: #12121c; --ink: #dce3ec; --dim: #9fb3c6; --rule: #2a2b40; --ice: #aab6e8; }
     * { box-sizing: border-box; }
     [hidden] { display: none !important; }
     html, body { height: 100%; }
     body {
       margin: 0; background: var(--bg); color: var(--ink);
-      font-family: "Fira Sans", system-ui, sans-serif;
+      font-family: "Inter", system-ui, sans-serif;
       display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 3rem;
       padding: 2rem; overflow: hidden;
     }
@@ -47,7 +46,7 @@
     <p id="step"></p>
     <div class="bar"><div id="progress"></div></div>
   </div>
-  <div class="phone"><iframe id="frame" title="The site, in a phone-sized frame" src="index.html?rec"></iframe></div>
+  <div class="phone"><iframe id="frame" title="The site, in a phone-sized frame" src="app.html?rec"></iframe></div>
   <div class="help">
     <p><kbd>Space</kbd> start or pause<br><kbd>→</kbd> <kbd>←</kbd> next or previous<br><kbd>R</kbd> restart</p>
     <p>The frame shows the real pages. Add <code>?slow</code> to the address for longer steps.</p>
@@ -57,7 +56,7 @@
     // Each step: which page, what to scroll to, how long, and the caption.
     // Captions state only what the page itself shows.
     const STEPS = [
-      { src: "index.html?rec", to: null, seconds: 7, caption: "A 60-second check of how far the cold has slowed your hands, against your own warm baseline." },
+      { src: "app.html?rec", to: null, seconds: 7, caption: "A 60-second check of how far the cold has slowed your hands, against your own warm baseline." },
       { src: "record.html", to: "scope-name", seconds: 9, caption: "The reason it exists: NOAA's record of US winter-weather deaths, 1996 to 2026." },
       { src: "record.html", to: "places", seconds: 9, caption: "Where people died: in vehicles, outside, at home." },
       { src: "record.html", to: "guidance", seconds: 9, caption: "Official guidance for the most common place of death, quoted with its source." },
@@ -66,7 +65,7 @@
       { src: "record.html#texas", to: "accounts-section", seconds: 9, caption: "Every fatal event, in NOAA's own words." },
       { src: "method.html", to: "limits", seconds: 10, caption: "What the test cannot tell you. It is a screen, not a diagnosis." },
       { src: "method.html", to: "checked", seconds: 10, caption: "What was checked, and what changed because of it." },
-      { src: "index.html?rec", to: null, seconds: 6, caption: "Set your baseline warm. Check again in the cold." },
+      { src: "app.html?rec", to: null, seconds: 6, caption: "Set your baseline warm. Check again in the cold." },
     ];
     const slow = new URLSearchParams(location.search).has("slow") ? 1.6 : 1;
     const frame = document.getElementById("frame");

@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Umbles Test: has the cold got to your hands?</title>
-  <meta name="description" content="A 60-second phone test of how far the cold has slowed your hands, against your own warm baseline.">
-  <meta name="theme-color" content="#05080d">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%2305080d'/%3E%3Cpath d='M12 4v16M5 8l14 8M19 8 5 16' fill='none' stroke='%23a9d8ff' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <title>Umbles Test: a winter emergency kit, and the record behind it</title>
+  <meta name="description" content="A phone kit for the cold: a 60-second test of cold-slowed hands, a frostbite clock, a stuck-in-the-car timer and a crew board. Behind it, NOAA's record of US winter-weather deaths.">
+  <meta name="theme-color" content="#12121c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%2312121c'/%3E%3Cpath d='M12 4v16M5 8l14 8M19 8 5 16' fill='none' stroke='%23aab6e8' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -14,137 +14,41 @@
   <meta name="apple-mobile-web-app-title" content="Umbles">
   <link rel="canonical" href="https://aksharaditya.github.io/winterfest/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Umbles Test: has the cold got to your hands?">
-  <meta property="og:description" content="A 60-second phone test of how far the cold has slowed your hands, against your own warm baseline. Backed by NOAA's record of US winter-weather deaths.">
+  <meta property="og:title" content="Umbles Test: how it works and what it cannot tell you">
+  <meta property="og:description" content="What the test measures, the studies behind it, what was checked and changed, and its limits.">
   <meta property="og:url" content="https://aksharaditya.github.io/winterfest/">
   <meta property="og:image" content="https://aksharaditya.github.io/winterfest/img/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preload" href="fonts/FiraSansCompressed-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/FiraSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/InstrumentSerif-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="css/test.css?v=10">
-  <link rel="stylesheet" href="css/motion.css?v=7">
-  <link rel="stylesheet" href="css/crew.css?v=1">
-  <link rel="stylesheet" href="css/story.css?v=1" media="(min-width: 900px)">
+  <link rel="stylesheet" href="css/test.css?v=20">
+  <link rel="stylesheet" href="css/pages.css?v=20">
+  <link rel="stylesheet" href="css/story.css?v=1">
 </head>
-<body>
+<body class="is-site">
   <header class="topbar">
     <a class="mark" href="index.html">
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17M12 6l-2.5-2.5M12 6l2.5-2.5M12 18l-2.5 2.5M12 18l2.5 2.5"/></svg>
       Umbles Test
     </a>
     <nav class="topnav" aria-label="Pages">
-      <a href="index.html" aria-current="page">The test</a>
       <a href="record.html">The record</a>
       <a href="method.html">How it works</a>
+      <a class="nav-app" href="app.html">Open the app</a>
     </nav>
   </header>
-  <!-- The laptop story: built by js/story.js on wide screens only. Phones never load it. -->
+  <!-- The story of the project, built by js/story.js from the data files. -->
   <div id="story" hidden></div>
-  <main>
-    <div id="u-ring" aria-hidden="true"></div>
-    <p id="u-error" role="alert" hidden></p>
-    <section id="u-start">
-      <p class="eyebrow">A sobriety test for the cold</p>
-      <h1>Has the cold got to your hands?</h1>
-      <p class="lead">A 60-second check of how far the cold has slowed your hands, measured against your own warm baseline.</p>
-      <div id="u-crew"></div>
-      <button id="u-begin" type="button">Start the test</button>
-      <p class="muted" id="u-baseline-note"></p>
-      <details class="u-more">
-        <summary>What the test asks you to do</summary>
-        <p class="muted">Set your baseline at home while you are warm. Then check yourself, or someone with you, before you shovel, drive or work outside in the cold.</p>
-        <ol class="steps">
-          <li>Tap as fast as you can <span>10 s</span></li>
-          <li>Hit 12 circles as they jump around <span>about 15 s</span></li>
-          <li>Tap 1 to 9 in order <span>about 10 s</span></li>
-          <li>Stand still, phone flat on your chest <span>15 s</span></li>
-        </ol>
-        <button id="u-clear" class="quiet" type="button" hidden>Forget my baseline</button>
-      </details>
-      <aside id="u-desktop-note">
-        <img src="img/qr-live.svg" alt="QR code that opens this test on a phone" width="132" height="132">
-        <p>This test is built for a phone. Scan the code to open it on yours. It also works here with a mouse, without the standing part.</p>
-      </aside>
-      <nav id="u-tools" aria-label="More tools">
-        <a href="frost.html">Frostbite clock</a>
-        <a href="car.html">Stuck in the car</a>
-        <a href="crew.html">Crew board</a>
-        <a href="record.html">The record</a>
-      </nav>
-      <p class="fine">A screen for cold-slowed hands, not a diagnosis. In an emergency in the US, call 911. <a href="method.html">What it cannot tell you</a></p>
-    </section>
-
-    <section id="u-countdown" class="center" hidden>
-      <p class="muted">Get ready. Use the hand you write with.</p>
-      <p class="big" id="u-countdown-number">3</p>
-    </section>
-
-    <section id="u-tap" hidden>
-      <h2>Tap as fast as you can</h2>
-      <p class="muted">One finger. The clock starts on your first tap. <span id="u-tap-time">10</span> s left.</p>
-      <div id="u-tap-pad" role="button" aria-label="Tap here as fast as you can">
-        <span class="big" id="u-tap-count">0</span>
-        <span class="muted">taps</span>
-      </div>
-      <button class="quiet" type="button" data-skip>Skip this part</button>
-    </section>
-
-    <section id="u-point" hidden>
-      <h2>Tap each circle</h2>
-      <p class="muted"><span id="u-point-left">12</span> to go. Be quick and accurate.</p>
-      <div id="u-stage"><div id="u-target"></div></div>
-      <button class="quiet" type="button" data-skip>Skip this part</button>
-    </section>
-
-    <section id="u-order" hidden>
-      <h2>Tap 1 to 9 in order</h2>
-      <p class="muted">Start at 1. The clock starts when you tap it.</p>
-      <div id="u-order-stage"></div>
-      <button class="quiet" type="button" data-skip>Skip this part</button>
-    </section>
-
-    <section id="u-sway" class="center" hidden>
-      <h2>Stand still</h2>
-      <p class="muted">Feet together, phone flat against your chest, eyes forward. The first 4 seconds do not count, so you have time to get set. The screen flashes when it is done, and most phones also beep or buzz.</p>
-      <p class="big" id="u-sway-time">15</p>
-      <button class="quiet" type="button" data-skip>Skip this part</button>
-    </section>
-
-    <section id="u-result" hidden>
-      <p class="eyebrow">Your result</p>
-      <p class="big" id="u-headline"></p>
-      <p class="muted" id="u-headline-note"></p>
-      <p id="u-verdict" aria-live="polite"></p>
-      <div id="u-rows"></div>
-      <div id="u-actions">
-        <button id="u-save-baseline" type="button">Save as my warm baseline</button>
-        <button id="u-chill-start" type="button" hidden>Cold-hand challenge: chill your hand for 3 minutes, then retest</button>
-        <button id="u-again" class="quiet" type="button">Test again</button>
-        <p class="muted" id="u-save-note"></p>
-      </div>
-      <a class="onward" href="record.html">See how winter has killed in your US state
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <p class="fine">The "slower" and "much slower" labels use this project's own cut-offs (10% and 25% below baseline). They are not medical thresholds. Tiredness, gloves, a cracked screen or a different hand also change the score. The 1-to-9 part is this project's own simple timing task, not a validated test.</p>
-    </section>
-
-    <section id="u-chill" class="center" hidden>
-      <h2 id="u-chill-title">Chill the hand you tap with</h2>
-      <p>Best: hand and forearm under cold running water, or in a bowl of cold water. Or grip a bag of frozen peas wrapped in a cloth.</p>
-      <p class="big" id="u-chill-time">3:00</p>
-      <p class="fine">Dry your hand before the retest: a wet finger confuses the screen. Stop if it hurts or your skin goes numb or white. No dry ice, no bare ice on skin. When the timer ends the screen flashes and waits for you: dry your hand, then tap to start the retest.</p>
-      <button id="u-chill-go" class="quiet" type="button" data-skip>My hand is cold, test now</button>
-    </section>
-
-    <footer class="fine">
-      <p>A student project for Hackstead: Winterfest. It is not an emergency service and cannot contact one. Your scores stay on this phone.</p>
-      <p><a href="method.html">How it works and what it cannot tell you</a> · <a href="record.html">The record</a></p>
-    </footer>
+  <!-- Shown until the story has loaded, and if it cannot load. -->
+  <main class="page" id="story-fallback">
+    <p class="eyebrow">Winter emergency kit</p>
+    <h1>The cold slows your hands before you notice</h1>
+    <p class="lead">Umbles Test is a phone kit for winter weather: a 60-second test of cold-slowed hands against your own warm baseline, a frostbite clock, a stuck-in-the-car timer and a crew board. Behind it sits NOAA's record of US winter-weather deaths.</p>
+    <a class="onward" href="app.html">Open the app <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="onward" href="record.html">The record, state by state <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="onward" href="method.html">How it works and what it cannot tell you <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </main>
-  <script src="js/umbles.js?v=10" type="module"></script>
-  <script src="js/umbles-crew.js?v=1" type="module"></script>
-  <script src="js/umbles-extras.js?v=7" type="module"></script>
-  <script src="js/motion/main.js?v=7" type="module"></script>
   <script src="js/story.js?v=1" type="module"></script>
 </body>
 </html>
