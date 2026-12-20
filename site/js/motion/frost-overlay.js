@@ -15,6 +15,7 @@ import { motionAllowed, makeRandom } from "./env.js";
 
 const FULL_AT = 25; // percent slower that gives full frost
 const DPR_CAP = 1.5;
+const GROW_MS = 7000; // how long frost takes to form where it grows
 
 let canvas = null;
 let hideTimer = 0;
@@ -79,9 +80,9 @@ function star(out, x, y, r, alpha, rgb, t) {
 
 // All the strokes for a screen of w by h px. `level` 0..1 is how frozen;
 // `scale` makes the band deeper (the start screen, where it sits behind text).
-function buildFrost(w, h, level, scale = 1) {
-  const ice = readColour("--ice", [170, 182, 232]);
-  const ink = readColour("--ink", [238, 242, 249]);
+function buildFrost(w, h, level, scale = 1, stars = true) {
+  const ice = readColour("--ice", [145, 201, 223]);
+  const ink = readColour("--ink", [238, 245, 248]);
   const random = makeRandom(31);
   const reach = Math.min(Math.min(w, h) * (0.07 + 0.15 * level), 120) * scale; // how far in the frost gets
   const fade = (x, y) => Math.max(0, 1 - Math.min(x, y, w - x, h - y) / reach);
@@ -113,7 +114,7 @@ function buildFrost(w, h, level, scale = 1) {
     }
   }
   // A few loose crystals in the band.
-  const count = Math.round(4 + 12 * level);
+  const count = stars ? Math.round(4 + 12 * level) : 0;
   for (let i = 0; i < count; i += 1) {
     const edge = edges[Math.floor(random() * 4)];
     const [ex, ey] = edge.at(random() * edge.len);
@@ -227,6 +228,46 @@ export function initFrostOverlay() {
   });
 }
 
+// Grow frost into `layer` (a canvas) of w by h px: strokes are drawn in the
+// order they form, over `ms`, then nothing more is drawn. Returns a stop
+// function. Without `animate`, or under reduced motion, it is drawn at once.
+export function growFrost(layer, w, h, { level = 1, scale = 1, haze = 0.2, animate = true, ms = GROW_MS, stars = false } = {}) {
+  const frost = buildFrost(w, h, level, scale, stars);
+  const ctx = prepare(layer, frost, w, h, haze);
+  const strokes = frost.strokes;
+  const total = strokes.length ? strokes[strokes.length - 1].t : 0;
+  let drawn = 0;
+  let raf = 0;
+  let safety = 0;
+  const stop = () => {
+    window.cancelAnimationFrame(raf);
+    window.clearTimeout(safety);
+  };
+  const finish = () => {
+    stop();
+    drawStrokes(ctx, strokes, drawn, strokes.length);
+    drawn = strokes.length;
+  };
+  if (!animate || !motionAllowed()) {
+    finish();
+    return stop;
+  }
+  const began = performance.now();
+  const frame = (now) => {
+    const p = Math.min(1, (now - began) / ms);
+    const reached = total * (1 - Math.pow(1 - p, 1.8)); // fast at first, then slow
+    let next = drawn;
+    while (next < strokes.length && strokes[next].t <= reached) next += 1;
+    drawStrokes(ctx, strokes, drawn, next);
+    drawn = next;
+    if (p < 1) raf = window.requestAnimationFrame(frame);
+    else finish();
+  };
+  raf = window.requestAnimationFrame(frame);
+  safety = window.setTimeout(finish, ms + 400); // complete even with no frames
+  return stop;
+}
+
 // ---------- The start screen: frost forming on the glass ----------
 // Behind the content (the headline stays sharp), over the backdrop photo. It
 // grows slowly in from the edges, corners first and furthest, over about
@@ -234,22 +275,19 @@ export function initFrostOverlay() {
 // only the strokes that formed since the last one. Under reduced motion it is
 // drawn complete and fades in.
 
-const GROW_MS = 7000;
-const START_LEVEL = 1;
-const START_SCALE = 1.8;
+const START_LEVEL = 0.6;
+const START_SCALE = 1.6;
 
 export function initStartFrost() {
   const start = document.getElementById("u-start");
   if (!start) return;
   let layer = null;
-  let raf = 0;
-  let safety = 0;
+  let stopGrowth = () => {};
   let leaveTimer = 0;
   let shown = false;
 
   function stop() {
-    window.cancelAnimationFrame(raf);
-    window.clearTimeout(safety);
+    stopGrowth();
   }
 
   function grow(animate) {
@@ -264,32 +302,7 @@ export function initStartFrost() {
     layer.hidden = false;
     layer.classList.remove("is-leaving");
     const [w, h] = screenSize();
-    const frost = buildFrost(w, h, START_LEVEL, START_SCALE);
-    const ctx = prepare(layer, frost, w, h, 0.2);
-    const strokes = frost.strokes;
-    const total = strokes.length ? strokes[strokes.length - 1].t : 0;
-    let drawn = 0;
-    const finish = () => {
-      stop();
-      drawStrokes(ctx, strokes, drawn, strokes.length);
-      drawn = strokes.length;
-    };
-    if (!animate || !motionAllowed()) finish();
-    else {
-      const began = performance.now();
-      const frame = (now) => {
-        const p = Math.min(1, (now - began) / GROW_MS);
-        const reached = total * (1 - Math.pow(1 - p, 1.8)); // fast at first, then slow
-        let next = drawn;
-        while (next < strokes.length && strokes[next].t <= reached) next += 1;
-        drawStrokes(ctx, strokes, drawn, next);
-        drawn = next;
-        if (p < 1) raf = window.requestAnimationFrame(frame);
-        else finish();
-      };
-      raf = window.requestAnimationFrame(frame);
-      safety = window.setTimeout(finish, GROW_MS + 400); // complete even with no frames
-    }
+    stopGrowth = growFrost(layer, w, h, { level: START_LEVEL, scale: START_SCALE, haze: 0.12, animate });
     if (!shown) {
       layer.classList.remove("is-on", "is-still");
       if (!motionAllowed()) layer.classList.add("is-still");

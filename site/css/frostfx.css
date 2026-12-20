@@ -27,6 +27,15 @@
 .motion-frost--start.is-on {
   animation: motion-frost-fade 1200ms ease-out both;
 }
+/* The website's title screen: inside the section, over the photo, behind
+   the text. */
+.motion-frost--story {
+  position: absolute;
+  z-index: -1;
+}
+.motion-frost--story.is-on {
+  animation: motion-frost-fade 1600ms ease-out both;
+}
 .motion-frost.is-on.is-still {
   animation: motion-frost-fade 400ms ease-out both;
 }
