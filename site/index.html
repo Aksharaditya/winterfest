@@ -22,7 +22,7 @@
   <link rel="preload" href="fonts/FiraSansCompressed-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/FiraSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="css/test.css?v=9">
+  <link rel="stylesheet" href="css/test.css?v=10">
   <link rel="stylesheet" href="css/motion.css?v=7">
   <link rel="stylesheet" href="css/crew.css?v=1">
   <link rel="stylesheet" href="css/story.css?v=1" media="(min-width: 900px)">
@@ -48,30 +48,31 @@
       <p class="eyebrow">A sobriety test for the cold</p>
       <h1>Has the cold got to your hands?</h1>
       <p class="lead">A 60-second check of how far the cold has slowed your hands, measured against your own warm baseline.</p>
-      <p class="muted">Set your baseline at home while you are warm. Then check yourself, or someone with you, before you shovel, drive or work outside in the cold. A crew on a winter shift can check each other the same way.</p>
       <div id="u-crew"></div>
       <button id="u-begin" type="button">Start the test</button>
       <p class="muted" id="u-baseline-note"></p>
-      <ol class="steps">
-        <li>Tap as fast as you can <span>10 s</span></li>
-        <li>Hit 12 circles as they jump around <span>about 15 s</span></li>
-        <li>Tap 1 to 9 in order <span>about 10 s</span></li>
-        <li>Stand still, phone flat on your chest <span>15 s</span></li>
-      </ol>
-      <button id="u-clear" class="quiet" type="button" hidden>Forget my baseline</button>
+      <details class="u-more">
+        <summary>What the test asks you to do</summary>
+        <p class="muted">Set your baseline at home while you are warm. Then check yourself, or someone with you, before you shovel, drive or work outside in the cold.</p>
+        <ol class="steps">
+          <li>Tap as fast as you can <span>10 s</span></li>
+          <li>Hit 12 circles as they jump around <span>about 15 s</span></li>
+          <li>Tap 1 to 9 in order <span>about 10 s</span></li>
+          <li>Stand still, phone flat on your chest <span>15 s</span></li>
+        </ol>
+        <button id="u-clear" class="quiet" type="button" hidden>Forget my baseline</button>
+      </details>
       <aside id="u-desktop-note">
         <img src="img/qr-live.svg" alt="QR code that opens this test on a phone" width="132" height="132">
         <p>This test is built for a phone. Scan the code to open it on yours. It also works here with a mouse, without the standing part.</p>
       </aside>
       <nav id="u-tools" aria-label="More tools">
-        <p class="eyebrow">Also in the kit</p>
-        <a href="frost.html"><strong>Frostbite clock</strong><span>Wind chill where you are, and how long bare skin has</span></a>
-        <a href="car.html"><strong>Stuck in the car</strong><span>The official steps and an engine timer. Works with no signal</span></a>
-        <a href="crew.html"><strong>Crew board</strong><span>Check a whole crew against their own warm baselines</span></a>
+        <a href="frost.html">Frostbite clock</a>
+        <a href="car.html">Stuck in the car</a>
+        <a href="crew.html">Crew board</a>
+        <a href="record.html">The record</a>
       </nav>
-      <a class="onward" href="record.html">Why this exists: 31 years of US winter deaths, state by state
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <p class="fine">This is a screen for cold-slowed hands. It also reads how steadily you stand, but that is not part of the headline score. It is not a diagnosis and does not measure body temperature. Signs of hypothermia, as listed by <a href="https://www.ready.gov/winter-weather">Ready.gov</a>: &ldquo;Shivering, exhaustion, confusion, fumbling hands, memory loss, slurred speech or drowsiness.&rdquo; If you see them, get medical help. In the US, call 911.</p>
+      <p class="fine">A screen for cold-slowed hands, not a diagnosis. In an emergency in the US, call 911. <a href="method.html">What it cannot tell you</a></p>
     </section>
 
     <section id="u-countdown" class="center" hidden>
