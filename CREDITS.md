@@ -26,6 +26,7 @@ Each licence was checked on the photo's Wikimedia Commons page. Five are works o
 - Frostbite clock: a resident shovels snow in Fargo, North Dakota, 30 March 2009. Andrea Booher, FEMA, public domain. https://commons.wikimedia.org/wiki/File:FEMA_-_40421_-_North_Dakota_resident_shovels_snow_off_his_sidewalk.jpg
 - Crew board: DC National Guard members free a vehicle from the snow, Washington, DC, 23 January 2016. Sgt. 1st Class Khalia Jackson, DC National Guard, public domain. https://commons.wikimedia.org/wiki/File:DC_National_Guard_(24279353519).jpg
 - App start screen, backdrop: heavy, wet snow in Germantown, Maryland, 26 January 2011. Aaron Skolnik, FEMA, public domain. https://commons.wikimedia.org/wiki/File:FEMA_-_45967_-_Snow_blankets_a_street_and_cars.jpg
+- Method page, lower: an ambulance in the Denver, Colorado blizzard of 20 December 2006. Michael Rieger, FEMA, public domain. https://commons.wikimedia.org/wiki/File:FEMA_-_27670_-_Photograph_by_Michael_Rieger_taken_on_12-20-2006_in_Colorado.jpg
 
 ## Sources for the frostbite clock and the car page
 - US National Weather Service, Wind Chill Chart page and chart PDF (formula, valid range, frostbite bands). https://www.weather.gov/safety/cold-wind-chill-chart and https://www.weather.gov/media/safety/windchillchart3.pdf . US Government work, public domain.
