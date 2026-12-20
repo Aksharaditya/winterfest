@@ -1,0 +1,323 @@
+// Motion for the Umbles Test: a countdown ring, tap ripples, a lock-on ring
+// when a target appears, a breathing orb for the hold-still part, and a
+// spin-in for the result.
+//
+// Tap timing is the measurement, so this file never listens to taps itself,
+// never sits in the way of a tap (pointer-events: none on everything it adds),
+// and never changes the size or position of anything you tap. It only reacts
+// to the events umbles.js fires after it has recorded a tap. umbles.js times
+// taps from event.timeStamp (set when the finger lands), so the drawing done
+// here cannot change a score.
+
+import { motionAllowed } from "./env.js";
+import { setSnowWanted } from "./snow.js";
+
+const SCREENS = {
+  "u-start": "start",
+  "u-countdown": "countdown",
+  "u-tap": "tap",
+  "u-point": "point",
+  "u-sway": "sway",
+  "u-result": "result",
+};
+const SNOW_PHASES = new Set(["start", "result"]);
+const TICKS = 60;
+const RADIUS = 86;
+const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
+const RIPPLE_SIZE = 64;
+const RIPPLE_POOL = 6;
+const EASE_OUT = "cubic-bezier(0.16, 1, 0.3, 1)";
+
+const $ = (id) => document.getElementById(id);
+
+function ringMarkup() {
+  let ticks = "";
+  for (let i = 0; i < TICKS; i += 1) {
+    const long = i % 5 === 0;
+    ticks += `<line x1="100" y1="3" x2="100" y2="${long ? 13 : 8}" transform="rotate(${i * 6} 100 100)"${long ? ' class="is-long"' : ""}/>`;
+  }
+  return (
+    '<div class="motion-ring__orb"></div>' +
+    `<svg class="motion-ring__ticks" viewBox="0 0 200 200" focusable="false">${ticks}</svg>` +
+    '<svg class="motion-ring__dial" viewBox="0 0 200 200" focusable="false">' +
+    `<circle class="motion-ring__track" cx="100" cy="100" r="${RADIUS}"/>` +
+    `<circle class="motion-ring__arc" cx="100" cy="100" r="${RADIUS}" transform="rotate(-90 100 100)" ` +
+    `stroke-dasharray="${CIRCUMFERENCE.toFixed(2)}" stroke-dashoffset="0"/>` +
+    "</svg>"
+  );
+}
+
+function canAnimate(el) {
+  return motionAllowed() && el && typeof el.animate === "function";
+}
+
+export function initUmblesMotion() {
+  const ring = $("u-ring");
+  if (!ring) return;
+  ring.classList.add("motion-ring");
+  ring.innerHTML = ringMarkup();
+  const arc = ring.querySelector(".motion-ring__arc");
+
+  let phase = null;
+  let drainAnimation = null;
+
+  // ---- Ripples: a small pool of reused elements, transform and opacity only.
+  const ripples = [];
+  let nextRipple = 0;
+  for (let i = 0; i < RIPPLE_POOL; i += 1) {
+    const dot = document.createElement("span");
+    dot.className = "motion-ripple";
+    dot.setAttribute("aria-hidden", "true");
+    document.body.append(dot);
+    ripples.push({ el: dot, animation: null });
+  }
+
+  function ripple(x, y, size, strong) {
+    const slot = ripples[nextRipple];
+    nextRipple = (nextRipple + 1) % RIPPLE_POOL;
+    if (!canAnimate(slot.el)) return;
+    if (slot.animation) slot.animation.cancel();
+    const end = (size / RIPPLE_SIZE) * (strong ? 2 : 1.6);
+    slot.animation = slot.el.animate(
+      [
+        { transform: `translate(${x}px, ${y}px) scale(0.3)`, opacity: strong ? 0.9 : 0.6 },
+        { transform: `translate(${x}px, ${y}px) scale(${end})`, opacity: 0 },
+      ],
+      { duration: strong ? 420 : 340, easing: "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+    );
+  }
+
+  // ---- Where the ring sits for each phase.
+  function containingOrigin() {
+    const parent = ring.offsetParent;
+    if (parent && !(parent === document.body && getComputedStyle(parent).position === "static")) {
+      const box = parent.getBoundingClientRect();
+      return { left: box.left + parent.clientLeft, top: box.top + parent.clientTop };
+    }
+    const box = document.documentElement.getBoundingClientRect();
+    return { left: box.left, top: box.top };
+  }
+
+  // The box of the digits themselves: text nodes only, so a full-width parent
+  // or the count-up's overlay layer doesn't pull the ring off centre.
+  function textBox(el) {
+    if (!el) return null;
+    let left = Infinity;
+    let top = Infinity;
+    let right = -Infinity;
+    let bottom = -Infinity;
+    for (const node of el.childNodes) {
+      if (node.nodeType !== Node.TEXT_NODE || !node.textContent.trim()) continue;
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      const box = range.getBoundingClientRect();
+      if (!box.width) continue;
+      left = Math.min(left, box.left);
+      top = Math.min(top, box.top);
+      right = Math.max(right, box.right);
+      bottom = Math.max(bottom, box.bottom);
+    }
+    if (left === Infinity) return el.getBoundingClientRect();
+    return { left, top, width: right - left, height: bottom - top };
+  }
+
+  function placeAround(box, size) {
+    if (!box || !box.width) return false;
+    ring.style.position = "absolute";
+    ring.style.width = size + "px";
+    ring.style.height = size + "px";
+    const origin = containingOrigin();
+    ring.style.left = box.left + box.width / 2 - origin.left - size / 2 + "px";
+    ring.style.top = box.top + box.height / 2 - origin.top - size / 2 + "px";
+    return true;
+  }
+
+  function placeBackdrop() {
+    const vw = document.documentElement.clientWidth;
+    const vh = window.innerHeight;
+    const size = Math.round(Math.min(vw * 0.9, 440));
+    ring.style.position = "fixed";
+    ring.style.width = size + "px";
+    ring.style.height = size + "px";
+    ring.style.left = (vw - size) / 2 + "px";
+    ring.style.top = vh * 0.42 - size / 2 + "px";
+    return true;
+  }
+
+  function position() {
+    if (phase === "start") return placeBackdrop();
+    if (phase === "countdown") return placeAround(textBox($("u-countdown-number")), 200);
+    if (phase === "sway") return placeAround(textBox($("u-sway-time")), 200);
+    if (phase === "tap") {
+      const pad = $("u-tap-pad");
+      if (!pad) return false;
+      const box = pad.getBoundingClientRect();
+      return placeAround(box, Math.round(Math.min(260, Math.min(box.width, box.height) * 0.8)));
+    }
+    if (phase === "result") {
+      const box = textBox($("u-headline"));
+      const size = box ? Math.round(Math.max(180, Math.min(300, box.width * 1.5))) : 220;
+      return placeAround(box, size);
+    }
+    return false;
+  }
+
+  // ---- The countdown arc.
+  function stopDrain() {
+    if (drainAnimation) drainAnimation.cancel();
+    drainAnimation = null;
+    arc.setAttribute("stroke-dashoffset", "0");
+  }
+
+  function drain(durationMs, startedAt) {
+    stopDrain();
+    if (!durationMs || typeof arc.animate !== "function") return;
+    const elapsed = Math.max(0, performance.now() - startedAt);
+    // Reduced motion: the ring still shows time left, but steps once a second.
+    const easing = motionAllowed() ? "linear" : `steps(${Math.max(1, Math.round(durationMs / 1000))}, end)`;
+    drainAnimation = arc.animate(
+      [{ strokeDashoffset: "0px" }, { strokeDashoffset: CIRCUMFERENCE.toFixed(2) + "px" }],
+      { duration: durationMs, delay: -elapsed, fill: "forwards", easing },
+    );
+  }
+
+  // ---- Entrances. Blur only where nothing is being timed.
+  function enter(blur) {
+    if (!canAnimate(ring)) return;
+    const from = { opacity: 0, transform: "scale(1.35)" };
+    const to = { opacity: 1, transform: "none" };
+    if (blur) {
+      from.filter = "blur(8px)";
+      to.filter = "blur(0px)";
+    }
+    ring.animate([from, to], { duration: 380, easing: EASE_OUT });
+  }
+
+  function spinIn() {
+    if (!canAnimate(ring)) return;
+    ring.animate(
+      [
+        { opacity: 0, transform: "rotate(-160deg) scale(1.5)", filter: "blur(10px)" },
+        { opacity: 1, transform: "none", filter: "blur(0px)" },
+      ],
+      { duration: 1100, easing: "cubic-bezier(0.12, 0.9, 0.2, 1)" },
+    );
+  }
+
+  function apply(next, detail) {
+    phase = next;
+    setSnowWanted(SNOW_PHASES.has(next));
+    ring.dataset.phase = next || "";
+    stopDrain();
+    if (!next || next === "point" || !position()) {
+      ring.classList.remove("is-on");
+      return;
+    }
+    ring.classList.add("is-on");
+    if (next === "countdown") {
+      drain(detail.durationMs, detail.startedAt);
+      enter(true);
+    } else if (next === "tap") {
+      enter(false); // full ring until the first tap starts the clock
+    } else if (next === "sway") {
+      drain(detail.durationMs, detail.startedAt);
+      enter(false);
+    } else if (next === "result") {
+      spinIn();
+    } else if (next === "start") {
+      enter(true);
+    }
+  }
+
+  // Run just after umbles.js's own handler returns, never inside it. A timer,
+  // not an animation frame, so a phase is never missed in a background tab.
+  function later(fn) {
+    window.setTimeout(fn, 0);
+  }
+
+  document.addEventListener("umbles:phase", (event) => {
+    const detail = event.detail || {};
+    later(() => apply(detail.phase, detail));
+  });
+
+  document.addEventListener("umbles:clock", (event) => {
+    const detail = event.detail || {};
+    later(() => {
+      if (phase === detail.phase) drain(detail.durationMs, detail.startedAt);
+    });
+  });
+
+  document.addEventListener("umbles:tap", (event) => {
+    const detail = event.detail || {};
+    ripple(detail.x, detail.y, RIPPLE_SIZE, false);
+    const count = $("u-tap-count");
+    if (canAnimate(count)) {
+      count.animate([{ transform: "scale(1.12)" }, { transform: "none" }], { duration: 140, easing: "ease-out" });
+    }
+  });
+
+  // A target is visible at full size from its first frame. The lock-on ring is
+  // a separate decorative layer inside it; the target itself is never animated.
+  document.addEventListener("umbles:target", (event) => {
+    const target = (event.detail && event.detail.el) || $("u-target");
+    if (!target) return;
+    let lock = target.querySelector(".motion-target-lock");
+    if (!lock) {
+      lock = document.createElement("span");
+      lock.className = "motion-target-lock";
+      lock.setAttribute("aria-hidden", "true");
+      target.append(lock);
+    }
+    if (!canAnimate(lock)) return;
+    lock.animate(
+      [
+        { transform: "scale(1.9)", opacity: 0 },
+        { transform: "scale(1)", opacity: 0.9, offset: 0.65 },
+        { transform: "scale(1)", opacity: 0 },
+      ],
+      { duration: 280, easing: "ease-out" },
+    );
+  });
+
+  // Fired before the target moves, so its box is still the one that was hit.
+  document.addEventListener("umbles:hit", () => {
+    const target = $("u-target");
+    if (!target || !motionAllowed()) return;
+    const box = target.getBoundingClientRect();
+    ripple(box.left + box.width / 2, box.top + box.height / 2, box.width, true);
+  });
+
+  // The countdown digits zoom in out of focus on each tick (nothing is timed yet).
+  const countdownNumber = $("u-countdown-number");
+  if (countdownNumber) {
+    new MutationObserver(() => {
+      if (!canAnimate(countdownNumber)) return;
+      countdownNumber.animate(
+        [
+          { transform: "scale(1.7)", filter: "blur(6px)", opacity: 0 },
+          { transform: "none", filter: "blur(0px)", opacity: 1 },
+        ],
+        { duration: 420, easing: EASE_OUT },
+      );
+    }).observe(countdownNumber, { childList: true, characterData: true, subtree: true });
+  }
+
+  let resizeQueued = false;
+  window.addEventListener("resize", () => {
+    if (resizeQueued) return;
+    resizeQueued = true;
+    later(() => {
+      resizeQueued = false;
+      if (ring.classList.contains("is-on")) position();
+    });
+  });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      if (ring.classList.contains("is-on")) position();
+    });
+  }
+
+  // umbles.js shows its first screen before this file loads: read it off the page.
+  const visible = Object.keys(SCREENS).find((id) => $(id) && !$(id).hidden);
+  apply(visible ? SCREENS[visible] : null, {});
+}
