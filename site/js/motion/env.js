@@ -1,11 +1,12 @@
 // Shared switches for every motion module.
 //
 // Motion is off when the visitor's system asks for reduced motion.
-// Recording mode (?record=1) is for filming the demo: motion always runs,
-// randomness is seeded, and nothing switches itself off, so every take matches.
+// Recording mode (?rec in the address) is for filming the demo: motion always
+// runs, randomness is seeded, timings are fixed and nothing switches itself
+// off, so every take matches.
 
 const params = new URLSearchParams(window.location.search);
-export const recording = params.get("record") === "1";
+export const recording = params.has("rec") || params.get("record") === "1";
 
 const reduceQuery = window.matchMedia
   ? window.matchMedia("(prefers-reduced-motion: reduce)")
