@@ -228,3 +228,6 @@ main.page .f-fine li { margin: 0.625rem 0; }
 .f-limits summary::-webkit-details-marker { display: none; }
 .f-limits summary .icon { color: var(--ice); }
 .f-limits[open] summary { color: var(--ink); }
+
+/* Polish: quotes get a full tinted edge, not a bar down one side. */
+.f-todo blockquote { border: 1px solid color-mix(in oklab, var(--signal) 35%, transparent); }
