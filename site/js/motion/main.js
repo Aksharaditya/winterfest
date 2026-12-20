@@ -8,7 +8,8 @@ import { initSnow } from "./snow.js";
 import { initCountUp } from "./count-up.js";
 import { initUmblesMotion } from "./umbles-motion.js";
 import { initRecordMotion } from "./record-motion.js";
-import { initFrostOverlay, initStartFrost } from "./frost-overlay.js";
+import { initFrostOverlay } from "./frost-overlay.js";
+import { initStartCondensation } from "./condensation.js";
 import { initTestCrystal, initLoadingCrystal } from "./frost-crystal.js";
 import { initOrderMotion } from "./frost-order.js";
 import { settleTab, initFrostClock, initEngineBreath } from "./frost-pages.js";
@@ -24,7 +25,7 @@ document.addEventListener("touchstart", () => {}, { passive: true });
 if (!document.querySelector('link[href*="frostfx.css"]')) {
   const link = document.createElement("link");
   link.rel = "stylesheet";
-  link.href = new URL("../../css/frostfx.css?v=5", import.meta.url).href;
+  link.href = new URL("../../css/frostfx.css?v=6", import.meta.url).href;
   document.head.append(link);
 }
 
@@ -35,7 +36,7 @@ if (isTestPage) {
   // The Umbles Test (app.html). Sets which screens get snow before it starts.
   initUmblesMotion();
   initFrostOverlay();
-  initStartFrost();
+  initStartCondensation();
   initTestCrystal();
   initOrderMotion();
   const headline = initCountUp(document.getElementById("u-headline"), { fromZero: true });
